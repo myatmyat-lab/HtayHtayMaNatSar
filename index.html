@@ -446,7 +446,7 @@ svg.mini{width:20px;height:20px;display:inline-block;vertical-align:middle}
 #l1-lv{white-space:nowrap}
 
 /* ===== Htay Htay's home ===== */
-.home{position:relative;width:100%;aspect-ratio:400/380;border:2.5px solid var(--ink);border-radius:14px 20px 12px 22px;overflow:hidden;margin-top:8px;background:#FFE9C4}
+.home{position:relative;width:100%;aspect-ratio:400/560;border:2.5px solid var(--ink);border-radius:14px 20px 12px 22px;overflow:hidden;margin-top:8px;background:#FFE9C4}
 .home > svg{position:absolute;inset:0;width:100%;height:100%}
 .hitem{position:absolute;aspect-ratio:1;border:none;background:none;padding:0;cursor:pointer;z-index:2}
 .hitem svg{width:100%;height:100%;display:block}
@@ -685,6 +685,51 @@ html,body{overflow-x:hidden}
 .polaroid .pic > svg{position:absolute;inset:0;width:100%;height:100%}
 .polaroid small{display:block;text-align:center;font-size:12px}
 .home-goals{flex-wrap:wrap}
+.team-row{display:flex;gap:6px}
+.team-opt{flex:1;display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:4px;font-family:inherit;color:var(--ink);cursor:pointer;line-height:1.1;box-shadow:2px 3px 0 var(--ink)}
+.team-opt.on{background:#FFF0C2;box-shadow:0 0 0 4px rgba(242,181,68,.6),2px 3px 0 var(--ink)}
+.team-opt .tp{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.team-opt .tp svg{width:100%;height:100%}
+.team-opt small{font-size:12px}
+.team-meal{font-size:14px;margin:6px 0 0}
+.team-hearts{display:block;margin-top:8px;font-size:15px}
+.trip-scene .a-swim{animation:swim 7s ease-in-out infinite alternate}
+.trip-scene .a-swim.b{animation-duration:5s;animation-direction:alternate-reverse}
+.trip-scene .a-swim.c{animation-duration:6s;animation-delay:-2s}
+.trip-scene .a-swim.d{animation-duration:8s;animation-delay:-4s;animation-direction:alternate-reverse}
+.trip-scene .a-swim.e{animation-duration:4.5s;animation-delay:-1s}
+@keyframes swim{0%{transform:translate(-50px,0)}50%{transform:translate(10px,-10px)}100%{transform:translate(70px,6px)}}
+.trip-scene .a-bubble{animation:bubble 2.4s linear infinite}
+@keyframes bubble{0%{transform:translateY(20px);opacity:0}20%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+.trip-scene .a-bob{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.trip-scene .a-wave{animation:wave 3s ease-in-out infinite alternate}
+.trip-scene .a-wave2{animation:wave 4s ease-in-out infinite alternate-reverse}
+@keyframes wave{0%{transform:translateX(-10px)}100%{transform:translateX(10px)}}
+.trip-scene .a-cloud{animation:cloud 14s linear infinite alternate}
+@keyframes cloud{0%{transform:translateX(-20px)}100%{transform:translateX(40px)}}
+.trip-scene .a-sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.2s ease-in-out infinite alternate}
+@keyframes sway{0%{transform:rotate(-8deg)}100%{transform:rotate(8deg)}}
+.trip-scene .a-swing{transform-box:fill-box;transform-origin:50% 0;animation:sway 1.6s ease-in-out infinite alternate}
+.trip-scene .a-steam{animation:steam 1.8s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(6px);opacity:0}40%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+.trip-scene .a-twinkle{animation:twk 1.2s ease-in-out infinite}
+@keyframes twk{50%{opacity:.15}}
+.trip-scene .a-walk{animation:walk 6s linear infinite}
+@keyframes walk{0%{transform:translate(-40px,30px)}100%{transform:translate(60px,-70px)}}
+.trip-scene .a-drive{animation:drive 7s linear infinite}
+@keyframes drive{0%{transform:translateX(-260px)}100%{transform:translateX(280px)}}
+.trip-scene .a-hop{animation:hop2 1.4s ease-in-out infinite}
+@keyframes hop2{0%,100%{transform:translateY(0)}20%{transform:translateY(-4px)}}
+/* camera moment */
+@keyframes campop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.cam{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(40,28,20,.25);pointer-events:none}
+.cam .camsvg{width:30%;animation:campop .4s cubic-bezier(.3,1.6,.5,1) both}
+.cam .camsvg svg{width:100%;height:auto}
+.cam .count{font-size:54px;font-weight:700;color:#fff;text-shadow:0 0 6px var(--ink),2px 3px 0 var(--ink);line-height:1}
+.cam .count .my{font-size:20px;display:block;text-align:center}
+.cam .count.go{animation:campop .35s cubic-bezier(.3,1.6,.5,1) both}
+.trip-act:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -761,7 +806,7 @@ html,body{overflow-x:hidden}
     <div class="card" id="lv-card"></div>
     <button class="btn" id="btn-play">Next → · <span class="my">ရှေ့ဆက်မယ်</span></button>
     <button class="btn ghost" id="btn-home">🏠 Htay Htay's Home · <span class="my">ဌေးဌေးတို့အိမ်</span></button>
-    <button class="btn ghost" id="btn-trips" style="display:none">🧳 Family trips · <span class="my">မိသားစု ခရီးထွက်</span></button>
+    <button class="btn ghost" id="btn-trips" style="display:none">🧳 Places to visit · <span class="my">သွားလည်စရာနေရာများ</span><span class="mg-new" id="trips-new" style="display:none">NEW</span></button>
     <button class="btn ghost" id="btn-mini" style="display:none">🍌 Mini games · <span class="my">မီနီဂိမ်းများ</span><span class="mg-new" id="mini-new" style="display:none">NEW</span></button>
     <button class="btn ghost" id="btn-comm" style="display:none">👥 Community · <span class="my">အသိုင်းအဝိုင်း</span></button>
   </section>
@@ -779,6 +824,7 @@ html,body{overflow-x:hidden}
       <p class="menu-foot">More dishes coming soon…<br><span class="my">နောက်ထပ် ဟင်းပွဲတွေ မကြာမီ လာမယ်</span></p>
     </div>
     <div class="card" id="menu-today"></div>
+    <div class="card" id="team-pick" style="display:none"></div>
     <button class="btn" id="btn-menu-play">Play</button>
     <button class="btn ghost" id="btn-menu-back">← Treasure map · <span class="my">ရတနာမြေပုံ</span></button>
   </section>
@@ -1859,7 +1905,7 @@ const MAX_TIP = 1000;      // extra Kyat for serving fast
    ========================================================= */
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
+function show(id){ const tt = document.getElementById('toast'); if (tt) tt.className = 'toast'; document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); window.scrollTo(0,0); }
 function starsHTML(n){ let h = ''; for (let i = 0; i < 3; i++) h += i < n ? DOODLES.star : DOODLES.starOff; return h; }
 function fmtKs(n){ return n.toLocaleString('en-US') + ' Ks'; }
 let actx;
@@ -1914,9 +1960,15 @@ function scheduleMusic(){
   const th = (typeof THEMES !== 'undefined' && THEMES[music.theme]) || { mel: MELODY, drums: DRUMS };
   while (music.next < c.currentTime + 0.12) {
     const s = music.step, t = music.next;
-    const m = th.mel[s % 32]; if (m !== null) { saung(t, NOTE(m)); if (th.flute && s % 2 === 0) flute(t, NOTE(m)); }
+    const m = th.mel[s % th.mel.length];
+    if (m !== null) {
+      if (th.lead === 'hne') { hne(t, NOTE(m)); saung(t, NOTE(m - 12)); }
+      else if (th.lead === 'pluck') { pluck(t, NOTE(m)); if (th.flute2) flute(t, NOTE(m)); }
+      else { saung(t, NOTE(m)); if (th.flute && s % 2 === 0) flute(t, NOTE(m)); }
+    }
     const d = th.drums[s % 16];  if (d !== null) patwaing(t, NOTE(d));
-    if (th.shan) { if (s % 32 === 0) gong(t); if (s % 4 === 2) { if (!noiseBuf) wa(t); cymbal(t); } if (s % 8 === 4) si(t); }
+    if (th.clap) { if (s % 2 === 0) si(t); if (s % 4 === 2 || s % 8 === 7) wa(t); }
+    else if (th.shan) { if (s % 32 === 0) gong(t); if (s % 4 === 2) { if (!noiseBuf) wa(t); cymbal(t); } if (s % 8 === 4) si(t); }
     else if (th.soft) { if (s % 4 === 0) si(t); }
     else { if (s % 2 === 0) si(t); if (s % 4 === 2) wa(t); }
     music.step++; music.next += eighth;
@@ -2377,10 +2429,14 @@ const LANDSCAPES = {
 /* music themes: Yangon tea-shop saung · Rakhine lively drums · Shan ozi drum and gongs · trips relaxed */
 const THEMES = {
   yangon: { mel: MELODY, drums: DRUMS },
-  rakhine: { mel: [12,10,7,10, 12,15,12,10, 7,5,7,10, 7,5,3,null, 0,3,5,7, 10,7,5,3, 5,3,0,3, 0,null,null,null],
-             drums: [-17,null,-17,null, -12,null,-15,-15, -17,null,-12,null, -10,-12,-15,null], flute: true },
-  shan: { mel: [7,null,9,null, 12,null,9,7, 4,null,7,null, 9,null,null,null, 12,null,14,12, 9,null,7,null, 9,7,4,null, 7,null,null,null],
-          drums: [-19,null,null,null, null,null,-19,null, null,null,-17,null, null,null,null,null], shan: true },
+  /* Rakhine: original tune in a Rakhine folk style: bright hne (oboe) lead over a saung, busy dobat-style drums and clapper */
+  rakhine: { mel: [12,null,15,12, 10,null,12,null, 15,17,15,12, 10,null,null,null, 7,null,10,12, 10,7,5,null, 7,10,7,5, 3,null,null,null,
+                   12,null,12,15, 17,null,15,12, 10,12,10,7, 5,null,7,null, 10,null,7,5, 3,5,7,10, 12,10,7,5, 7,null,null,null],
+             drums: [-17,null,-12,-12, null,-17,-12,null, -17,null,-12,-12, -10,null,-12,-15], lead: 'hne', clap: true },
+  /* Shan: original tune in a Shan folk style: bamboo flute and a plucked lute, ozi long drum, cymbals and a big gong */
+  shan: { mel: [9,null,12,14, 16,null,14,12, 9,null,12,null, 14,null,null,null, 16,null,19,16, 14,null,12,14, 12,null,9,7, 9,null,null,null,
+                7,null,9,12, 14,null,12,9, 7,null,4,null, 7,null,null,null, 9,12,14,16, 14,12,9,7, 9,null,12,null, 9,null,null,null],
+          drums: [-19,null,null,-12, null,null,-19,null, -19,null,-12,null, null,-12,null,null], shan: true, lead: 'pluck', flute2: true },
   trip: { mel: [12,null,9,null, 7,null,4,null, 7,null,9,null, 12,null,null,null, 14,null,12,null, 9,null,7,null, 9,null,4,null, 7,null,null,null],
           drums: [-17,null,null,null, null,null,null,null, -12,null,null,null, null,null,null,null], soft: true }
 };
@@ -2395,6 +2451,18 @@ function cymbal(t){
   g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
   n.connect(f); f.connect(g); g.connect(music.gain); n.start(t); n.stop(t + 0.1);
 }
+/* hne: a reedy oboe sound (Rakhine lead) */
+function hne(t, f){
+  const c = actx; try {
+    const o = c.createOscillator(), lf = c.createOscillator(), lg = c.createGain(), fl = c.createBiquadFilter(), g = c.createGain();
+    o.type = 'sawtooth'; o.frequency.value = f; lf.frequency.value = 6; lg.gain.value = f * 0.012; lf.connect(lg); lg.connect(o.frequency);
+    fl.type = 'lowpass'; fl.frequency.value = 1900; fl.Q.value = 3;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(fl); fl.connect(g); g.connect(music.gain); o.start(t); lf.start(t); o.stop(t + 0.36); lf.stop(t + 0.36);
+  } catch (e) {}
+}
+/* pluck: a bright plucked lute (Shan tin) */
+function pluck(t, f){ tone(t, f, 'triangle', 0.2, 0.35); tone(t, f * 2, 'square', 0.018, 0.12); }
 function flute(t, f){ const o = tone(t, f * 2, 'sine', 0.06, 0.4); try { o.frequency.setValueAtTime(f * 2 * 0.98, t); o.frequency.linearRampToValueAtTime(f * 2, t + 0.08); } catch (e) {} }
 
 /* low tea-shop table with a green-tea pot and cups */
@@ -2423,12 +2491,12 @@ function helperSVG(kind, mood){
 const SHOP_ITEMS = [
   { id: 'helper1', group: 'helpers', price: 50000, kind: 'own', art: () => helperSVG(1),
     en: 'Helper: Ma Chue', my: 'အကူ မခြူး',
-    dEn: 'Serves a waiting customer every 14 s. After work, treat her to 1 Mohinga with boiled egg.',
-    dMy: '၁၄ စက္ကန့်တိုင်း ဝယ်သူ တစ်ယောက်ကို ကူပေးမယ်။ အလုပ်ပြီးရင် အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး တစ်ပွဲ ကျွေးရမယ်။' },
+    dEn: 'Serves a waiting customer every 14 s. After work, treat her to 1 Mohinga with boiled egg. If there is no Mohinga that day, treat her to the main dish with all the toppings (e.g. noodle salad with all the toppings). You can choose your helper before every level.',
+    dMy: '၁၄ စက္ကန့်တိုင်း ဝယ်သူ တစ်ယောက်ကို ကူပေးမယ်။ အလုပ်ပြီးရင် အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး တစ်ပွဲ ကျွေးရမယ်။ မုန့်ဟင်းခါး မရောင်းတဲ့နေ့ဆိုရင် အဓိကဟင်းပွဲကို ထည့်စရာ အကုန်ထည့်ပြီး ကျွေးရမယ် (ဥပမာ ထည့်စရာအကုန်ထည့်ထားတဲ့ ခေါက်ဆွဲသုပ်)။ အဆင့်တိုင်းမှာ အကူကို ရွေးလို့ရတယ်။' },
   { id: 'helper2', group: 'helpers', price: 10000, kind: 'own', needs: 'helper1', art: () => helperSVG(2),
     en: 'Helper: Ko Aung (faster)', my: 'အကူ ကိုအောင် (ပိုမြန်)',
-    dEn: 'Faster: serves a customer every 8 s. After work, treat him to 1 Mohinga with fish cake and boiled egg.',
-    dMy: '၈ စက္ကန့်တိုင်း ကူပေးမယ်။ အလုပ်ပြီးရင် ငါးဖယ်၊ အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး တစ်ပွဲ ကျွေးရမယ်။' },
+    dEn: 'Faster: serves a customer every 8 s. After work, treat him to 1 Mohinga with fish cake and boiled egg. If there is no Mohinga that day, treat him to the main dish with all the toppings (e.g. noodle salad with all the toppings). You can choose your helper before every level.',
+    dMy: '၈ စက္ကန့်တိုင်း ကူပေးမယ်။ အလုပ်ပြီးရင် ငါးဖယ်၊ အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး တစ်ပွဲ ကျွေးရမယ်။ မုန့်ဟင်းခါး မရောင်းတဲ့နေ့ဆိုရင် အဓိကဟင်းပွဲကို ထည့်စရာ အကုန်ထည့်ပြီး ကျွေးရမယ် (ဥပမာ ထည့်စရာအကုန်ထည့်ထားတဲ့ ခေါက်ဆွဲသုပ်)။ အဆင့်တိုင်းမှာ အကူကို ရွေးလို့ရတယ်။' },
   { id: 'chairs', group: 'stall', price: 14000, kind: 'own', art: () => CHAIR_SVG,
     en: '2 new blue plastic chairs', my: 'ပလတ်စတစ် ကုလားထိုင်အပြာ ၂ လုံး',
     dEn: 'Comfier seats: customers who sit down leave 300 Ks more tip.', dMy: 'ထိုင်စားသူတွေ မုန့်ဖိုး ကျပ် ၃၀၀ ပိုပေးမယ်။' },
@@ -2477,6 +2545,7 @@ function showMap(sel){
   $('btn-mini').style.display = mgAny() ? '' : 'none';
   $('mini-new').style.display = mgAny() && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.gourd) ? '' : 'none';
   $('btn-trips').style.display = tripsOpen() ? '' : 'none';
+  $('trips-new').style.display = tripsOpen() && !PROG.tripsSeen ? '' : 'none';
   renderMapRegion();
   renderLevelCard();
   applyName();
@@ -2531,6 +2600,7 @@ function showMenu(){
                              : [['rakhine', 'Rakhine', 'ရခိုင်'], ['shannoodle', 'Shan', 'ရှမ်း'], ['htaminchin', 'Lashio', 'လားရှိုး']];
   $('menu-rows').innerHTML = rows.map(([d, en, my]) => `<div class="mrow ${cfg.dishes.includes(d) ? '' : 'dim'}">${art(DISHES[d].art)}
     <div class="mname"><b class="my">${DISHES[d].my}</b><small>${DISHES[d].en}</small></div><span class="mtag open">${en}<span class="my">${my}</span></span></div>`).join('');
+  renderTeamPick();
   $('btn-menu-play').innerHTML = got ? `Replay Level ${i + 1} ↻ · ${MY('ပြန်ကစားမယ်')}` : `Play Level ${i + 1} → · ${MY('ကစားမယ်')}`;
   show('s-menu');
 }
@@ -2562,6 +2632,7 @@ function stopTimers(){
   const sb = document.querySelector('.setup-banner'); if (sb) sb.remove(); const sh = $('shop'); if (sh) sh.classList.remove('setup');
   clearInterval(intro.timer); clearInterval(intro.mouth);
   if (typeof stopMini === 'function') stopMini();
+  if (typeof tripLoop !== 'undefined') { clearInterval(tripLoop); tripLoop = null; }
   hush();
 }
 
@@ -2570,11 +2641,11 @@ function startL2(){
   const cfg = LEVELS[LV];
   ensureProg();
   const nTables = Math.min(8, cfg.tables + (PROG.owned.table ? 1 : 0));
-  const bonus = PROG.uses.hearts > 0 ? 2 : 0;                        // +2 hearts power-up is used on this level
+  const bonus = PROG.uses.hearts > 0 && PROG.useHearts !== false ? 2 : 0;                        // +2 hearts power-up is used on this level
   if (bonus) { PROG.uses.hearts--; saveProg(); }
   G = { cfg, served: 0, missed: 0, hearts: heartsOf(cfg) + bonus, maxHearts: heartsOf(cfg) + bonus, kyat: 0, spawned: 0, nextSpawn: 1.2, over: false, uid: 0, rush: false,
         slots: Array(cfg.slots).fill(null), tables: Array(nTables).fill(null), bowl: new Set(),
-        helper: PROG.owned.helper2 ? { id: 2, every: 8 } : PROG.owned.helper1 ? { id: 1, every: 14 } : null, helperT: 10,
+        helper: (h => h ? { id: h, every: h === 2 ? 8 : 14 } : null)(helperChoice()), helperT: 10,
         base: cfg.dishes.length === 1 ? cfg.dishes[0] : null,
         tops: TOPPINGS.filter(t => cfg.dishes.some(d => DISHES[d].toppings.includes(t.id))).map(t => t.id) };
   G.tut = (LV === 0 && !PROG.tutDone) ? 1 : 0;      // 1-5 = tutorial step, 0 = normal play
@@ -3040,9 +3111,7 @@ function endLevel(win){
 function startHelperMeal(win){
   G.meal = { win };
   G.slots.forEach((c, i) => { G.slots[i] = null; renderSlot(i); });
-  /* Yangon: Mohinga with egg (and fish cake for Ko Aung) · other regions: the region's dish with every topping */
-  const away = LV >= YGN_LEVELS, mealDish = away ? G.cfg.dishes[0] : 'mohinga';
-  const order = away ? DISHES[mealDish].toppings.slice() : G.helper.id === 2 ? ['ngaphe', 'egg'] : ['egg'];
+  const meal = mealFor(G.cfg, G.helper.id), mealDish = meal.dish, order = meal.order;
   const h = { id: ++G.uid, look: { male: G.helper.id === 2, hair: G.helper.id === 2 ? 'short' : 'long', skin: G.helper.id === 2 ? '#D99E6A' : '#F0C49C', shirt: G.helper.id === 2 ? '#5B8FC9' : '#F4A6B7', thanaka: true, vo: G.helper.id === 2 ? 'm1' : 'f2' },
               dish: mealDish, order: new Set(order), patience: 9999, left: 9999, mood: 'happy', helperMeal: true };
   G.slots[0] = h; renderSlot(0, true);
@@ -3050,11 +3119,7 @@ function startHelperMeal(win){
   if (G.cfg.dishes.length === 1) G.base = G.cfg.dishes[0];
   renderKitchen();
   const name = G.helper.id === 2 ? 'Ko Aung' : 'Ma Chue', nameMy = G.helper.id === 2 ? 'ကိုအောင်' : 'မခြူး';
-  const tops = order.map(id => TOPPINGS.find(t => t.id === id));
-  const wants = away ? `${DISHES[mealDish].en} with all the toppings (${tops.map(t => t.en.toLowerCase()).join(', ')})`
-              : G.helper.id === 2 ? 'Mohinga with fish cake and boiled egg' : 'Mohinga with boiled egg';
-  const wantsMy = away ? `${tops.map(t => t.my).join('၊ ')} အကုန်ထည့်ထားတဲ့ ${DISHES[mealDish].my}`
-              : G.helper.id === 2 ? 'ငါးဖယ်၊ အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး' : 'အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး';
+  const wants = meal.en.replace(/^1 /, ''), wantsMy = meal.my.replace(/ တစ်ပွဲ$/, '');
   $('meal-msg').innerHTML = `<b>Work is over!</b> Treat ${name} to a ${wants}.<br><span class="my">အလုပ်ပြီးပြီ! ${nameMy} ကို ${wantsMy} တစ်ပွဲ ကျွေးပါ။</span>`;
   $('meal-msg').className = 'meal-msg on';
   setTempo(92); beep(880, .08, 'triangle');
@@ -3469,6 +3534,47 @@ $('mgp-back').addEventListener('click', () => showMap(mapSel));
 $('btn-mini').addEventListener('click', showMiniPick);
 
 /* =========================================================
+   BEFORE PLAYING: choose today's helper (and whether to use +2 hearts)
+   ========================================================= */
+function helperChoice(){
+  const own = [1, 2].filter(k => PROG.owned['helper' + k]);
+  if (!own.length) return 0;
+  const p = PROG.helperPick;
+  if (p === 0) return 0;
+  if (own.includes(p)) return p;
+  return own[own.length - 1];                  // default: the best helper you have
+}
+function renderTeamPick(){
+  ensureProg();
+  const own = [1, 2].filter(k => PROG.owned['helper' + k]), hearts = PROG.uses.hearts || 0;
+  const box = $('team-pick');
+  if (!own.length && !hearts) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  const cur = helperChoice(), cfg = LEVELS[mapSel];
+  const mealOf = k => mealFor(cfg, k);
+  box.innerHTML = `<div class="today-label">Your team today · ${MY('ဒီနေ့ အကူ')}</div>
+    ${own.length ? `<div class="team-row">${own.map(k => `<button class="team-opt ${cur === k ? 'on' : ''}" data-h="${k}"><span class="tp">${helperSVG(k)}</span><b>${k === 2 ? 'Ko Aung' : 'Ma Chue'}</b><small>${MY(k === 2 ? 'ကိုအောင်' : 'မခြူး')}</small><small>every ${k === 2 ? 8 : 14} s</small></button>`).join('')}
+      <button class="team-opt ${cur === 0 ? 'on' : ''}" data-h="0"><span class="tp none">🙅</span><b>No helper</b><small>${MY('အကူ မခေါ်ဘူး')}</small></button></div>
+      ${cur ? `<p class="sub team-meal">After work, treat ${cur === 2 ? 'him' : 'her'} to ${mealOf(cur).en}<br>${MY('အလုပ်ပြီးရင် ' + mealOf(cur).my + ' ကျွေးရမယ်')}</p>` : ''}` : ''}
+    ${hearts ? `<label class="team-hearts"><input type="checkbox" id="team-hearts" ${PROG.useHearts !== false ? 'checked' : ''}> ❤❤ Use +2 extra hearts (${hearts} left) · ${MY('နှလုံး ၂ ခု အပို သုံးမယ်')}</label>` : ''}`;
+  box.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => { PROG.helperPick = +b.dataset.h; saveProg(); beep(700, .05); renderTeamPick(); }));
+  const hc = $('team-hearts'); if (hc) hc.addEventListener('change', () => { PROG.useHearts = hc.checked; saveProg(); });
+}
+/* what the helper eats after work: Mohinga if the level sells it, otherwise the main dish with every topping */
+function mealFor(cfg, helperId){
+  if (cfg.dishes.includes('mohinga')) {
+    const order = helperId === 2 ? ['ngaphe', 'egg'] : ['egg'];
+    return { dish: 'mohinga', order,
+      en: helperId === 2 ? '1 Mohinga with fish cake and boiled egg' : '1 Mohinga with boiled egg',
+      my: helperId === 2 ? 'ငါးဖယ်၊ အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး တစ်ပွဲ' : 'အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး တစ်ပွဲ' };
+  }
+  const dish = cfg.dishes[0], order = DISHES[dish].toppings.slice(), tops = order.map(id => TOPPINGS.find(t => t.id === id));
+  return { dish, order,
+    en: `1 ${DISHES[dish].en} with all the toppings (${tops.map(t => t.en.toLowerCase()).join(', ')})`,
+    my: `${tops.map(t => t.my).join('၊ ')} အကုန်ထည့်ထားတဲ့ ${DISHES[dish].my} တစ်ပွဲ` };
+}
+
+/* =========================================================
    FAMILY TRIPS: pictures (400 x 240)
    ========================================================= */
 const TV = inner => SV('0 0 400 240', inner, 'preserveAspectRatio="xMidYMid slice"');
@@ -3478,15 +3584,15 @@ const TRIP_ART = {
   beach: () => TV(`
     <rect width="400" height="240" fill="#BFE3F7" stroke="none"/>
     <circle cx="330" cy="46" r="24" fill="#F7C948" stroke-width="2.5"/>
-    <path d="M40 40 q10 -8 20 0 q10 -8 20 0 M250 30 q8 -6 16 0 q8 -6 16 0" stroke-width="2"/>
+    <g class="a-cloud"><path d="M40 40 q10 -8 20 0 q10 -8 20 0 M250 30 q8 -6 16 0 q8 -6 16 0" stroke-width="2"/></g>
     <path d="M0 110 Q100 100 200 110 T400 106 V160 H0Z" fill="#5AA7DA" stroke-width="2.5"/>
-    <path d="M30 126 q10 -4 20 0 M150 132 q10 -4 20 0 M290 124 q10 -4 20 0" stroke="#fff" stroke-width="2.5"/>
+    <g class="a-wave"><path d="M30 126 q10 -4 20 0 M150 132 q10 -4 20 0 M290 124 q10 -4 20 0" stroke="#fff" stroke-width="2.5"/></g>
     <path d="M0 150 Q100 136 200 148 T400 144 V240 H0Z" fill="#F3DCA8" stroke-width="2.5"/>
-    <path d="M0 150 Q100 136 200 148 T400 144" stroke="#fff" stroke-width="4"/>
+    <g class="a-wave2"><path d="M0 150 Q100 136 200 148 T400 144" stroke="#fff" stroke-width="4"/></g>
     ${palmD(36, 170, 2)}${palmD(372, 160, 1.8)}
     <path d="M300 236 L312 150" stroke="#8A5A3B" stroke-width="4"/>
     <path d="M262 160 Q312 108 362 150 Q340 144 312 152 Q288 144 262 160Z" fill="#E5533D" stroke-width="2.5"/>
-    ${fishBoat(200, 118, 1.2, '#F2B544')}
+    <g class="a-bob">${fishBoat(200, 118, 1.2, '#F2B544')}</g>
     <path d="M120 200 q8 -10 16 0 q-8 6 -16 0z" fill="#F4A6B7" stroke-width="2"/><path d="M220 214 l6 -8 l6 8z" fill="#fff" stroke-width="2"/>`),
   snorkel: () => TV(`
     <rect width="400" height="240" fill="#3E8FC8" stroke="none"/>
@@ -3494,10 +3600,10 @@ const TRIP_ART = {
     <path d="M0 200 Q60 180 120 196 Q200 176 280 196 Q340 182 400 196 V240 H0Z" fill="#F3DCA8" stroke-width="2.5"/>
     <path d="M40 200 q-10 -30 4 -50 M44 170 q12 -10 18 -24 M30 182 q-14 -8 -18 -20" stroke="#E5533D" stroke-width="6"/>
     <path d="M320 198 q-4 -24 10 -40 M330 170 q14 -6 20 -18 M316 180 q-12 -4 -16 -16" stroke="#F4A6B7" stroke-width="6"/>
-    <path d="M200 196 q-6 -20 0 -34 q8 14 0 34z M216 196 q-2 -24 8 -32 q2 18 -8 32z" fill="#7BC47F" stroke-width="2"/>
-    ${fishD(110, 110, 1.6)}${fishD(270, 90, 1.3, '#E5533D')}${fishD(300, 140, 1.1, '#F7C948')}${fishD(150, 160, 1.2, '#9B7BD0')}${fishD(80, 70, 1, '#fff')}
-    <circle cx="200" cy="70" r="5" stroke="#fff" stroke-width="2"/><circle cx="210" cy="52" r="3.5" stroke="#fff" stroke-width="2"/><circle cx="204" cy="38" r="2.5" stroke="#fff" stroke-width="2"/>
-    <g transform="translate(200 100)" class="ns"><circle cx="0" cy="0" r="18" fill="#F2C9A0" stroke-width="2.5"/><rect x="-16" y="-8" width="32" height="14" rx="6" fill="#BFE3F7" stroke-width="2.5"/><path d="M14 -6 q8 -10 6 -30" stroke="#F2B544" stroke-width="4"/><path d="M-16 -2 h-4 M16 -2 h4" stroke-width="2.5"/></g>`),
+    <g class="a-sway"><path d="M200 196 q-6 -20 0 -34 q8 14 0 34z M216 196 q-2 -24 8 -32 q2 18 -8 32z" fill="#7BC47F" stroke-width="2"/></g>
+    <g class="a-swim">${fishD(110, 110, 1.6)}</g><g class="a-swim b">${fishD(270, 90, 1.3, '#E5533D')}</g><g class="a-swim c">${fishD(300, 140, 1.1, '#F7C948')}</g><g class="a-swim d">${fishD(150, 160, 1.2, '#9B7BD0')}</g><g class="a-swim e">${fishD(80, 70, 1, '#fff')}</g>
+    <g class="a-bubble"><circle cx="200" cy="70" r="5" stroke="#fff" stroke-width="2"/><circle cx="210" cy="52" r="3.5" stroke="#fff" stroke-width="2"/><circle cx="204" cy="38" r="2.5" stroke="#fff" stroke-width="2"/></g>
+    <g class="a-bob"><g transform="translate(200 100)" class="ns"><circle cx="0" cy="0" r="18" fill="#F2C9A0" stroke-width="2.5"/><rect x="-16" y="-8" width="32" height="14" rx="6" fill="#BFE3F7" stroke-width="2.5"/><path d="M14 -6 q8 -10 6 -30" stroke="#F2B544" stroke-width="4"/><path d="M-16 -2 h-4 M16 -2 h4" stroke-width="2.5"/></g></g>`),
   seafood: () => TV(`
     <rect width="400" height="240" fill="#FFE9C4" stroke="none"/>
     <path d="M0 0 H400 V40 Q300 56 200 40 Q100 24 0 40Z" fill="#5AA7DA" stroke-width="2.5"/>
@@ -3510,18 +3616,18 @@ const TRIP_ART = {
     <ellipse cx="290" cy="160" rx="34" ry="22" fill="#E5533D" stroke-width="2.5"/>
     <path d="M258 150 q-20 -16 -10 -30 M322 150 q20 -16 10 -30 M262 170 l-18 10 M318 170 l18 10 M270 176 l-12 14 M310 176 l12 14" stroke="#E5533D" stroke-width="4"/>
     <circle cx="280" cy="152" r="2.5" fill="${INK}" stroke="none"/><circle cx="300" cy="152" r="2.5" fill="${INK}" stroke="none"/>
-    <path d="M200 120 q4 -10 0 -20 M216 120 q4 -10 0 -20" stroke="#C9BBA2" stroke-width="2.5"/>
+    <g class="a-steam"><path d="M110 130 q4 -10 0 -20 M126 130 q4 -10 0 -20 M280 124 q4 -10 0 -20 M296 124 q4 -10 0 -20" stroke="#C9BBA2" stroke-width="2.5"/></g>
     ${leaf(60, 196, -30, 1.2)}${leaf(350, 200, 30, 1.2)}`),
   /* Kyaikhtiyo, the Golden Rock */
   rock: () => TV(`
     <rect width="400" height="240" fill="#FFE3B3" stroke="none"/>
-    <path d="M40 40 q10 -8 20 0 q10 -8 20 0 M300 50 q8 -6 16 0 q8 -6 16 0" stroke-width="2"/>
+    <g class="a-cloud"><path d="M40 40 q10 -8 20 0 q10 -8 20 0 M300 50 q8 -6 16 0 q8 -6 16 0" stroke-width="2"/></g>
     <path d="M0 170 L80 110 L140 140 L210 80 L290 140 L360 100 L400 130 V240 H0Z" fill="#9DB8D9" stroke-width="2.5"/>
     <path d="M0 200 Q100 150 200 176 Q300 150 400 196 V240 H0Z" fill="#8FC07A" stroke-width="2.5"/>
     <path d="M150 176 L170 150 H240 L256 176Z" fill="#AEA89E" stroke-width="2.5"/>
     <g class="ns"><ellipse cx="206" cy="118" rx="44" ry="34" fill="#E9B949" stroke-width="3"/><path d="M176 104 q16 -14 36 -8" stroke="#FFF1B0" stroke-width="4"/>
     <path d="M194 88 Q194 66 206 62 Q218 66 218 88Z" fill="#F2C94C" stroke-width="2.5"/><path d="M206 62 V48" stroke-width="2.5"/></g>
-    <path d="M226 90 l8 -6 M180 76 l-8 -6 M230 70 l6 -10" stroke="#F7C948" stroke-width="3"/>
+    <g class="a-twinkle"><path d="M226 90 l8 -6 M180 76 l-8 -6 M230 70 l6 -10 M170 120 l-10 0 M244 116 l10 2" stroke="#F7C948" stroke-width="3"/></g>
     ${pineD(60, 210, 1.4)}${pineD(340, 214, 1.4)}${pineD(90, 220, 1)}`),
   trek: () => TV(`
     <rect width="400" height="240" fill="#FFE3B3" stroke="none"/>
@@ -3530,14 +3636,14 @@ const TRIP_ART = {
     <path d="M60 240 Q150 200 90 160 Q40 120 160 100 Q260 80 220 60 Q200 40 300 30" stroke="#F3DCA8" stroke-width="6" stroke-dasharray="6 8"/>
     <g transform="translate(296 26) scale(.4)" class="ns"><ellipse cx="0" cy="0" rx="30" ry="24" fill="#E9B949" stroke-width="5"/><path d="M-8 -20 Q-8 -36 0 -38 Q8 -36 8 -20Z" fill="#F2C94C" stroke-width="4"/></g>
     ${pineD(30, 120, 1.3)}${pineD(360, 200, 1.6)}${pineD(330, 120, 1.2)}${pineD(260, 210, 1.2)}
-    <g transform="translate(150 186)" class="ns"><circle cx="0" cy="-30" r="8" fill="#F2C9A0" stroke-width="2.2"/><path d="M0 -22 v18 M0 -4 l-6 14 M0 -4 l6 14 M0 -16 l10 6 M10 -10 l4 22" stroke-width="3"/></g>
-    <g transform="translate(186 170)" class="ns"><circle cx="0" cy="-30" r="7" fill="#F2C9A0" stroke-width="2.2"/><path d="M0 -23 v17 M0 -6 l-5 12 M0 -6 l5 12" stroke-width="3"/><rect x="-8" y="-22" width="8" height="12" fill="#5B8FC9" stroke-width="2"/></g>`),
+    <g class="a-walk"><g transform="translate(150 186)" class="ns"><circle cx="0" cy="-30" r="8" fill="#F2C9A0" stroke-width="2.2"/><path d="M0 -22 v18 M0 -4 l-6 14 M0 -4 l6 14 M0 -16 l10 6 M10 -10 l4 22" stroke-width="3"/></g>
+    <g transform="translate(186 170)" class="ns"><circle cx="0" cy="-30" r="7" fill="#F2C9A0" stroke-width="2.2"/><path d="M0 -23 v17 M0 -6 l-5 12 M0 -6 l5 12" stroke-width="3"/><rect x="-8" y="-22" width="8" height="12" fill="#5B8FC9" stroke-width="2"/></g></g>`),
   toygun: () => TV(`
     <rect width="400" height="240" fill="#FFE9C4" stroke="none"/>
     <path d="M20 40 L200 10 L380 40Z" fill="#B8322A" stroke-width="3"/>
     <path d="M30 40 V230 M370 40 V230" stroke="#8A5A3B" stroke-width="6"/>
     <path d="M30 70 H370 M30 130 H370" stroke="#8A5A3B" stroke-width="3"/>
-    ${[60, 130, 200, 270, 330].map((x, k) => `<g transform="translate(${x} ${k % 2 ? 108 : 102}) rotate(${k % 2 ? 8 : -8})" class="ns"><path d="M-26 -6 h44 v8 h-30 l-4 14 h-8 l2 -14 h-4z" fill="${['#C98B4E', '#E5533D', '#8A5A3B', '#5B8FC9', '#C98B4E'][k]}" stroke-width="2.2"/><path d="M-18 -30 V-6" stroke-width="1.6"/></g>`).join('')}
+    ${[60, 130, 200, 270, 330].map((x, k) => `<g class="a-swing" style="animation-delay:-${k * .4}s"><g transform="translate(${x} ${k % 2 ? 108 : 102}) rotate(${k % 2 ? 8 : -8})" class="ns"><path d="M-26 -6 h44 v8 h-30 l-4 14 h-8 l2 -14 h-4z" fill="${['#C98B4E', '#E5533D', '#8A5A3B', '#5B8FC9', '#C98B4E'][k]}" stroke-width="2.2"/><path d="M-18 -30 V-6" stroke-width="1.6"/></g></g>`).join('')}
     ${[80, 160, 240, 320].map((x, k) => `<g transform="translate(${x} 170) rotate(${k % 2 ? -6 : 6})" class="ns"><path d="M-26 -6 h44 v8 h-30 l-4 14 h-8 l2 -14 h-4z" fill="${['#8A5A3B', '#C98B4E', '#F2B544', '#E5533D'][k]}" stroke-width="2.2"/></g>`).join('')}
     <rect x="130" y="200" width="140" height="30" rx="6" fill="#fff" stroke-width="2.5"/>
     <text x="200" y="221" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="17" fill="${INK}" stroke="none">wooden toys</text>`),
@@ -3553,7 +3659,7 @@ const TRIP_ART = {
     <rect x="0" y="146" width="400" height="94" fill="#8EC9F0" stroke="none"/>
     <path d="M0 146 H400" stroke-width="3"/>
     <path d="M0 160 H400" stroke="#C9503A" stroke-width="4" opacity=".4"/>
-    <path d="M30 180 q12 -5 24 0 M150 196 q12 -5 24 0 M280 184 q12 -5 24 0 M90 214 q12 -5 24 0 M330 216 q12 -5 24 0" stroke="#fff" stroke-width="2.5"/>
+    <g class="a-wave"><path d="M30 180 q12 -5 24 0 M150 196 q12 -5 24 0 M280 184 q12 -5 24 0 M90 214 q12 -5 24 0 M330 216 q12 -5 24 0" stroke="#fff" stroke-width="2.5"/></g>
     <path d="M200 160 L190 186 H170 M200 160 L210 186 H230" stroke="#8A5A3B" stroke-width="3" opacity=".45"/>
     ${treeD(30, 146, 1.4)}${treeD(372, 146, 1.4)}`),
   town: () => TV(`
@@ -3564,20 +3670,20 @@ const TRIP_ART = {
     <g class="ns"><rect x="96" y="80" width="28" height="80" fill="#fff" stroke-width="2.5"/><circle cx="110" cy="100" r="9" fill="#FFF8EE" stroke-width="2.2"/><path d="M110 100 v-5 M110 100 h4" stroke-width="1.8"/><path d="M92 80 L110 60 L128 80Z" fill="#B8322A" stroke-width="2.5"/></g>
     <rect x="0" y="160" width="400" height="80" fill="#CFC6B6" stroke-width="2.5"/>
     <path d="M0 200 h40 M80 200 h40 M160 200 h40 M240 200 h40 M320 200 h40" stroke="#fff" stroke-width="4"/>
-    <g transform="translate(170 196)" class="ns"><circle cx="-30" cy="18" r="14" fill="#fff" stroke-width="3"/><circle cx="20" cy="18" r="14" fill="#fff" stroke-width="3"/><path d="M-30 18 L-6 -6 H20 L20 18 M-6 -6 L-14 -22 h-8" stroke-width="3"/><rect x="-2" y="-30" width="32" height="26" rx="4" fill="#5B8FC9" stroke-width="2.5"/><path d="M-4 -30 Q14 -44 32 -30" fill="#E5533D" stroke-width="2.2"/></g>`),
+    <g class="a-drive"><g transform="translate(170 196)" class="ns"><circle cx="-30" cy="18" r="14" fill="#fff" stroke-width="3"/><circle cx="20" cy="18" r="14" fill="#fff" stroke-width="3"/><path d="M-30 18 L-6 -6 H20 L20 18 M-6 -6 L-14 -22 h-8" stroke-width="3"/><rect x="-2" y="-30" width="32" height="26" rx="4" fill="#5B8FC9" stroke-width="2.5"/><path d="M-4 -30 Q14 -44 32 -30" fill="#E5533D" stroke-width="2.2"/></g></g>`),
   foodtour: () => TV(`
     <rect width="400" height="240" fill="#FFE9C4" stroke="none"/>
     <rect x="0" y="0" width="400" height="30" fill="#B8322A" stroke="none"/>
     <rect x="16" y="110" width="368" height="120" rx="12" fill="#D7A86E" stroke-width="3"/>
-    <g transform="translate(110 156) scale(1.3)" class="ns"><circle r="34" fill="#fff" stroke-width="2.5"/><circle r="27" fill="#F3E2B8" stroke-width="2"/><path d="M-20 -2 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M-18 8 q4 -4 8 0 t8 0 t8 0 t8 0" stroke="#fff" stroke-width="3"/><path d="M-6 -14 q8 -6 16 2" stroke="#C98B4E" stroke-width="4"/><circle cx="12" cy="12" r="4" fill="#E5533D" stroke-width="1.6"/></g>
-    <g transform="translate(250 150)" class="ns"><path d="M-18 -26 h36 l-4 40 h-28z" fill="#fff" stroke-width="2.5"/><path d="M-16 -16 h32 l-3 28 h-26z" fill="#C98B4E" stroke="none"/><path d="M18 -16 q12 2 8 16 q-4 6 -10 4" stroke-width="2.5"/><path d="M-6 -36 q4 -6 0 -10 M6 -36 q4 -6 0 -10" stroke="#C9BBA2" stroke-width="2"/></g>
+    <g class="a-steam"><path d="M100 104 q4 -10 0 -20 M116 104 q4 -10 0 -20" stroke="#C9BBA2" stroke-width="2.5"/></g><g transform="translate(110 156) scale(1.3)" class="ns"><circle r="34" fill="#fff" stroke-width="2.5"/><circle r="27" fill="#F3E2B8" stroke-width="2"/><path d="M-20 -2 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M-18 8 q4 -4 8 0 t8 0 t8 0 t8 0" stroke="#fff" stroke-width="3"/><path d="M-6 -14 q8 -6 16 2" stroke="#C98B4E" stroke-width="4"/><circle cx="12" cy="12" r="4" fill="#E5533D" stroke-width="1.6"/></g>
+    <g transform="translate(250 150)" class="ns"><path d="M-18 -26 h36 l-4 40 h-28z" fill="#fff" stroke-width="2.5"/><path d="M-16 -16 h32 l-3 28 h-26z" fill="#C98B4E" stroke="none"/><path d="M18 -16 q12 2 8 16 q-4 6 -10 4" stroke-width="2.5"/><g class="a-steam"><path d="M-6 -36 q4 -6 0 -10 M6 -36 q4 -6 0 -10" stroke="#C9BBA2" stroke-width="2"/></g></g>
     <g transform="translate(320 176)" class="ns"><ellipse rx="40" ry="16" fill="#fff" stroke-width="2.5"/><rect x="-26" y="-14" width="16" height="14" rx="3" fill="#F7C948" stroke-width="2"/><rect x="-6" y="-16" width="16" height="16" rx="3" fill="#9BCB5A" stroke-width="2"/><rect x="14" y="-14" width="16" height="14" rx="3" fill="#F4A6B7" stroke-width="2"/></g>`),
   snacks: () => TV(`
     <rect width="400" height="240" fill="#FFF3DA" stroke="none"/>
     <rect x="20" y="20" width="360" height="200" rx="10" fill="#E9D7BC" stroke-width="3"/>
     <path d="M20 86 H380 M20 152 H380" stroke="#8A5A3B" stroke-width="5"/>
     ${[0, 1, 2].map(r => [0, 1, 2, 3, 4, 5].map(k => { const x = 46 + k * 56, y = 34 + r * 66, c = ['#F2B544', '#E5533D', '#9BCB5A', '#5B8FC9', '#F4A6B7', '#C98B4E'][(k + r * 2) % 6];
-      return `<path d="M${x} ${y} h36 l-3 46 h-30z" fill="${c}" stroke-width="2.2"/><path d="M${x} ${y + 6} h36" stroke="#fff" stroke-width="2"/><circle cx="${x + 18}" cy="${y + 26}" r="7" fill="#fff" stroke-width="1.6"/>`; }).join('')).join('')}`)
+      return `<g class="a-hop" style="animation-delay:-${(k + r) * .25}s"><path d="M${x} ${y} h36 l-3 46 h-30z" fill="${c}" stroke-width="2.2"/><path d="M${x} ${y + 6} h36" stroke="#fff" stroke-width="2"/><circle cx="${x + 18}" cy="${y + 26}" r="7" fill="#fff" stroke-width="1.6"/></g>`; }).join('')).join('')}`)
 };
 
 /* =========================================================
@@ -3649,12 +3755,12 @@ function renderMapRegion(){
   renderTreasures(ids);
   let extra = '';
   if (mapRegion === 'yangon') {
-    if (tripsOpen()) extra += `<button class="node trip signpost" data-trips="1" style="left:${YGN_TRIPS[0] / 4}%;top:${YGN_TRIPS[1] / 8.2}%">${art('tripbeach')}${PROG.tripsSeen ? '' : '<span class="badge newb">NEW</span>'}<span class="nlbl">Family trips<br>${MY('မိသားစု ခရီးထွက်')}</span></button>`;
+    if (false) extra += `<button class="node trip signpost" data-trips="1" style="left:${YGN_TRIPS[0] / 4}%;top:${YGN_TRIPS[1] / 8.2}%">${art('tripbeach')}${PROG.tripsSeen ? '' : '<span class="badge newb">NEW</span>'}<span class="nlbl">Family trips<br>${MY('မိသားစု ခရီးထွက်')}</span></button>`;
   } else {
     const [yx, yy] = MM_SPOTS.yangon, [px, py] = MM_SPOTS.pyay;
     extra += `<button class="node done ygn" data-region="yangon" style="left:${yx / 4}%;top:${yy / 8.2}%">${art('pagoda')}<span class="badge">✓</span><span class="nlbl">Yangon<br>${MY('ရန်ကုန်')}</span></button>`;
     extra += `<button class="node locked soonnode" style="left:${px / 4}%;top:${py / 8.2}%">${art('stupa2')}<span class="badge soonb">Soon</span><span class="nlbl">Pyay · coming soon<br>${MY('ပြည် · မကြာမီ')}</span></button>`;
-    TRIPS.forEach(tr => { const [x, y] = MM_SPOTS[tr.key]; extra += tripNode(tr, x, y); });
+
   }
   const frontier = Math.min(PROG.unlocked, OPEN_LEVELS) - 1;
   let dusk = '';
@@ -3752,6 +3858,71 @@ function askTrip(key){
     startTrip(key);
   });
 }
+
+/* =========================================================
+   TRIP SOUNDS and the camera moment
+   ========================================================= */
+function noiseHit(dur, freq, type = 'bandpass', peak = 0.2, q = 1, sweepTo){
+  const c = ctx(); if (!c) return;
+  try {
+    const len = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime;
+    n.buffer = buf; f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q;
+    if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + Math.min(.3, dur / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(f); f.connect(g); g.connect(c.destination); n.start(t); n.stop(t + dur + .02);
+  } catch (e) {}
+}
+const SFX = {
+  waves:  () => noiseHit(2.4, 500, 'lowpass', 0.18, 0.7, 1400),
+  bubble: () => { [0, 140, 260].forEach((d, k) => setTimeout(() => { const c = ctx(); if (!c) return; try { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.frequency.setValueAtTime(380 + k * 90, t); o.frequency.exponentialRampToValueAtTime(900 + k * 150, t + .09); g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.0001, t + .12); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .14); } catch (e) {} }, d)); },
+  splash: () => noiseHit(0.6, 1200, 'bandpass', 0.25, 0.8, 300),
+  sizzle: () => { if (typeof sizzle === 'function') sizzle(); },
+  steps:  () => { for (let k = 0; k < 6; k++) setTimeout(() => thump(.5), k * 320); },
+  wood:   () => { [0, 160, 320].forEach(d => setTimeout(() => { beep(880, .04, 'square'); beep(440, .05, 'triangle'); }, d)); setTimeout(() => noiseHit(.12, 2500, 'bandpass', .25, 2), 560); },
+  bell:   () => { [0, 220].forEach(d => setTimeout(() => { beep(2093, .25, 'sine'); beep(3136, .15, 'sine'); }, d)); },
+  slurp:  () => { noiseHit(0.5, 600, 'bandpass', 0.18, 4, 2400); setTimeout(() => { beep(523, .1, 'triangle'); beep(659, .12, 'triangle'); }, 600); },
+  crinkle:() => { for (let k = 0; k < 5; k++) setTimeout(() => noiseHit(.07, 4000 + Math.random() * 2000, 'highpass', .12), k * 70); setTimeout(() => { beep(1568, .08, 'triangle'); setTimeout(() => beep(2093, .2, 'triangle'), 90); }, 500); },
+  temple: () => { beep(1318, .6, 'sine'); setTimeout(() => beep(1760, .6, 'sine'), 300); },
+  water:  () => noiseHit(1.6, 700, 'lowpass', 0.12, 0.7, 1200),
+  shutter:() => { noiseHit(.05, 3000, 'highpass', .35); setTimeout(() => noiseHit(.07, 1800, 'bandpass', .3, 2), 70); }
+};
+/* which sound goes with which picture, and how often it repeats while you look at it */
+const TRIP_SFX = { beach: ['waves', 4200], snorkel: ['bubble', 1300], seafood: ['sizzle', 2600], rock: ['temple', 5000], trek: ['steps', 2400],
+                   toygun: ['wood', 3000], moat: ['water', 4000], town: ['bell', 3500], foodtour: ['slurp', 3800], snacks: ['crinkle', 3600] };
+let tripLoop = null;
+function tripAmbience(artKey){
+  clearInterval(tripLoop); tripLoop = null;
+  const sfx = TRIP_SFX[artKey]; if (!sfx) return;
+  if (artKey === 'snorkel') SFX.splash();
+  SFX[sfx[0]]();
+  tripLoop = setInterval(() => { if (!$('s-trip').classList.contains('active')) { clearInterval(tripLoop); return; } SFX[sfx[0]](); }, sfx[1]);
+}
+const CAMERA_SVG = `<svg viewBox="0 0 120 90"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><rect x="6" y="20" width="108" height="64" rx="12" fill="#3B3432"/><path d="M38 20 l8 -12 h28 l8 12z" fill="#3B3432"/><circle cx="60" cy="52" r="22" fill="#5E8FD0"/><circle cx="60" cy="52" r="13" fill="#2F2A28"/><circle cx="54" cy="46" r="4" fill="#fff" stroke="none"/><rect x="88" y="28" width="16" height="9" rx="2" fill="#F7C948"/><rect x="14" y="12" width="16" height="8" rx="2" fill="#E5533D"/></g></svg>`;
+/* the camera pops up, everyone counts 1-2-3 in time with the music, then click! */
+function photoMoment(done){
+  const sc = $('trip-scene');
+  const cam = document.createElement('div'); cam.className = 'cam';
+  cam.innerHTML = `<div class="camsvg">${CAMERA_SVG}</div><div class="count"></div>`;
+  sc.appendChild(cam);
+  document.querySelectorAll('.trip-act').forEach(b => b.disabled = true);
+  duck(true);
+  const beat = 60 / (music.tempo || 84) * 1000;
+  const nums = [['1', '၁', 660], ['2', '၂', 660], ['3', '၃', 988]];
+  nums.forEach(([n, m, f], k) => setTimeout(() => {
+    const c = cam.querySelector('.count'); c.className = 'count'; void c.offsetWidth; c.className = 'count go';
+    c.innerHTML = `${n}<span class="my">${m}</span>`; beep(f, .14, 'triangle'); if (k === 2) beep(f * 1.5, .14, 'triangle');
+  }, 400 + k * beat));
+  setTimeout(() => {
+    cam.remove();
+    const fl = document.createElement('div'); fl.className = 'flash'; sc.appendChild(fl); setTimeout(() => fl.remove(), 700);
+    SFX.shutter(); duck(false);
+    document.querySelectorAll('.trip-act').forEach(b => b.disabled = false);
+    done && done();
+  }, 400 + 3 * beat + 300);
+}
+
 let TRIP = null;
 function startTrip(key){
   stopTimers(); setTheme('trip'); setTempo(80);
@@ -3771,6 +3942,7 @@ function tripView(act){
   const fam = showFam ? `<div class="trip-fam"><span class="tf gma">${grandmaSVG(false)}</span><span class="tf mom">${momSVG(false)}</span><span class="tf dad">${dadSVG(false)}</span></div>` : '';
   $('trip-scene').innerHTML = picture + fam;
   $('trip-scene').classList.remove('pop'); void $('trip-scene').offsetWidth; $('trip-scene').classList.add('pop');
+  tripAmbience(act ? act.art : tr.scene);
 }
 function tripSay(who, mm, en){
   const [wm, we] = WHO_NAME[who] || WHO_NAME.mom;
@@ -3785,18 +3957,16 @@ function doActivity(key){
   const tr = TRIP.tr, a = tr.acts.find(x => x.key === key), st = PROG.trips[tr.key];
   tripView(a);
   tripSay(a.who, a.say[0], a.say[1]);
-  if (a.photo) {
-    const f = document.createElement('div'); f.className = 'flash'; $('trip-scene').appendChild(f); setTimeout(() => f.remove(), 700);
-    beep(1800, .04, 'square'); setTimeout(() => beep(1200, .05, 'square'), 60);
-    st.photos = (st.photos || 0) + 1;
-  } else { good(); }
   const first = !st.done[key]; st.done[key] = true; saveProg();
-  renderTripActs(); renderAlbum();
+  if (a.photo) {
+    photoMoment(() => { st.photos = (st.photos || 0) + 1; saveProg(); renderTripActs(); renderAlbum(); });
+  } else { good(); renderTripActs(); renderAlbum(); }
   if (first && tr.acts.every(x => st.done[x.key])) setTimeout(() => {
+    if (!$('s-trip').classList.contains('active')) return;
     tripView(null);
     tripSay('all', 'ပျော်စရာ ကောင်းလိုက်တဲ့ ခရီးလေး!\nအိမ်ပြန်ပြီး မနက်စာ ဆက်ရောင်းကြမယ်။', 'What a wonderful trip! Let\'s go home and sell more breakfast.');
     [660, 880, 1046, 1318].forEach((q, k) => setTimeout(() => beep(q, .12, 'triangle'), k * 120));
-  }, 2600);
+  }, a.photo ? 4800 : 2600);
 }
 /* photos taken on this trip: little polaroids of the family at the place */
 function renderAlbum(){
@@ -3815,61 +3985,69 @@ $('trips-map').addEventListener('click', () => showMap(mapSel));
    ========================================================= */
 /* Each treasure has two places it can go (one for the Pagoda). x, y = centre in the house picture (400 x 380), s = size */
 const DECOR = {
-  lotus:    [ { id: 'shrine',  my: 'ဘုရားကပ်မယ်',                en: 'Offer it at the shrine',         x: 102, y: 146, s: 42 },
-              { id: 'stall',   my: 'ဆိုင်ထဲ အလှဆင်မယ်',            en: 'Decorate the stall',             x: 188, y: 270, s: 42 } ],
-  chinlone: [ { id: 'hang',    my: 'ဆိုင်မှာချိတ်ထားမယ်',            en: 'Hang it at the stall',           x: 92, y: 254, s: 38, hang: true },
-              { id: 'home',    my: 'အိမ်ထဲမှာသိမ်းထားမယ်',          en: 'Keep it inside the home',        x: 236, y: 156, s: 35 } ],
-  lacquer:  [ { id: 'snacks',  my: 'ဆိုင်မှာမုန့်ထည့်မယ်',           en: 'Use it for snacks at the stall', x: 268, y: 270, s: 50, snacks: true },
-              { id: 'display', my: 'အလှပြဖို့ပဲတင်ထားမယ်',          en: 'Just put it on display',          x: 266, y: 154, s: 38 } ],
-  thanaka:  [ { id: 'home',    my: 'အိမ်မှာ နေ့တိုင်းလိမ်းဖို့ ထားမယ်', en: 'Keep it at home for daily use',  x: 296, y: 156, s: 35 },
-              { id: 'stall',   my: 'ဆိုင်မှာ ပြထားမယ်',              en: 'Show it at the stall',           x: 228, y: 272, s: 40 } ],
-  parasol:  [ { id: 'hang',    my: 'ဆိုင်မှာအလှချိတ်ထားမယ်',         en: 'Hang it at the stall',           x: 322, y: 250, s: 58, hang: true },
-              { id: 'home',    my: 'အိမ်မှာသိမ်းထားမယ်',             en: 'Keep it at home',                x: 323, y: 145, s: 42, tilt: -16 } ],
-  pagoda:   [ { id: 'shrine',  my: 'အိမ်ပေါ်မှာ ဝတ်ပြုဖို့တင်ထားမယ်',   en: 'Place it upstairs for prayer',   x: 146, y: 138, s: 50 },
-              { id: 'shelf',   my: 'ဆိုင်ရဲ့ အပေါ်စင်မှာ တင်ထားမယ်',      en: 'Keep it on the high shelf at the stall', x: 148, y: 244, s: 36 } ],
-  saung:    [ { id: 'stall',   my: 'ဆိုင်မှာ ထားမယ်',                en: 'Keep it at the stall',           x: 368, y: 304, s: 42 } ],
-  mrauku:   [ { id: 'garden',  my: 'ခြံထဲမှာ ထားမယ်',               en: 'Put it in the garden',           x: 300, y: 354, s: 40 } ],
-  shanhat:  [ { id: 'hang',    my: 'ဆိုင်မှာ ချိတ်ထားမယ်',            en: 'Hang it at the stall',           x: 206, y: 248, s: 40, hang: true } ],
-  shanbag:  [ { id: 'home',    my: 'အိမ်ထဲမှာ ချိတ်ထားမယ်',           en: 'Hang it inside the home',        x: 199, y: 146, s: 30 } ]
+  lotus:    [ { id: 'shrine',  my: 'ဘုရားကပ်မယ်',                en: 'Offer it at the shrine upstairs', x: 52,  y: 182, s: 44 },
+              { id: 'stall',   my: 'ဆိုင်ထဲ အလှဆင်မယ်',            en: 'Decorate the stall',             x: 170, y: 418, s: 44 } ],
+  chinlone: [ { id: 'hang',    my: 'ဆိုင်မှာချိတ်ထားမယ်',            en: 'Hang it at the stall',           x: 84,  y: 372, s: 48, hang: true },
+              { id: 'home',    my: 'အိမ်ထဲမှာသိမ်းထားမယ်',          en: 'Keep it inside the home',        x: 212, y: 136, s: 42 } ],
+  lacquer:  [ { id: 'snacks',  my: 'ဆိုင်မှာမုန့်ထည့်မယ်',           en: 'Use it for snacks at the stall', x: 290, y: 412, s: 56, snacks: true },
+              { id: 'display', my: 'အလှပြဖို့ပဲတင်ထားမယ်',          en: 'Just put it on display',          x: 266, y: 134, s: 48 } ],
+  thanaka:  [ { id: 'home',    my: 'အိမ်မှာ နေ့တိုင်းလိမ်းဖို့ ထားမယ်', en: 'Keep it at home for daily use',  x: 318, y: 140, s: 42 },
+              { id: 'stall',   my: 'ဆိုင်မှာ ပြထားမယ်',              en: 'Show it at the stall',           x: 228, y: 422, s: 42 } ],
+  parasol:  [ { id: 'hang',    my: 'ဆိုင်မှာအလှချိတ်ထားမယ်',         en: 'Hang it at the stall',           x: 334, y: 372, s: 66, hang: true },
+              { id: 'home',    my: 'အိမ်မှာသိမ်းထားမယ်',             en: 'Keep it at home',                x: 352, y: 214, s: 58, tilt: -14 } ],
+  pagoda:   [ { id: 'shrine',  my: 'အိမ်ပေါ်မှာ ဝတ်ပြုဖို့တင်ထားမယ်',   en: 'Place it upstairs for prayer',   x: 98,  y: 168, s: 62 },
+              { id: 'shelf',   my: 'ဆိုင်ရဲ့ အပေါ်စင်မှာ တင်ထားမယ်',      en: 'Keep it on the high shelf at the stall', x: 90, y: 368, s: 50 } ],
+  saung:    [ { id: 'stall',   my: 'ဆိုင်မှာ ထားမယ်',                en: 'Keep it at the stall',           x: 352, y: 410, s: 58 },
+              { id: 'home',    my: 'အိမ်ထဲမှာ တီးဖို့ ထားမယ်',          en: 'Keep it at home to play',        x: 262, y: 230, s: 56 } ],
+  mrauku:   [ { id: 'shrine',  my: 'အိမ်ပေါ်မှာ ဝတ်ပြုဖို့တင်ထားမယ်',   en: 'Place it upstairs for prayer',   x: 146, y: 176, s: 50 } ],
+  shanhat:  [ { id: 'hang',    my: 'ဆိုင်မှာ ချိတ်ထားမယ်',            en: 'Hang it at the stall',           x: 206, y: 368, s: 54, hang: true } ],
+  shanbag:  [ { id: 'home',    my: 'အိမ်ထဲမှာ ချိတ်ထားမယ်',           en: 'Hang it inside the home',        x: 206, y: 214, s: 44 } ]
 };
 PROG.decor = PROG.decor || {};
+const HOME_H = 560;   // the house picture is 400 x 560
 
 function homeSVG(){
-  return SV('0 0 400 380', `
-    <rect x="0" y="0" width="400" height="380" fill="#FFE9C4" stroke="none"/>
-    <circle cx="352" cy="36" r="16" fill="#F7C948" stroke-width="2.5"/>
-    <path d="M0 330 H400 V380 H0Z" fill="#CFE3A8" stroke-width="2.5"/>
-    <path d="M30 95 L76 40 H324 L370 95Z" fill="#D9D0F5"/>
-    <path d="M90 60 h60 M180 54 h90 M110 78 h40" stroke="#fff" stroke-width="4"/>
-    <rect x="55" y="95" width="290" height="92" fill="#B8322A"/>
-    <rect x="68" y="108" width="118" height="68" fill="#F6DDB0"/>
-    <path d="M70 172 l20 -20 M90 174 l26 -26 M150 174 l30 -30" stroke="#E9C995" stroke-width="2"/>
-    <rect x="68" y="108" width="118" height="68" stroke="#FFF3DC" stroke-width="5"/>
-    <rect x="80" y="160" width="94" height="7" fill="#8A5A3B" stroke-width="2"/>
-    <rect x="214" y="108" width="118" height="68" fill="#F6DDB0"/>
-    <path d="M216 172 l20 -20 M296 174 l30 -30" stroke="#E9C995" stroke-width="2"/>
-    <rect x="214" y="108" width="118" height="68" stroke="#FFF3DC" stroke-width="5"/>
-    <rect x="224" y="166" width="100" height="6" fill="#8A5A3B" stroke-width="2"/>
-    <rect x="120" y="188" width="212" height="28" fill="#FFFFFF"/>
-    <text x="226" y="208" text-anchor="middle" font-family="Noto Sans Myanmar, Padauk, sans-serif" font-size="15" font-weight="700" fill="${INK}" stroke="none">ဌေးဌေးမနက်စာ</text>
-    ${[0,1,2,3,4,5,6,7,8,9,10,11].map(i => `<path d="M${50 + i * 25} 218 h25 v10 q-12.5 10 -25 0z" fill="${i % 2 ? '#FFF3DC' : '#B8322A'}" stroke-width="2"/>`).join('')}
-    <rect x="55" y="230" width="290" height="100" fill="#F1DEC0"/>
-    <path d="M62 230 V330 M200 230 V330 M338 230 V330" stroke-width="5"/>
-    <rect x="122" y="261" width="54" height="6" fill="#8A5A3B" stroke-width="2"/><path d="M128 267 l6 8 M170 267 l-6 8" stroke-width="2"/>
-    <rect x="148" y="284" width="190" height="46" fill="#8A5A3B"/>
-    <path d="M160 328 l20 -40 M180 328 l20 -40 M200 328 l20 -40 M240 328 l20 -40 M260 328 l20 -40 M280 328 l20 -40 M300 328 l20 -40" stroke="#5E3A22" stroke-width="2.5"/>
-    <rect x="144" y="280" width="198" height="7" fill="#B7793E"/>
-    <ellipse cx="100" cy="304" rx="26" ry="6" fill="#B7793E"/><path d="M84 308 v20 M116 308 v20" stroke-width="3"/>
-    <rect x="70" y="314" width="12" height="14" fill="#E5533D" stroke-width="2"/><rect x="118" y="314" width="12" height="14" fill="#5B8FC9" stroke-width="2"/>
-    <path d="M30 330 Q34 280 32 250" stroke="#7FB069" stroke-width="10"/>
-    <path d="M6 240 Q-4 196 30 186 Q60 176 72 206 Q84 238 56 252 Q28 262 6 240Z" fill="#ADF0A0"/>
-    <path d="M0 330 H400" stroke-width="4"/>
-    <path d="M352 330 V284 M372 330 V290 M392 330 V286 M346 300 H400" stroke-width="3"/>`, 'preserveAspectRatio="xMidYMid meet"');
+  return SV('0 0 400 560', `
+    <rect x="0" y="0" width="400" height="560" fill="#FFE9C4" stroke="none"/>
+    <circle cx="368" cy="26" r="15" fill="#F7C948" stroke-width="2.5"/>
+    <path d="M6 82 L46 14 H354 L394 82Z" fill="#D9D0F5"/>
+    <path d="M80 36 h70 M180 30 h100 M110 58 h50 M260 56 h60" stroke="#fff" stroke-width="4"/>
+    <rect x="12" y="82" width="376" height="186" fill="#B8322A"/>
+    <rect x="24" y="94" width="352" height="164" fill="#F6DDB0"/>
+    <path d="M24 258 H376" stroke-width="3"/>
+    <path d="M176 94 V258" stroke="#E9C995" stroke-width="4"/>
+    <rect x="30" y="100" width="140" height="70" rx="6" fill="#F9E7C2" stroke="#E9C995" stroke-width="2"/>
+    <path d="M44 104 q56 -10 112 0" stroke="#F2B544" stroke-width="3"/>
+    <rect x="30" y="204" width="140" height="10" fill="#8A5A3B" stroke-width="2.5"/>
+    <path d="M30 214 h140 v10 q-70 10 -140 0z" fill="#B8322A" stroke-width="2"/>
+    <path d="M40 214 v40 M160 214 v40" stroke="#8A5A3B" stroke-width="4"/>
+    <text x="100" y="246" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="12" fill="#8A5A3B" stroke="none">shrine</text>
+    <rect x="186" y="160" width="182" height="8" fill="#8A5A3B" stroke-width="2.5"/>
+    <path d="M196 168 l8 10 M358 168 l-8 10" stroke-width="2"/>
+    <rect x="186" y="246" width="182" height="10" rx="3" fill="#D7A86E" stroke-width="2"/>
+    <path d="M196 251 h162" stroke="#B8854C" stroke-width="2" stroke-dasharray="6 5"/>
+    <rect x="96" y="272" width="208" height="32" fill="#FFFFFF"/>
+    <text x="200" y="294" text-anchor="middle" font-family="Noto Sans Myanmar, Padauk, sans-serif" font-size="16" font-weight="700" fill="${INK}" stroke="none">ဌေးဌေးမနက်စာ</text>
+    ${Array.from({ length: 16 }, (_, i) => `<path d="M${i * 25} 306 h25 v10 q-12.5 10 -25 0z" fill="${i % 2 ? '#FFF3DC' : '#B8322A'}" stroke-width="2"/>`).join('')}
+    <rect x="12" y="318" width="376" height="172" fill="#F1DEC0"/>
+    <path d="M20 318 V490 M200 318 V340 M380 318 V490" stroke-width="5"/>
+    <path d="M20 332 H380" stroke="#8A5A3B" stroke-width="3"/>
+    <rect x="40" y="394" width="100" height="8" fill="#8A5A3B" stroke-width="2"/><path d="M48 402 l6 10 M132 402 l-6 10" stroke-width="2"/>
+    <rect x="150" y="442" width="236" height="48" fill="#8A5A3B"/>
+    <path d="M166 488 l18 -42 M188 488 l18 -42 M210 488 l18 -42 M250 488 l18 -42 M272 488 l18 -42 M294 488 l18 -42 M316 488 l18 -42 M338 488 l18 -42" stroke="#5E3A22" stroke-width="2.5"/>
+    <rect x="146" y="436" width="244" height="8" fill="#B7793E"/>
+    <ellipse cx="80" cy="452" rx="30" ry="7" fill="#B7793E"/><path d="M62 457 v28 M98 457 v28" stroke-width="3"/>
+    <rect x="34" y="468" width="14" height="18" fill="#E5533D" stroke-width="2"/><rect x="112" y="468" width="14" height="18" fill="#5B8FC9" stroke-width="2"/>
+    <path d="M0 490 H400 V560 H0Z" fill="#CFE3A8"/>
+    <path d="M0 490 H400" stroke-width="4"/>
+    <path d="M30 530 q4 -12 8 0 q4 -12 8 0 M330 528 q4 -12 8 0 q4 -12 8 0" stroke="#4E9450" stroke-width="2.5"/>
+    <circle cx="34" cy="520" r="4" fill="#F4A6B7" stroke-width="1.6"/><circle cx="344" cy="518" r="4" fill="#F7C948" stroke-width="1.6"/>`, 'preserveAspectRatio="xMidYMid meet"');
 }
 
 let homeNext = null;   // what "Continue" does
 function showHome(opts = {}){
   stopTimers(); setTempo(84);
+  Object.keys(PROG.decor).forEach(k => { const opts = DECOR[k] || []; if (opts.length && !opts.some(o => o.id === PROG.decor[k])) PROG.decor[k] = opts[0].id; });   // moved spots
   homeNext = opts.next || (() => showMap());
   $('home-msg').style.display = opts.intro ? '' : 'none';
   $('home-goals').innerHTML = TREASURES.map(t => `<span class="hg ${PROG.got.includes(t.key) ? 'got' : ''}">${DOODLES[t.key]}</span>`).join('');
@@ -3884,7 +4062,7 @@ function renderHome(highlight){
     const o = (DECOR[key] || []).find(d => d.id === spot); if (!o) return '';
     const cls = ['hitem', o.hang ? 'hang' : '', key === highlight ? 'new' : ''].join(' ');
     const extra = o.snacks ? `<span class="snack">${DOODLES.pegyaw}</span>` : '';
-    return `<button class="${cls}" data-key="${key}" style="left:${o.x / 4}%;top:${o.y / 3.8}%;width:${o.s / 4}%;margin-left:-${o.s / 8}%;margin-top:-${o.s / 8}%;${o.tilt ? `transform:rotate(${o.tilt}deg)` : ''}" aria-label="${TREASURES.find(t => t.key === key).en}">${DOODLES[key]}${extra}</button>`;
+    return `<button class="${cls}" data-key="${key}" style="left:${o.x / 4}%;top:${o.y / (HOME_H / 100)}%;width:${o.s / 4}%;margin-left:-${o.s / 8}%;margin-top:-${o.s / 8}%;${o.tilt ? `transform:rotate(${o.tilt}deg)` : ''}" aria-label="${TREASURES.find(t => t.key === key).en}">${DOODLES[key]}${extra}</button>`;
   }).join('');
   $('home').innerHTML = homeSVG() + items;
   $('home-list').innerHTML = `<div class="today-label">Your treasures · ${MY('ရတနာများ')}</div>` + (PROG.got.length ? PROG.got.map(key => {
