@@ -747,7 +747,7 @@ html,body{overflow-x:hidden}
 .rv-row button.on{background:#FFF0C2;box-shadow:0 0 0 4px rgba(242,181,68,.6),2px 3px 0 var(--ink)}
 #rv-text{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;border:2.5px solid var(--ink);border-radius:12px;padding:8px;margin-bottom:8px;resize:vertical}
 /* ---- night market ---- */
-#s-night{background:linear-gradient(#1E2647,#3A2E55 60%,#2A2340);margin:-12px;padding:12px;min-height:100vh}
+#s-night{background:linear-gradient(#1E2647,#3A2E55 60%,#2A2340);margin:-12px;padding:12px;min-height:100vh;max-width:none}
 #s-night .night-head{background:#FFF6E0}
 .night-scene{position:relative;padding:0;overflow:hidden;aspect-ratio:400/300;background:#26305A}
 .night-scene > svg{position:absolute;inset:0;width:100%;height:100%}
@@ -801,6 +801,62 @@ html,body{overflow-x:hidden}
 .nopt.on{background:#FFF0C2;box-shadow:0 0 0 3px rgba(242,181,68,.6)}
 .nopt .my{font-size:11px}
 .nmsg{text-align:center;font-size:16px;color:var(--green);min-height:22px;margin-top:6px}
+/* ---- night market world ---- */
+.night-view{position:relative;width:100%;height:68vh;min-height:420px;overflow:auto;border:2.5px solid var(--ink);border-radius:16px;background:#2B2448;box-shadow:3px 4px 0 #000;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+.night-world{position:relative;background:repeating-linear-gradient(0deg,#3A3050 0 2px,#41365A 2px 48px)}
+.wsky{position:absolute;left:0;top:0;right:0;height:190px}
+.wsky svg{width:100%;height:100%;display:block}
+.wsky .bulb{animation:bulb 1.6s ease-in-out infinite}
+.wsky .wheel{animation:wheel 20s linear infinite}
+.wsky .ripple{animation:wave 3s ease-in-out infinite alternate}
+.wrowtag{position:absolute;left:8px;z-index:3;font-size:13px;color:#FFE9B0;background:rgba(0,0,0,.35);border-radius:99px;padding:0 8px}
+.wrowtag .my{color:#FFE9B0;font-size:11px}
+.wstall{position:absolute;width:182px;height:178px;padding:0;border:none;background:none;cursor:pointer;font-family:inherit;color:var(--ink);z-index:2}
+.wstall:active{transform:translateY(2px)}
+.wsign{position:absolute;left:10px;right:10px;top:0;height:44px;background:var(--sc);border:2.5px solid var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;box-shadow:0 0 14px 3px rgba(255,214,120,.55),inset 0 0 0 3px #F7C948;color:#FFF8E6;z-index:3}
+.wsign .my{font-size:12.5px;color:#FFF8E6;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.wsign small{font-size:12px;opacity:.95}
+.wawn{position:absolute;left:0;right:0;top:44px;height:22px;z-index:2}
+.wawn svg{width:100%;height:100%;display:block}
+.wback{position:absolute;left:6px;right:6px;top:56px;height:80px;background:#F1DEC0;border:2.5px solid var(--ink);border-top:none;overflow:hidden}
+.wvendor{position:absolute;left:50%;bottom:-6px;width:58px;height:70px;transform:translateX(-50%)}
+.wvendor svg{width:100%;height:100%}
+.wbulbs{position:absolute;left:6px;right:6px;top:4px;display:flex;justify-content:space-between}
+.wbulbs i{width:8px;height:8px;border-radius:50%;background:#F7C948;box-shadow:0 0 8px 3px rgba(247,201,72,.9);animation:bulb 1.4s ease-in-out infinite}
+.wbulbs i:nth-child(2n){background:#F29E6B;animation-delay:-.7s}
+.wcounter{position:absolute;left:0;right:0;top:130px;height:44px;background:#8A5A3B;border:2.5px solid var(--ink);border-radius:4px;box-shadow:0 4px 0 #2A1E14}
+.wcounter::before{content:"";position:absolute;left:-3px;right:-3px;top:-8px;height:8px;background:#B7793E;border:2.5px solid var(--ink);border-radius:3px}
+.wgoods{position:absolute;left:0;right:0;top:-22px;display:flex;justify-content:center;gap:4px}
+.wgoods .art{width:36px;height:36px}
+.wgoods .emo{font-size:28px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.wwalk{position:absolute;left:0;right:0;background:linear-gradient(#5A5070,#4E4566);border-top:2px solid #2A2238;border-bottom:2px solid #2A2238;overflow:hidden}
+.wwalk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed rgba(255,255,255,.18)}
+.wwalk .walker{width:46px;height:58px}
+.wpost{position:absolute;top:6px;width:6px;height:60px;background:#2A2238;border-radius:3px}
+.wpost::after{content:"";position:absolute;left:-7px;top:-8px;width:20px;height:20px;border-radius:50%;background:#FFE08A;box-shadow:0 0 18px 8px rgba(255,214,120,.7)}
+.wqueue{position:absolute;z-index:3;display:flex;gap:2px;pointer-events:none}
+.wqueue span{width:40px;height:52px;display:block}
+.wqueue svg{width:100%;height:100%}
+.wme{position:absolute;z-index:5;width:52px;height:66px;pointer-events:none}
+.wme svg{width:100%;height:100%;filter:drop-shadow(0 0 6px #FFE08A)}
+.wme.flip svg{transform:scaleX(-1)}
+.wme.walking svg{animation:wbob .25s ease-in-out infinite alternate}
+.wme-tag{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:#F2B544;border:2px solid var(--ink);border-radius:99px;font-size:11px;padding:0 6px;white-space:nowrap}
+.night-hint{color:#FFE9B0;text-align:center;font-size:14px;margin:0 0 6px}
+.night-hint .my{color:#FFE9B0}
+/* the night market breaks out of the narrow column on wide screens */
+#s-night{width:min(96vw,1100px);margin-left:calc((100% - min(96vw,1100px)) / 2);box-sizing:border-box;border-radius:18px}
+#s-night .night-head{max-width:620px;margin-left:auto;margin-right:auto}
+#s-night #night-bag{max-width:420px;margin-left:auto;margin-right:auto;display:block}
+.night-world{margin:0 auto}
+@media (min-width:700px){ .night-view{height:74vh} }
+.wdeco{position:absolute;width:80px;height:80px;z-index:1;pointer-events:none}
+.wdeco .wtb{position:absolute;left:14px;bottom:0;width:52px;height:40px}
+.wdeco .wst{position:absolute;bottom:0;width:18px;height:22px}
+.wdeco .wst.l{left:0}.wdeco .wst.r{right:0}
+.wdeco .wsit{position:absolute;left:20px;bottom:24px;width:40px;height:50px;z-index:-1}
+.wdeco .wlan{position:absolute;left:32px;top:-70px;width:16px;height:28px;animation:swing 2.6s ease-in-out infinite;transform-origin:50% 0}
+.wdeco svg{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -1121,9 +1177,9 @@ html,body{overflow-x:hidden}
       <p class="my" style="font-size:18px;font-weight:700">ညစျေးတန်း</p>
       <p class="sub" style="font-size:14px">You're the customer tonight! Spend your savings on anything you like.<br><span class="my">ဒီည ဝယ်သူက ကိုယ်ပဲ! စုထားတဲ့ငွေနဲ့ ကြိုက်တာ ဝယ်ပါ</span></p>
     </div>
-    <div class="card night-scene" id="night-scene"></div>
+    <p class="night-hint">Drag to look around · tap a stall to walk there<br><span class="my">ဆွဲပြီး လှည့်ကြည့်ပါ · ဆိုင်ကို နှိပ်ရင် လမ်းလျှောက်သွားမယ်</span></p>
+    <div class="night-view" id="night-view"><div class="night-world" id="night-world"></div></div>
     <button class="btn" id="night-bag"></button>
-    <div id="night-rows"></div>
     <div class="mg-over" id="night-pop"></div>
   </section>
 
@@ -3816,20 +3872,91 @@ function walkersHTML(n){
   return Array.from({ length: n }, (_, k) => { const dir = k % 2 ? 'rtl' : 'ltr', dur = 14 + Math.random() * 12, delay = -Math.random() * dur;
     return `<span class="walker ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s;bottom:${2 + (k % 3) * 6}px"><span class="wbob">${customerSVG(newCustomer(), Math.random() < .5 ? 'happy' : '')}</span></span>`; }).join('');
 }
+/* =========================================================
+   NIGHT MARKET WORLD: a wide street you can drag around.
+   Sky band (pagoda · lights · lake with Ferris wheel), then 4 rows of stalls
+   with walkways between them where people stroll. Tap a stall and Htay Htay walks there.
+   ========================================================= */
+const NW = { W: 800, SKY: 190, ROW: 200, WALK: 86, PAD: 24, SW: 182 };
+function nightSkySVG(){
+  const W = NW.W, k = W / 800;
+  const lights = (y, n, x0, x1, sag) => Array.from({ length: n }, (_, k) => { const t = k / (n - 1), x = x0 + (x1 - x0) * t, yy = y + Math.sin(t * Math.PI) * sag;
+    return `<circle cx="${x}" cy="${yy}" r="4.5" fill="${['#F7C948', '#F29E6B', '#9FD3F2', '#F4A6B7'][k % 4]}" stroke-width="1.4" class="bulb" style="animation-delay:-${k * .21}s"/>`; }).join('');
+  const spokes = Array.from({ length: 10 }, (_, k) => { const a = k * Math.PI / 5; return `<path d="M0 0 L${Math.cos(a) * 66} ${Math.sin(a) * 66}" stroke="#F2C94C" stroke-width="2"/><rect x="${Math.cos(a) * 66 - 9}" y="${Math.sin(a) * 66 - 6}" width="18" height="12" rx="3" fill="${['#E5533D', '#5B8FC9', '#F2B544', '#7BC47F', '#F4A6B7'][k % 5]}" stroke-width="1.6"/>`; }).join('');
+  return SV(`0 0 ${NW.W} ${NW.SKY}`, `
+    <defs><radialGradient id="nglow"><stop offset="0" stop-color="#FFE08A" stop-opacity=".85"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${NW.W}" height="${NW.SKY}" fill="#232C55" stroke="none"/>
+    ${[[30, 24], [120, 14], [210, 40], [300, 18], [380, 50], [460, 22], [520, 60], [600, 16], [690, 34], [760, 20]].map(([x, y], q) => `<circle cx="${x * k}" cy="${y}" r="1.8" fill="#fff" stroke="none" class="bulb" style="animation-delay:-${q * .37}s"/>`).join('')}
+    <circle cx="${W * .52}" cy="38" r="17" fill="#FFF3C4" stroke-width="2"/>
+    <circle cx="110" cy="120" r="80" fill="url(#nglow)" stroke="none"/>
+    <path d="M20 168 Q110 92 210 168Z" fill="#3B3566" stroke-width="2.5"/>
+    <g transform="translate(110 160) scale(1.6)" class="ns"><path d="M-26 0 h52 v-6 h-8 Q16 -18 4 -26 Q2 -40 0 -50 Q-2 -40 -4 -26 Q-16 -18 -18 -6 h-8z" fill="#F2C94C" stroke-width="2.2"/></g>
+    <path d="M${W - 280} 190 Q${W - 240} 150 ${W} 140 V190Z" fill="#3E6F9F" stroke-width="2.5"/>
+    <path d="M${W - 220} 172 q14 -4 28 0 M${W - 140} 160 q14 -4 28 0 M${W - 80} 176 q14 -4 28 0" stroke="#F7C948" stroke-width="2.5" class="ripple"/>
+    <path d="M${W - 120} 150 L${W - 140} 74 M${W - 120} 150 L${W - 100} 74" stroke="#B9B0A6" stroke-width="6"/>
+    <g transform="translate(${W - 120} 72)"><g class="wheel"><circle r="66" stroke="#F2C94C" stroke-width="3"/><circle r="7" fill="#F2C94C" stroke-width="2"/>${spokes}</g></g>
+    <path d="M0 110 Q${W / 4} 140 ${W / 2} 110 T${W} 110" stroke="#1A1530" stroke-width="1.6"/>${lights(110, Math.round(21 * k), 6, W - 6, 24)}
+    <text x="${W * .38}" y="176" text-anchor="middle" font-family="Noto Sans Myanmar, Padauk, sans-serif" font-size="26" font-weight="700" fill="#FFE08A" stroke="#7A2E1E" stroke-width="1">ညစျေးတန်း</text>`, 'preserveAspectRatio="xMidYMid slice"');
+}
+/* one stall: glowing sign, our breakfast-stall awning, a vendor and a counter of goods */
+function stallBox(st, x, y, vendor){
+  const goods = st.items.slice(0, 3).map(it => iconHTML(it.e)).join('');
+  return `<button class="wstall" data-stall="${st.id}" style="left:${x}px;top:${y}px;--sc:${st.col}">
+    <span class="wsign"><b class="my">${st.my}</b><small>${st.en}</small></span>
+    <span class="wawn">${awningSVG()}</span>
+    <span class="wback"><span class="wvendor">${customerSVG(vendor, 'happy')}</span><span class="wbulbs">${'<i></i>'.repeat(5)}</span></span>
+    <span class="wcounter"><span class="wgoods">${goods}</span></span>
+  </button>`;
+}
+function walkwayHTML(y, n, row){
+  return `<div class="wwalk" style="top:${y}px;height:${NW.WALK}px"><span class="wpost" style="left:8px"></span><span class="wpost" style="right:8px"></span>
+    ${Array.from({ length: n }, (_, k) => { const dir = (k + row) % 2 ? 'rtl' : 'ltr', dur = 16 + Math.random() * 14;
+      return `<span class="walker ${dir}" style="animation-duration:${dur}s;animation-delay:-${Math.random() * dur}s;bottom:${6 + (k % 3) * 9}px"><span class="wbob">${customerSVG(newCustomer(), Math.random() < .5 ? 'happy' : '')}</span></span>`; }).join('')}
+  </div>`;
+}
+function buildNightWorld(){
+  NW.W = Math.max(800, Math.min(1300, ($('night-view').clientWidth || 800) - 4));   // fill wide screens
+  const per = Math.ceil(NIGHT_STALLS.length / NIGHT_ROWS);
+  let html = `<div class="wsky">${nightSkySVG()}</div>`, y = NW.SKY;
+  for (let r = 0; r < NIGHT_ROWS; r++) {
+    html += `<div class="wrowtag" style="top:${y + 4}px">Row ${r + 1} · ${MY('တန်း ' + mmN(r + 1))}</div>`;
+    const gap = (NW.W - 2 * NW.PAD - per * NW.SW) / (per - 1);
+    NIGHT_STALLS.slice(r * per, r * per + per).forEach((st, k) => { html += stallBox(st, NW.PAD + k * (NW.SW + gap), y + 18, newCustomer()); });
+    if (gap > 90) for (let k = 0; k < per - 1; k++) {   /* little tea tables with stools between the stalls */
+      const cx = NW.PAD + (k + 1) * NW.SW + k * gap + gap / 2;
+      html += `<span class="wdeco" style="left:${cx - 40}px;top:${y + 100}px"><span class="wst l">${stoolSVG(STOOL_COLORS[(k + r) % 5])}</span><span class="wtb">${TABLE_SVG}</span><span class="wst r">${stoolSVG(STOOL_COLORS[(k + r + 2) % 5])}</span>${Math.random() < .6 ? `<span class="wsit">${customerSVG(newCustomer(), 'happy')}</span>` : ''}<span class="wlan">${LANTERN_SVG}</span></span>`;
+    }
+    y += NW.ROW;
+    html += walkwayHTML(y, 4, r);
+    if (r === 0) html += `<div class="wqueue" style="top:${y + 4}px;left:${NW.PAD + 40}px">${[0, 1, 2].map(() => `<span>${customerSVG(newCustomer(), '')}</span>`).join('')}</div>`;
+    y += NW.WALK;
+  }
+  NW.H = y;
+  html += `<div class="wme" id="wme" style="left:${NW.PAD + 60}px;top:${NW.SKY + NW.ROW + 10}px"><span class="wme-tag">${escapeHTML(player || 'Htay Htay')}</span>${customerSVG({ male: false, kid: false, hair: 'long', skin: '#F0C49C', shirt: '#F2B544', wrap: '#B8322A', thanaka: true }, 'happy')}</div>`;
+  $('night-world').style.width = NW.W + 'px'; $('night-world').style.height = NW.H + 'px';
+  $('night-world').innerHTML = html;
+  $('night-world').querySelectorAll('[data-stall]').forEach(b => b.addEventListener('click', () => walkToStall(b)));
+}
+/* Htay Htay walks along the walkway in front of the stall, then the stall's menu opens */
+function walkToStall(b){
+  const me = $('wme'), x = b.offsetLeft + b.offsetWidth / 2 - 26, y = b.offsetTop + b.offsetHeight - 6;
+  const dx = Math.abs(x - me.offsetLeft) + Math.abs(y - me.offsetTop), t = Math.min(1.1, .25 + dx / 700);
+  me.classList.toggle('flip', x < me.offsetLeft);
+  me.style.transition = `left ${t}s linear, top ${t}s linear`; me.classList.add('walking');
+  me.style.left = x + 'px'; me.style.top = y + 'px';
+  const view = $('night-view');
+  view.scrollTo({ left: Math.max(0, x - view.clientWidth / 2), top: Math.max(0, y - view.clientHeight / 2), behavior: 'smooth' });
+  for (let k = 0; k < Math.round(t / .25); k++) setTimeout(() => thump(.25), k * 250);
+  setTimeout(() => { me.classList.remove('walking'); openStall(b.dataset.stall); }, t * 1000 + 80);
+}
 let nightChatter = null;
 function showNight(){
   stopTimers(); ensureProg(); setTheme('trip'); setTempo(100);
-  PROG.bag = PROG.bag || {}; PROG.mini.seen.night = true; saveProg();
-  $('night-wallet').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
-  $('night-scene').innerHTML = nightSceneSVG() + `<div class="walkers">${walkersHTML(6)}</div>`;
-  const per = Math.ceil(NIGHT_STALLS.length / NIGHT_ROWS);
-  $('night-rows').innerHTML = Array.from({ length: NIGHT_ROWS }, (_, r) => `<div class="nrow">
-      <div class="nrow-t">Row ${r + 1} · ${MY('တန်း ' + mmN(r + 1))}</div>
-      <div class="nlane"><div class="nlane-stalls">${NIGHT_STALLS.slice(r * per, r * per + per).map(stallFront).join('')}</div><div class="walkers">${walkersHTML(3)}</div></div>
-    </div>`).join('');
-  $('night-rows').querySelectorAll('[data-stall]').forEach(b => b.addEventListener('click', () => openStall(b.dataset.stall)));
-  renderBagBtn();
+  PROG.bag = PROG.bag || {}; PROG.mini = PROG.mini || { won: {}, seen: {} }; PROG.mini.seen.night = true; saveProg();
   show('s-night');
+  buildNightWorld();
+  renderBagBtn();
+  $('night-view').scrollTo(0, 0);
   clearInterval(nightChatter);
   nightChatter = setInterval(() => { if (!$('s-night').classList.contains('active')) { clearInterval(nightChatter); return; } noiseHit(1.4, 600 + Math.random() * 500, 'bandpass', .05, 1.5); }, 2600);
 }
