@@ -735,6 +735,72 @@ html,body{overflow-x:hidden}
 .mg-slot .osay{font-size:11px;line-height:1.1;background:#FFF6E6;border:1.5px solid var(--ink);border-radius:8px;padding:0 4px;margin-bottom:2px;text-align:center;max-width:110px}
 .mg-counter{gap:6px}
 .mg-counter .mg-btn{padding:3px 5px}
+#review{z-index:60}
+.review-card{position:relative;max-width:400px;width:100%;max-height:92vh;overflow:auto}
+.review-card h2{margin:4px 0 0}
+.rv-x{position:absolute;right:8px;top:6px;border:none;background:none;font-size:20px;cursor:pointer;color:var(--ink)}
+.rv-q{font-size:16px;margin:10px 0 4px;line-height:1.25}
+.rv-row{display:flex;gap:6px}
+.rv-row button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:28px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 2px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:2px 3px 0 var(--ink)}
+.rv-row button small{font-size:12px;line-height:1.15}
+.rv-row button .my{font-size:10.5px}
+.rv-row button.on{background:#FFF0C2;box-shadow:0 0 0 4px rgba(242,181,68,.6),2px 3px 0 var(--ink)}
+#rv-text{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;border:2.5px solid var(--ink);border-radius:12px;padding:8px;margin-bottom:8px;resize:vertical}
+/* ---- night market ---- */
+#s-night{background:linear-gradient(#1E2647,#3A2E55 60%,#2A2340);margin:-12px;padding:12px;min-height:100vh}
+#s-night .night-head{background:#FFF6E0}
+.night-scene{position:relative;padding:0;overflow:hidden;aspect-ratio:400/300;background:#26305A}
+.night-scene > svg{position:absolute;inset:0;width:100%;height:100%}
+.night-scene .bulb{animation:bulb 1.6s ease-in-out infinite}
+@keyframes bulb{50%{opacity:.35}}
+.night-scene .wheel{animation:wheel 18s linear infinite}
+@keyframes wheel{to{transform:rotate(360deg)}}
+.night-scene .ripple{animation:wave 3s ease-in-out infinite alternate}
+.walkers{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;overflow:hidden}
+.night-scene .walkers{height:34%;left:0;right:45%}
+.walker{position:absolute;width:44px;height:56px;animation-name:walkltr;animation-timing-function:linear;animation-iteration-count:infinite}
+.walker.rtl{animation-name:walkrtl}
+.walker.rtl .wbob{transform:scaleX(-1)}
+.walker svg{width:100%;height:100%}
+.wbob{display:block;width:100%;height:100%;animation:wbob .5s ease-in-out infinite alternate}
+@keyframes wbob{to{margin-top:-3px}}
+@keyframes walkltr{from{left:-50px}to{left:105%}}
+@keyframes walkrtl{from{left:105%}to{left:-50px}}
+.nrow{margin-bottom:12px}
+.nrow-t{color:#FFE9B0;font-size:16px;margin:4px 2px}
+.nrow-t .my{color:#FFE9B0}
+.nlane{position:relative;background:#4A3A5A;border:2.5px solid var(--ink);border-radius:14px;padding:8px 6px 56px;overflow:hidden}
+.nlane-stalls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:relative;z-index:1}
+.nlane .walkers{height:56px}
+.nstall{position:relative;display:flex;flex-direction:column;align-items:center;background:#FFF6E0;border:2.5px solid var(--ink);border-radius:10px;padding:26px 4px 6px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:2px 3px 0 #000;overflow:hidden;min-height:150px}
+.nstall:active{transform:translateY(2px)}
+.nawn{position:absolute;left:0;right:0;top:0;height:18px;background:repeating-linear-gradient(90deg,var(--sc) 0 16px,#FFF3DC 16px 32px);border-bottom:2px solid var(--ink)}
+.nlights{position:absolute;left:4px;right:4px;top:20px;display:flex;justify-content:space-between}
+.nlights i{width:7px;height:7px;border-radius:50%;background:#F7C948;box-shadow:0 0 6px 2px rgba(247,201,72,.9);animation:bulb 1.4s ease-in-out infinite}
+.nlights i:nth-child(2n){background:#F29E6B;animation-delay:-.7s}
+.nicon{margin-top:8px}
+.nicon .art{width:54px;height:54px}
+.nicon .emo,.nitem .emo,.nmenu-head .emo{font-size:40px;line-height:1}
+.nname{display:flex;flex-direction:column;line-height:1.15;text-align:center;margin-top:4px}
+.nname .my{font-size:12px}
+.nname small{font-size:13px}
+.nmenu{max-width:400px;width:100%;max-height:90vh;overflow:auto;position:relative;border-top:10px solid var(--sc,#B8322A)}
+.nmenu-head{display:flex;align-items:center;gap:10px}
+.nmenu-head .art{width:56px;height:56px}
+.nmenu-head h2{margin:0}
+.nitem{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:2px dashed #E9DCC6}
+.nitem > .art{width:44px;height:44px;flex:none}
+.nitxt{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.nitxt .my{font-size:13px}
+.nhave{color:var(--green);font-size:12px}
+.nbuy{font-family:inherit;background:#F2B544;border:2.5px solid var(--ink);border-radius:12px;padding:4px 8px;cursor:pointer;color:var(--ink);box-shadow:2px 3px 0 var(--ink);font-size:15px;line-height:1.1}
+.nbuy:disabled{opacity:.4}
+.nbuy .my{font-size:12px}
+.nopts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.nopt{font-family:inherit;font-size:12px;line-height:1.1;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 6px;cursor:pointer;color:var(--ink)}
+.nopt.on{background:#FFF0C2;box-shadow:0 0 0 3px rgba(242,181,68,.6)}
+.nopt .my{font-size:11px}
+.nmsg{text-align:center;font-size:16px;color:var(--green);min-height:22px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -813,6 +879,7 @@ html,body{overflow-x:hidden}
     <button class="btn ghost" id="btn-home">🏠 Htay Htay's Home · <span class="my">ဌေးဌေးတို့အိမ်</span></button>
     <button class="btn ghost" id="btn-trips" style="display:none">🧳 Places to visit · <span class="my">သွားလည်စရာနေရာများ</span><span class="mg-new" id="trips-new" style="display:none">NEW</span></button>
     <button class="btn ghost" id="btn-mini" style="display:none">🍌 Mini games · <span class="my">မီနီဂိမ်းများ</span><span class="mg-new" id="mini-new" style="display:none">NEW</span></button>
+    <button class="btn ghost" id="btn-review">⭐ Review the game · <span class="my">အကြံပြုမယ်</span></button>
     <button class="btn ghost" id="btn-comm" style="display:none">👥 Community · <span class="my">အသိုင်းအဝိုင်း</span></button>
   </section>
 
@@ -1021,8 +1088,8 @@ html,body{overflow-x:hidden}
       <span class="pill" id="trips-wallet"></span>
     </div>
     <div class="card center">
-      <h2>Family trips</h2>
-      <p class="my" style="font-size:16px;font-weight:700">မိသားစု ခရီးထွက်မယ်</p>
+      <h2>Places to visit</h2>
+      <p class="my" style="font-size:16px;font-weight:700">သွားလည်စရာနေရာများ</p>
       <p class="sub" style="font-size:15px">Use your savings to take the family somewhere to relax<br><span class="my">စုထားတဲ့ ငွေနဲ့ မိသားစုလိုက် အပန်းဖြေ ခရီးထွက်ကြမယ်</span></p>
     </div>
     <div id="trips-list"></div>
@@ -1041,6 +1108,23 @@ html,body{overflow-x:hidden}
     <div class="today-label">Things to do · <span class="my">လုပ်စရာများ</span></div>
     <div class="trip-actgrid" id="trip-acts"></div>
     <div id="trip-album"></div>
+  </section>
+
+  <!-- NIGHT MARKET -->
+  <section id="s-night" class="screen">
+    <div class="hud">
+      <button class="pill pill-btn" id="night-back">← Places · <span class="my">သွားလည်စရာနေရာများ</span></button>
+      <span class="pill" id="night-wallet"></span>
+    </div>
+    <div class="card center night-head">
+      <h2>Night Market</h2>
+      <p class="my" style="font-size:18px;font-weight:700">ညစျေးတန်း</p>
+      <p class="sub" style="font-size:14px">You're the customer tonight! Spend your savings on anything you like.<br><span class="my">ဒီည ဝယ်သူက ကိုယ်ပဲ! စုထားတဲ့ငွေနဲ့ ကြိုက်တာ ဝယ်ပါ</span></p>
+    </div>
+    <div class="card night-scene" id="night-scene"></div>
+    <button class="btn" id="night-bag"></button>
+    <div id="night-rows"></div>
+    <div class="mg-over" id="night-pop"></div>
   </section>
 
   <!-- RESULTS -->
@@ -1094,6 +1178,34 @@ html,body{overflow-x:hidden}
   <div class="tut-en" id="tut-en"></div>
   <div class="tut-my" id="tut-my"></div>
   <div class="tut-btns"><button id="tut-skip">Skip · <span class="my">ကျော်မယ်</span></button><button class="go" id="tut-ok">OK →</button></div>
+</div>
+
+<!-- REVIEW / FEEDBACK -->
+<div class="pause-wrap" id="review">
+  <div class="card review-card">
+    <button class="rv-x" id="rv-close" aria-label="Close">✕</button>
+    <div id="rv-body">
+      <h2 class="center">Tell us what you think!</h2>
+      <p class="my center" style="font-size:15px;font-weight:700">သင့်အမြင်ကို ပြောပြပါဦး!</p>
+      <div class="rv-q">1. Do you like playing the game?<br><span class="my">ဂိမ်းဆော့ရတာ ကြိုက်လား?</span></div>
+      <div class="rv-row" id="rv-like">
+        <button data-v="5">😍<small>Love it<br><span class="my">အရမ်းကြိုက်</span></small></button>
+        <button data-v="4">🙂<small>Like it<br><span class="my">ကြိုက်တယ်</span></small></button>
+        <button data-v="3">😐<small>It's OK<br><span class="my">ရတယ်</span></small></button>
+        <button data-v="2">🙁<small>Not really<br><span class="my">သိပ်မကြိုက်</span></small></button>
+      </div>
+      <div class="rv-q">2. Do you want to keep playing?<br><span class="my">ဆက်ဆော့ချင်လား?</span></div>
+      <div class="rv-row" id="rv-more">
+        <button data-v="yes">👍<small>Yes!<br><span class="my">ဆော့ချင်တယ်</span></small></button>
+        <button data-v="maybe">🤔<small>Maybe<br><span class="my">ဖြစ်နိုင်ရင်</span></small></button>
+        <button data-v="no">👋<small>No<br><span class="my">မဆော့တော့ဘူး</span></small></button>
+      </div>
+      <div class="rv-q">3. Anything else you'd like to tell us?<br><span class="my">တခြား အကြံပြုချင်တာ ရှိရင် ရေးပေးပါ</span></div>
+      <textarea id="rv-text" rows="3" maxlength="600" placeholder="Your ideas, what you liked, what to fix… · အကြံဉာဏ်တွေ ရေးပါ…"></textarea>
+      <button class="btn" id="rv-send">Send · <span class="my">ပို့မယ်</span></button>
+      <button class="btn ghost" id="rv-skip">Not now · <span class="my">နောက်မှ</span></button>
+    </div>
+  </div>
 </div>
 
 <!-- PAUSE MENU -->
@@ -2588,8 +2700,9 @@ function showMap(sel){
   $('btn-comm').style.display = PROG.community ? '' : 'none';
   $('btn-mini').style.display = mgAny() ? '' : 'none';
   $('mini-new').style.display = mgAny() && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.gourd) ? '' : 'none';
-  $('btn-trips').style.display = tripsOpen() ? '' : 'none';
-  $('trips-new').style.display = tripsOpen() && !PROG.tripsSeen ? '' : 'none';
+  const placesOpen = tripsOpen() || nightOpen();
+  $('btn-trips').style.display = placesOpen ? '' : 'none';
+  $('trips-new').style.display = (tripsOpen() && !PROG.tripsSeen) || (nightOpen() && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.night)) ? '' : 'none';
   renderMapRegion();
   renderLevelCard();
   applyName();
@@ -2676,6 +2789,7 @@ function stopTimers(){
   const sb = document.querySelector('.setup-banner'); if (sb) sb.remove(); const sh = $('shop'); if (sh) sh.classList.remove('setup');
   clearInterval(intro.timer); clearInterval(intro.mouth);
   if (typeof stopMini === 'function') stopMini();
+  if (typeof nightChatter !== 'undefined') clearInterval(nightChatter);
   if (typeof tripLoop !== 'undefined') { clearInterval(tripLoop); tripLoop = null; }
   hush();
 }
@@ -3135,7 +3249,7 @@ $('sh-quit').addEventListener('click', () => pauseGame('shop'));
 $('l1-quit').addEventListener('click', () => pauseGame('prep'));
 $('p-resume').addEventListener('click', resumeGame);
 $('p-restart').addEventListener('click', () => { const w = PAUSED; closePause(); if (w === 'prep') startPrep(prepIdx); else startL2(); });
-$('p-quit').addEventListener('click', () => { closePause(); showMap(LV); });
+$('p-quit').addEventListener('click', () => { closePause(); const lv = LV; stopTimers(); openReview(() => showMap(lv)); });
 /* pause automatically if the player leaves the app */
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) return;
@@ -3204,6 +3318,7 @@ function showEnd(win){
       LV < LAST ? `Level ${LV + 2} is open: the ${TREASURES[LV + 1].en} is next.<br>${MY('အဆင့် ' + mmN(LV + 2) + ' ပွင့်ပြီ - နောက်ရတနာက ' + TREASURES[LV + 1].my)}` : `You are a Mohinga master, ${escapeHTML(player)}!`);
     $('btn-next').innerHTML = isSoon(LV + 1) ? `Replay Level ${LV + 1} ↻ · ${MY('ပြန်ကစားမယ်')}` : LV < LAST ? `Next → · ${MY('ရှေ့ဆက်မယ်')}` : `Play again · ${MY('ထပ်ကစားမယ်')}`;
     good(); setTimeout(good, 220); setTimeout(() => beep(1320, .2, 'triangle'), 450);
+    if (allDone && firstTime) setTimeout(() => openReview(null, true), 2600);
   } else {
     $('end-title').innerHTML = `Out of hearts!<br>${MY('နှလုံးသားမရှိတော့ဘူး')}`;
     $('end-sub').innerHTML = `Serve ${goalOf(cfg)} customers to win the <b>${t.en}</b>. Try again, ${escapeHTML(player)}!<br>${MY('ဝယ်သူ ' + mmN(goalOf(cfg)) + ' ယောက် ကျွေးနိုင်ရင် ' + t.my + ' ရမယ်။ ထပ်ကြိုးစားပါ!')}`;
@@ -3569,6 +3684,7 @@ function mgEnd(win){
   if (win) {
     PROG.wallet += MG_PRIZE;
     const first = !PROG.mini.won[MG.m.key]; PROG.mini.won[MG.m.key] = true;
+    if (first && MG.k === 1) extra = `<p style="font-size:16px">🎡 New: a new place to visit, the Night Market! Find it in Places to visit.<br>${MY('အသစ်: သွားလည်စရာနေရာ ညစျေးတန်း ဖွင့်ပြီ!')}</p>`;
     if (first && MG.k === 0) extra = `<p style="font-size:16px">🍌 New: Mini game 2 · Fried banana!<br>${MY('အသစ်: မီနီဂိမ်း ၂ · ငှက်ပျောကြော် ဖွင့်ပြီ!')}</p>`;
     saveProg();
     [784, 988, 1175, 1568].forEach((q, k) => setTimeout(() => beep(q, .12, 'triangle'), k * 110));
@@ -3589,9 +3705,229 @@ function mgEnd(win){
   $('mg-map').addEventListener('click', () => showMap(mapSel));
 }
 function stopMini(){ clearInterval(MGT.tick); if (MG) MG.over = true; const o = $('mg-over'); if (o) o.className = 'mg-over'; const h = document.getElementById('mg-hand'); if (h) h.remove(); }
-$('mg-quit').addEventListener('click', () => { stopMini(); showMiniPick(); });
+$('mg-quit').addEventListener('click', () => { stopMini(); openReview(showMiniPick); });
 $('mgp-back').addEventListener('click', () => showMap(mapSel));
 $('btn-mini').addEventListener('click', showMiniPick);
+
+/* =========================================================
+   NIGHT MARKET · ညစျေးတန်း  (opens after Mini game 2 is won)
+   The player is a customer: spend your savings at 16 stalls in 4 rows.
+   ========================================================= */
+const NIGHT_STALLS = [
+  { id: 'mohinga', my: 'မုန့်ဟင်းခါးဆိုင်', en: 'Mohinga', icon: 'd:mohinga', col: '#B8322A', items: [
+      { id: 'mohinga', e: 'd:mohinga', my: 'မုန့်ဟင်းခါး (ထည့်စရာ အကုန်)', en: 'Mohinga, all toppings', p: 1500, food: true } ] },
+  { id: 'rakhine', my: 'ရခိုင်မုန့်တီဆိုင်', en: 'Rakhine mont ti', icon: 'd:rakhine', col: '#2F6FB0', items: [
+      { id: 'montti', e: 'd:rakhine', my: 'ရခိုင်မုန့်တီ (ထည့်စရာ အကုန်)', en: 'Rakhine mont ti, all toppings', p: 1500, food: true } ] },
+  { id: 'shan', my: 'ရှမ်းခေါက်ဆွဲဆိုင်', en: 'Shan noodles', icon: 'd:shannoodle', col: '#3E7D3E', items: [
+      { id: 'shannoodle', e: 'd:shannoodle', my: 'ရှမ်းခေါက်ဆွဲ', en: 'Shan noodles', p: 2000, food: true,
+        opts: [['chicken', 'ကြက်သား', 'Chicken'], ['pork', 'ဝက်သား', 'Pork']] } ] },
+  { id: 'grocery', my: 'ကုန်စုံဆိုင်', en: 'Grocery', icon: '🥬', col: '#5FA35A', items: [
+      { id: 'veg', e: '🥬', my: 'ဟင်းသီးဟင်းရွက်', en: 'Vegetables', p: 3000 },
+      { id: 'chicken', e: '🍗', my: 'ကြက်သား (၁ တုံး)', en: 'Chicken (1 pc)', p: 2000 },
+      { id: 'pork', e: '🥓', my: 'ဝက်သား', en: 'Pork', p: 2000 },
+      { id: 'beef', e: '🥩', my: 'အမဲသား', en: 'Beef', p: 4000 } ] },
+  { id: 'dry', my: 'ကုန်ခြောက်ဆိုင်', en: 'Dry goods', icon: '🍚', col: '#B7793E', items: [
+      { id: 'mushroom', e: '🍄', my: 'မှိုခြောက်', en: 'Dried mushrooms', p: 2000 },
+      { id: 'drynoodle', e: '🍝', my: 'ခေါက်ဆွဲခြောက်', en: 'Dried noodles', p: 2000 },
+      { id: 'oil', e: '🛢️', my: 'ဆီ', en: 'Cooking oil', p: 3000 },
+      { id: 'rice', e: '🍚', my: 'ဆန်', en: 'Rice', p: 3000 },
+      { id: 'onion', e: '🧅', my: 'ကြက်သွန်', en: 'Onions', p: 5000 },
+      { id: 'eggs', e: '🥚', my: 'ကြက်ဥ ၁၀ လုံး', en: 'Eggs (10 pcs)', p: 5000 } ] },
+  { id: 'women', my: 'မိန်းမဝတ် အင်္ကျီဆိုင်', en: "Women's clothes", icon: '👚', col: '#D96BA0', items: [
+      { id: 'blouse', e: '👚', my: 'အင်္ကျီ', en: 'Blouse', p: 2000 },
+      { id: 'skirt', e: '👗', my: 'စကတ်', en: 'Skirt', p: 3000 },
+      { id: 'htamein', e: '🧣', my: 'ထမီ', en: 'Longyi (htamein)', p: 1500 },
+      { id: 'wunder', e: '🩱', my: 'အတွင်းခံ', en: 'Underwear', p: 4000 } ] },
+  { id: 'men', my: 'ယောက်ျားဝတ် အင်္ကျီဆိုင်', en: "Men's clothes", icon: '👕', col: '#2F5E9E', items: [
+      { id: 'shirt', e: '👕', my: 'အင်္ကျီ', en: 'Shirt', p: 2000 },
+      { id: 'pants', e: '👖', my: 'ဘောင်းဘီ', en: 'Pants', p: 3000 },
+      { id: 'paso', e: '🧣', my: 'ပုဆိုး', en: 'Longyi (paso)', p: 1500 },
+      { id: 'munder', e: '🩲', my: 'အတွင်းခံ', en: 'Underwear', p: 4000 } ] },
+  { id: 'toys', my: 'အရုပ်ဆိုင်', en: 'Toys', icon: '🧸', col: '#E9A93B', items: [
+      { id: 'teddy', e: '🧸', my: 'ဝက်ဝံရုပ်', en: 'Teddy bear', p: 3000 },
+      { id: 'rabbit', e: '🐰', my: 'ယုန်ရုပ်', en: 'Rabbit', p: 4000 } ] },
+  { id: 'electric', my: 'မီးလုံး၊ မီးချောင်း စက်ကိရိယာ', en: 'Lights & gadgets', icon: '💡', col: '#7A6BB8', items: [
+      { id: 'bulb', e: '💡', my: 'မီးလုံး', en: 'Light bulb', p: 3000 },
+      { id: 'battery', e: '🔋', my: 'AA ဓာတ်ခဲ', en: 'AA battery', p: 3500 },
+      { id: 'powerbank', e: '🔌', my: 'ပါဝါဘန့်', en: 'Power bank', p: 5000 } ] },
+  { id: 'mala', my: 'မာလာဟင်း၊ အာလူးမာလာ၊ မာလာအကင်', en: 'Mala', icon: '🌶️', col: '#C9372C', items: [
+      { id: 'malahin', e: '🍲', my: 'မာလာဟင်း', en: 'Mala hotpot', p: 5000, food: true },
+      { id: 'alumala', e: '🥔', my: 'အာလူးမာလာ', en: 'Potato mala', p: 5000, food: true },
+      { id: 'malagrill', e: '🍢', my: 'မာလာအကင်', en: 'Mala grill', p: 5000, food: true } ] },
+  { id: 'bakery', my: 'ပေါင်မုန့်ဆိုင်', en: 'Bakery', icon: '🍞', col: '#C98B4E', items: [
+      { id: 'bread', e: '🍞', my: 'ပေါင်မုန့်', en: 'Bread', p: 2500, food: true },
+      { id: 'toast', e: '🥪', my: 'ပေါင်မုန့်ကင်', en: 'Toast', p: 3000, food: true },
+      { id: 'cheesecake', e: '🍰', my: 'Burnt cheesecake', en: 'Burnt cheesecake', p: 4500, food: true } ] },
+  { id: 'coffee', my: 'ကော်ဖီနဲ့ ကိတ်', en: 'Coffee & cake', icon: '☕', col: '#6B4A32', items: [
+      { id: 'mocha', e: '☕', my: 'မိုကာ', en: 'Mocha', p: 3500, food: true },
+      { id: 'espresso', e: '☕', my: 'အက်စပရက်ဆို', en: 'Espresso', p: 3500, food: true },
+      { id: 'matcha', e: '🍵', my: 'မတ်ချာ', en: 'Matcha', p: 3500, food: true },
+      { id: 'latte', e: '🥛', my: 'လာတေး', en: 'Latte', p: 3500, food: true } ] },
+  { id: 'icecream', my: 'ရေခဲမုန့်', en: 'Ice cream', icon: '🍦', col: '#E58FB8', items: [
+      { id: 'vanilla', e: '🍦', my: 'ရေခဲမုန့်', en: 'Ice cream', p: 3000, food: true },
+      { id: 'choco', e: '🍫', my: 'ချောကလက်', en: 'Chocolate', p: 3000, food: true },
+      { id: 'passion', e: '🍨', my: 'ကီချို', en: 'Passion fruit', p: 3000, food: true },
+      { id: 'durian', e: '🍈', my: 'ဒူးရင်း', en: 'Durian', p: 3000, food: true } ] },
+  { id: 'hotpot', my: 'ကော်ရည်၊ ကြေးအိုး', en: 'Kaw yay & kyay oh', icon: '🍲', col: '#8A3A22', items: [
+      { id: 'kawyay', e: '🍜', my: 'ကော်ရည်', en: 'Kaw yay', p: 5000, food: true },
+      { id: 'kyayoh', e: '🍲', my: 'ကြေးအိုး', en: 'Kyay oh', p: 5000, food: true } ] },
+  { id: 'rice', my: 'မြန်မာ ထမင်းဆိုင်', en: 'Myanmar rice shop', icon: '🍛', col: '#D9772E', items: [
+      { id: 'buffet', e: '🍛', my: 'အဝစား', en: 'All you can eat', p: 10000, food: true,
+        opts: [['pork', 'ဝက်သား + ဟင်းသီးဟင်းရွက်', 'Pork + vegetables'], ['chicken', 'ကြက်သား + ဟင်းသီးဟင်းရွက်', 'Chicken + vegetables'], ['beef', 'အမဲသား + ဟင်းသီးဟင်းရွက်', 'Beef + vegetables']] } ] },
+  { id: 'skewer', my: 'ဝက်သားတုတ်ထိုး', en: 'Pork skewers', icon: '🍢', col: '#A0612B', items: [
+      { id: 'skewer', e: '🍢', my: 'ဝက်သားတုတ်ထိုး ၁ ချောင်း', en: 'Pork skewer (1 stick)', p: 1500, food: true } ] }
+];
+const NIGHT_ROWS = 4;
+const nightOpen = () => !!(PROG.mini && PROG.mini.won && PROG.mini.won.banana);
+const iconHTML = e => e.startsWith('d:') ? `<span class="art">${DOODLES[e.slice(2)]}</span>` : `<span class="emo">${e}</span>`;
+
+function nightSceneSVG(){
+  const lights = (y, n, x0, x1) => Array.from({ length: n }, (_, k) => { const x = x0 + (x1 - x0) * k / (n - 1), yy = y + Math.sin(k / (n - 1) * Math.PI) * 14;
+    return `<circle cx="${x}" cy="${yy}" r="4" fill="${['#F7C948', '#F29E6B', '#9FD3F2', '#F4A6B7'][k % 4]}" stroke-width="1.4" class="bulb" style="animation-delay:-${k * .23}s"/>`; }).join('');
+  const spokes = Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `<path d="M0 0 L${Math.cos(a) * 52} ${Math.sin(a) * 52}" stroke="#F2C94C" stroke-width="2"/><rect x="${Math.cos(a) * 52 - 7}" y="${Math.sin(a) * 52 - 5}" width="14" height="10" rx="3" fill="${['#E5533D', '#5B8FC9', '#F2B544', '#7BC47F'][k % 4]}" stroke-width="1.6"/>`; }).join('');
+  return SV('0 0 400 300', `
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#FFE08A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="300" fill="#26305A" stroke="none"/>
+    <rect y="120" width="400" height="180" fill="#2E2A55" stroke="none"/>
+    ${[[30, 30], [90, 18], [160, 40], [220, 14], [300, 26], [370, 44], [130, 70]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" stroke="none" class="bulb" style="animation-delay:-${k * .4}s"/>`).join('')}
+    <circle cx="340" cy="40" r="16" fill="#FFF3C4" stroke-width="2"/>
+    <circle cx="70" cy="118" r="60" fill="url(#glow)" stroke="none"/>
+    <path d="M20 150 Q70 100 130 150Z" fill="#3B3566" stroke-width="2.5"/>
+    <g transform="translate(70 142) scale(1.2)" class="ns"><path d="M-26 0 h52 v-6 h-8 Q16 -18 4 -26 Q2 -40 0 -50 Q-2 -40 -4 -26 Q-16 -18 -18 -6 h-8z" fill="#F2C94C" stroke-width="2.5"/></g>
+    <path d="M200 300 L220 196 H400 V300Z" fill="#3E6F9F" stroke-width="2.5"/>
+    <path d="M240 230 q14 -4 28 0 M300 250 q14 -4 28 0 M260 276 q14 -4 28 0 M340 214 q14 -4 28 0" stroke="#F7C948" stroke-width="2.5" class="ripple"/>
+    <path d="M312 196 L296 132 M312 196 L328 132" stroke="#B9B0A6" stroke-width="5"/>
+    <g transform="translate(312 128)"><g class="wheel"><circle r="52" stroke="#F2C94C" stroke-width="3"/><circle r="6" fill="#F2C94C" stroke-width="2"/>${spokes}</g></g>
+    <path d="M0 196 H220" stroke-width="3"/>
+    ${[[10, 196, '#B8322A'], [70, 196, '#2F6FB0'], [130, 196, '#3E7D3E']].map(([x, y, c]) => `<rect x="${x}" y="${y - 34}" width="52" height="34" fill="#4A3A5A" stroke-width="2.2"/><path d="M${x - 4} ${y - 34} h60 l-6 -12 h-48z" fill="${c}" stroke-width="2.2"/>`).join('')}
+    <path d="M0 96 Q100 126 200 96 T400 96" stroke="#1A1530" stroke-width="1.6"/>${lights(96, 13, 6, 394)}
+    <path d="M0 150 Q60 170 120 150 Q170 170 220 150" stroke="#1A1530" stroke-width="1.4"/>${lights(150, 9, 6, 218)}
+    <path d="M0 196 H220 V300 H0Z" fill="#5A4A6A" stroke="none"/>`, 'preserveAspectRatio="xMidYMid slice"');
+}
+function stallFront(st){
+  return `<button class="nstall" data-stall="${st.id}" style="--sc:${st.col}">
+    <span class="nawn"></span><span class="nlights">${'<i></i>'.repeat(6)}</span>
+    <span class="nicon">${iconHTML(st.icon)}</span>
+    <span class="nname"><b class="my">${st.my}</b><small>${st.en}</small></span>
+    <span class="ncounter"></span></button>`;
+}
+/* people wandering through the market */
+function walkersHTML(n){
+  return Array.from({ length: n }, (_, k) => { const dir = k % 2 ? 'rtl' : 'ltr', dur = 14 + Math.random() * 12, delay = -Math.random() * dur;
+    return `<span class="walker ${dir}" style="animation-duration:${dur}s;animation-delay:${delay}s;bottom:${2 + (k % 3) * 6}px"><span class="wbob">${customerSVG(newCustomer(), Math.random() < .5 ? 'happy' : '')}</span></span>`; }).join('');
+}
+let nightChatter = null;
+function showNight(){
+  stopTimers(); ensureProg(); setTheme('trip'); setTempo(100);
+  PROG.bag = PROG.bag || {}; PROG.mini.seen.night = true; saveProg();
+  $('night-wallet').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
+  $('night-scene').innerHTML = nightSceneSVG() + `<div class="walkers">${walkersHTML(6)}</div>`;
+  const per = Math.ceil(NIGHT_STALLS.length / NIGHT_ROWS);
+  $('night-rows').innerHTML = Array.from({ length: NIGHT_ROWS }, (_, r) => `<div class="nrow">
+      <div class="nrow-t">Row ${r + 1} · ${MY('တန်း ' + mmN(r + 1))}</div>
+      <div class="nlane"><div class="nlane-stalls">${NIGHT_STALLS.slice(r * per, r * per + per).map(stallFront).join('')}</div><div class="walkers">${walkersHTML(3)}</div></div>
+    </div>`).join('');
+  $('night-rows').querySelectorAll('[data-stall]').forEach(b => b.addEventListener('click', () => openStall(b.dataset.stall)));
+  renderBagBtn();
+  show('s-night');
+  clearInterval(nightChatter);
+  nightChatter = setInterval(() => { if (!$('s-night').classList.contains('active')) { clearInterval(nightChatter); return; } noiseHit(1.4, 600 + Math.random() * 500, 'bandpass', .05, 1.5); }, 2600);
+}
+function renderBagBtn(){
+  const n = Object.values(PROG.bag || {}).reduce((a, b) => a + b, 0);
+  $('night-bag').innerHTML = `🛍️ My shopping bag · ${MY('ဝယ်ထားတာတွေ')} (${n})`;
+  $('night-wallet').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
+}
+let STALL = null;
+function openStall(id){
+  const st = NIGHT_STALLS.find(s => s.id === id); STALL = { st, opt: {} };
+  st.items.forEach(it => { if (it.opts) STALL.opt[it.id] = it.opts[0][0]; });
+  renderStall(); $('night-pop').className = 'mg-over on'; beep(880, .05, 'triangle');
+}
+function renderStall(msg){
+  const st = STALL.st;
+  $('night-pop').innerHTML = `<div class="card nmenu" style="--sc:${st.col}">
+    <button class="rv-x" id="np-x">✕</button>
+    <div class="nmenu-head">${iconHTML(st.icon)}<div><h2>${st.en}</h2><b class="my">${st.my}</b></div></div>
+    <div class="sub center">💰 ${fmtKs(PROG.wallet)}</div>
+    ${st.items.map(it => `<div class="nitem">${iconHTML(it.e)}<div class="nitxt"><b>${it.en}</b>${MY(it.my)}
+        ${it.opts ? `<div class="nopts">${it.opts.map(([k, m, e]) => `<button class="nopt ${STALL.opt[it.id] === k ? 'on' : ''}" data-it="${it.id}" data-o="${k}">${e}<br>${MY(m)}</button>`).join('')}</div>` : ''}
+        ${PROG.bag[it.id] ? `<small class="nhave">Bought ${PROG.bag[it.id]} · ${MY(mmN(PROG.bag[it.id]) + ' ခု ဝယ်ပြီး')}</small>` : ''}</div>
+      <button class="nbuy" data-buy="${it.id}" ${PROG.wallet < it.p ? 'disabled' : ''}>${fmtKs(it.p)}<br>${MY('ဝယ်မယ်')}</button></div>`).join('')}
+    <div class="nmsg">${msg || ''}</div></div>`;
+  $('np-x').addEventListener('click', () => { $('night-pop').className = 'mg-over'; });
+  $('night-pop').querySelectorAll('.nopt').forEach(b => b.addEventListener('click', () => { STALL.opt[b.dataset.it] = b.dataset.o; beep(700, .04); renderStall(); }));
+  $('night-pop').querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => buyNight(b.dataset.buy)));
+}
+function buyNight(itemId){
+  const it = STALL.st.items.find(x => x.id === itemId);
+  if (PROG.wallet < it.p) { renderStall(`Not enough money · ${MY('ပိုက်ဆံ မလောက်ဘူး')}`); bad(); return; }
+  PROG.wallet -= it.p;
+  const key = it.opts ? `${it.id}:${STALL.opt[it.id]}` : it.id;
+  PROG.bag[it.id] = (PROG.bag[it.id] || 0) + 1;
+  PROG.bagDetail = PROG.bagDetail || {}; PROG.bagDetail[key] = (PROG.bagDetail[key] || 0) + 1;
+  saveProg();
+  SFX.crinkle();
+  const opt = it.opts ? it.opts.find(o => o[0] === STALL.opt[it.id]) : null;
+  renderStall(it.food ? `Yum! You enjoyed ${it.en}${opt ? ' (' + opt[2] + ')' : ''} · ${MY('စားကောင်းလိုက်တာ!')}` : `In the bag! · ${MY('အိတ်ထဲ ထည့်ပြီ!')}`);
+  renderBagBtn();
+}
+function showBag(){
+  const list = NIGHT_STALLS.flatMap(st => st.items).filter(it => PROG.bag[it.id]);
+  const spent = list.reduce((a, it) => a + it.p * PROG.bag[it.id], 0);
+  $('night-pop').innerHTML = `<div class="card nmenu"><button class="rv-x" id="np-x">✕</button>
+    <h2 class="center">My shopping bag</h2><p class="my center" style="font-weight:700">ဝယ်ထားတာတွေ</p>
+    ${list.length ? list.map(it => `<div class="nitem">${iconHTML(it.e)}<div class="nitxt"><b>${it.en}</b>${MY(it.my)}</div><b>× ${PROG.bag[it.id]}</b></div>`).join('')
+      + `<p class="center">Spent · ${MY('သုံးခဲ့တာ')}: <b>${fmtKs(spent)}</b><br>💰 Left · ${MY('ကျန်ငွေ')}: <b>${fmtKs(PROG.wallet)}</b></p>`
+      : `<p class="center sub">Nothing yet. Go shopping! · ${MY('ဘာမှ မဝယ်ရသေးဘူး။ စျေးဝယ်ကြမယ်!')}</p>`}</div>`;
+  $('night-pop').className = 'mg-over on';
+  $('np-x').addEventListener('click', () => { $('night-pop').className = 'mg-over'; });
+}
+$('night-bag').addEventListener('click', showBag);
+$('night-back').addEventListener('click', showTrips);
+
+/* =========================================================
+   REVIEW: asked when the player quits, or after every level is won
+   Answers are kept on the phone and, if FEEDBACK_URL is set, sent to you.
+   ========================================================= */
+const FEEDBACK_URL = '';   // paste your Formspree link here, e.g. 'https://formspree.io/f/abcdwxyz'
+let reviewNext = null, reviewAskedThisVisit = false;
+const RV = { like: null, more: null };
+function openReview(next, force){
+  ensureProg();
+  if (!force && (PROG.reviewed || reviewAskedThisVisit)) { next && next(); return; }
+  reviewAskedThisVisit = true; reviewNext = next || null;
+  RV.like = RV.more = null; $('rv-text').value = '';
+  document.querySelectorAll('#review .rv-row button').forEach(b => b.classList.remove('on'));
+  $('rv-body').querySelectorAll('.rv-q, .rv-row, textarea, #rv-send, #rv-skip, h2, p').forEach(el => el.style.display = '');
+  const th = $('rv-thanks'); if (th) th.remove();
+  $('review').classList.add('on'); beep(880, .06, 'triangle');
+}
+function closeReview(){
+  $('review').classList.remove('on');
+  const f = reviewNext; reviewNext = null; if (f) f();
+}
+['rv-like', 'rv-more'].forEach(id => $(id).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  RV[id === 'rv-like' ? 'like' : 'more'] = b.dataset.v; beep(700, .05);
+}));
+$('rv-send').addEventListener('click', () => {
+  const text = $('rv-text').value.trim();
+  if (!RV.like && !RV.more && !text) { beep(220, .12, 'square'); return; }
+  const entry = { like: RV.like, keepPlaying: RV.more, message: text, player: player || '', treasures: PROG.got.length, level: LV + 1, date: new Date().toISOString() };
+  PROG.reviews = (PROG.reviews || []).concat([entry]).slice(-10); PROG.reviewed = true; saveProg();
+  if (FEEDBACK_URL) { try { fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(entry) }).catch(() => {}); } catch (e) {} }
+  $('rv-body').querySelectorAll('.rv-q, .rv-row, textarea, #rv-send, #rv-skip, h2, p').forEach(el => el.style.display = 'none');
+  const th = document.createElement('div'); th.id = 'rv-thanks'; th.className = 'center';
+  th.innerHTML = `<div style="font-size:54px">💛</div><h2>Thank you!</h2><p class="my" style="font-weight:700">ကျေးဇူးတင်ပါတယ်!</p><button class="btn" id="rv-done">OK · ${MY('ရပြီ')}</button>`;
+  $('rv-body').appendChild(th);
+  $('rv-done').addEventListener('click', closeReview);
+  [660, 880, 1046].forEach((q, k) => setTimeout(() => beep(q, .1, 'triangle'), k * 110));
+});
+$('rv-skip').addEventListener('click', closeReview);
+$('rv-close').addEventListener('click', closeReview);
+$('btn-review').addEventListener('click', () => openReview(null, true));
 
 /* =========================================================
    BEFORE PLAYING: choose today's helper (and whether to use +2 hearts)
@@ -3884,17 +4220,25 @@ function showTrips(){
   stopTimers(); ensureProg(); setTheme('trip'); setTempo(84);
   PROG.trips = PROG.trips || {}; PROG.tripsSeen = true; saveProg();
   $('trips-wallet').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
-  $('trips-list').innerHTML = TRIPS.map(tr => {
+  const nOpen = nightOpen();
+  const nightCard = `<div class="card trip-card night-card">
+      <span class="emo" style="font-size:58px;line-height:1">🎡</span>
+      <div style="flex:1"><h3>Night Market${nOpen && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.night) ? '<span class="mg-new">NEW</span>' : ''}</h3><div class="my" style="font-weight:700">ညစျေးတန်း</div>
+        <div class="sub" style="font-size:14px">Lights, a Ferris wheel by the lake, the pagoda and 16 stalls. Be the customer and spend your savings!<br>${MY('မီးလုံးလေးတွေ၊ ရေကန်ဘေးက ချားရဟတ်၊ စေတီနဲ့ ဆိုင် ၁၆ ဆိုင်။ ဝယ်သူအဖြစ် စုငွေနဲ့ ကြိုက်တာ ဝယ်ပါ!')}</div>
+        ${nOpen ? `<button class="btn" id="go-night">🏮 Go · free entry · ${MY('အခမဲ့ ဝင်မယ်')}</button>` : `<p class="sub" style="margin:4px 0 0">🔒 Win Mini game 2 (Fried banana) to open<br>${MY('မီနီဂိမ်း ၂ (ငှက်ပျောကြော်) အောင်ရင် ဖွင့်မယ်')}</p>`}
+      </div></div>`;
+  $('trips-list').innerHTML = nightCard + TRIPS.map(tr => {
     const been = PROG.trips[tr.key], can = PROG.wallet >= tr.cost;
     return `<div class="card trip-card">
       <span class="art">${DOODLES[tr.icon]}</span>
       <div style="flex:1"><h3>${tr.en}</h3><div class="my" style="font-weight:700">${tr.my}</div>
         <div class="trip-acts">${tr.acts.map(a => `<span>${a.icon} ${a.en}<br>${MY(a.my)}</span>`).join('')}</div>
-        ${been ? `<button class="btn" data-go="${tr.key}">Visit again · ${MY('ထပ်သွားမယ်')} ✓</button>`
+        ${!tripsOpen() ? `<p class="sub" style="margin:4px 0 0">🔒 Win Level 3 to open family trips<br>${MY('အဆင့် ၃ အောင်ရင် မိသားစု ခရီးစဉ် ဖွင့်မယ်')}</p>` : been ? `<button class="btn" data-go="${tr.key}">Visit again · ${MY('ထပ်သွားမယ်')} ✓</button>`
                : `<button class="btn ${can ? '' : 'off'}" data-buy="${tr.key}" ${can ? '' : 'disabled'}>Go · ${fmtKs(tr.cost)} · ${MY('သွားမယ်')}</button>
                   ${can ? '' : `<p class="sub" style="margin:4px 0 0">Need ${fmtKs(tr.cost - PROG.wallet)} more · ${MY('ငွေ ' + mmN((tr.cost - PROG.wallet).toLocaleString('en-US')) + ' ကျပ် လိုသေးတယ်')}</p>`}`}
       </div></div>`;
   }).join('') + `<div class="card center trip-soon"><h3>More places coming soon…</h3><p class="my">နောက်ထပ် သွားစရာနေရာတွေ မကြာမီ လာမယ်…</p></div>`;
+  if (nOpen) $('go-night').addEventListener('click', showNight);
   $('trips-list').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => startTrip(b.dataset.go)));
   $('trips-list').querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => askTrip(b.dataset.buy)));
   show('s-trips');
