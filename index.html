@@ -2964,7 +2964,7 @@ $('slots').addEventListener('click', e => {
   const i = +b.dataset.s, c = G.slots[i]; if (!c || c.leaving) return;
   if (G.tut === 1) return;
   if (c.helperMeal) {
-    const ok = G.base === 'mohinga' && G.bowl.size === c.order.size && [...c.order].every(id => G.bowl.has(id));
+    const ok = G.base === c.dish && G.bowl.size === c.order.size && [...c.order].every(id => G.bowl.has(id));
     G.bowl.clear(); if (G.cfg.dishes.length > 1) G.base = null; renderKitchen();
     if (ok) finishHelperMeal(i); else { toast('Not quite, try again! · ပြန်လုပ်ကြည့်ပါ'); bad(); }
     return;
@@ -3040,16 +3040,21 @@ function endLevel(win){
 function startHelperMeal(win){
   G.meal = { win };
   G.slots.forEach((c, i) => { G.slots[i] = null; renderSlot(i); });
-  const order = G.helper.id === 2 ? ['ngaphe', 'egg'] : ['egg'];
+  /* Yangon: Mohinga with egg (and fish cake for Ko Aung) · other regions: the region's dish with every topping */
+  const away = LV >= YGN_LEVELS, mealDish = away ? G.cfg.dishes[0] : 'mohinga';
+  const order = away ? DISHES[mealDish].toppings.slice() : G.helper.id === 2 ? ['ngaphe', 'egg'] : ['egg'];
   const h = { id: ++G.uid, look: { male: G.helper.id === 2, hair: G.helper.id === 2 ? 'short' : 'long', skin: G.helper.id === 2 ? '#D99E6A' : '#F0C49C', shirt: G.helper.id === 2 ? '#5B8FC9' : '#F4A6B7', thanaka: true, vo: G.helper.id === 2 ? 'm1' : 'f2' },
-              dish: 'mohinga', order: new Set(order), patience: 9999, left: 9999, mood: 'happy', helperMeal: true };
+              dish: mealDish, order: new Set(order), patience: 9999, left: 9999, mood: 'happy', helperMeal: true };
   G.slots[0] = h; renderSlot(0, true);
   $('helper').className = 'helper';
   if (G.cfg.dishes.length === 1) G.base = G.cfg.dishes[0];
   renderKitchen();
   const name = G.helper.id === 2 ? 'Ko Aung' : 'Ma Chue', nameMy = G.helper.id === 2 ? 'ကိုအောင်' : 'မခြူး';
-  const wants = G.helper.id === 2 ? 'Mohinga with fish cake and boiled egg' : 'Mohinga with boiled egg';
-  const wantsMy = G.helper.id === 2 ? 'ငါးဖယ်၊ အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး' : 'အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး';
+  const tops = order.map(id => TOPPINGS.find(t => t.id === id));
+  const wants = away ? `${DISHES[mealDish].en} with all the toppings (${tops.map(t => t.en.toLowerCase()).join(', ')})`
+              : G.helper.id === 2 ? 'Mohinga with fish cake and boiled egg' : 'Mohinga with boiled egg';
+  const wantsMy = away ? `${tops.map(t => t.my).join('၊ ')} အကုန်ထည့်ထားတဲ့ ${DISHES[mealDish].my}`
+              : G.helper.id === 2 ? 'ငါးဖယ်၊ အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး' : 'အိုးဘဲဥနဲ့ မုန့်ဟင်းခါး';
   $('meal-msg').innerHTML = `<b>Work is over!</b> Treat ${name} to a ${wants}.<br><span class="my">အလုပ်ပြီးပြီ! ${nameMy} ကို ${wantsMy} တစ်ပွဲ ကျွေးပါ။</span>`;
   $('meal-msg').className = 'meal-msg on';
   setTempo(92); beep(880, .08, 'triangle');
