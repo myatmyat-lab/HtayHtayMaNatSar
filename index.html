@@ -730,6 +730,11 @@ html,body{overflow-x:hidden}
 .cam .count .my{font-size:20px;display:block;text-align:center}
 .cam .count.go{animation:campop .35s cubic-bezier(.3,1.6,.5,1) both}
 .trip-act:disabled{opacity:.5}
+.mg-plate .bg{position:absolute;left:-8px;top:-6px;width:36px;height:36px}
+.mg-btn.on{background:#DDF1DA}
+.mg-slot .osay{font-size:11px;line-height:1.1;background:#FFF6E6;border:1.5px solid var(--ink);border-radius:8px;padding:0 4px;margin-bottom:2px;text-align:center;max-width:110px}
+.mg-counter{gap:6px}
+.mg-counter .mg-btn{padding:3px 5px}
 </style>
 </head>
 <body>
@@ -1001,6 +1006,7 @@ html,body{overflow-x:hidden}
         <button class="mg-btn" id="mg-trash" aria-label="Clear plate">🗑️<span>Clear</span><span class="my">ရှင်း</span></button>
         <button class="mg-plate" id="mg-plate" aria-label="Plate"></button>
         <button class="mg-btn" id="mg-sauce"><span class="art"></span><span>Sour sauce</span><span class="my">အချဉ်ရည်</span></button>
+        <button class="mg-btn" id="mg-bag"><span class="art"></span><span>Takeaway</span><span class="my">ပါဆယ်</span></button>
       </div>
       <p class="sub center" id="mg-hint" style="font-size:14px;margin:0"></p>
       <div id="mg-stations"></div>
@@ -1115,6 +1121,40 @@ const nest = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#FFF8EA"/><path
 const strands = d => `<path d="${d}" stroke-width="5"/><path d="${d}" stroke="#FFF8EA" stroke-width="2.4"/>`;
 
 const DOODLES = {
+  /* ပါဆယ်: a takeaway plastic bag */
+  parcel: S(`
+    <path d="M22 34 L78 34 L84 90 L16 90 Z" fill="#EAF4FB"/>
+    <path d="M34 34 Q34 12 50 12 Q66 12 66 34" stroke-width="4"/>
+    <path d="M24 46 h52" stroke="#9CCBF0" stroke-width="2"/>
+    <path d="M30 60 q20 10 40 0" stroke="#C9DDEB" stroke-width="2"/>
+    <rect x="38" y="62" width="24" height="16" rx="3" fill="#F2C36B" stroke-width="2"/>`),
+  /* မုန့်ဖတ်သုပ်: rice noodles tossed with chili, onion, tamarind on a plate */
+  mphatthoke: S(`
+    <ellipse cx="50" cy="58" rx="46" ry="34" fill="#fff"/><ellipse cx="50" cy="58" rx="36" ry="25" stroke="#2F6FB0" stroke-width="2.5"/>
+    <path d="M24 56 Q30 30 50 30 Q72 30 76 54 Q70 76 50 76 Q28 76 24 56Z" fill="#F3E2C2"/>
+    ${strands('M30 50 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 60 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M36 40 q4 -4 8 0 t8 0 t8 0')}
+    <path d="M34 46 l6 -4 M56 62 l6 -4 M60 44 l6 -2" stroke="#D9372B" stroke-width="3"/>
+    <path d="M42 66 q6 -4 10 0 M60 54 q4 -4 8 0" stroke="#8A4A1E" stroke-width="3"/>
+    <circle cx="44" cy="54" r="2.6" fill="#E8A8C8" stroke-width="1.4"/><circle cx="54" cy="44" r="2.6" fill="#E8A8C8" stroke-width="1.4"/>
+    <path d="M62 66 l6 4 M30 64 l-4 4" stroke="#5FA35A" stroke-width="3"/>`),
+  mphatbowl: S(`
+    <ellipse cx="50" cy="58" rx="46" ry="34" fill="#fff"/><ellipse cx="50" cy="58" rx="36" ry="25" stroke="#2F6FB0" stroke-width="2.5"/>
+    <path d="M24 56 Q30 30 50 30 Q72 30 76 54 Q70 76 50 76 Q28 76 24 56Z" fill="#F7EEDC"/>
+    ${strands('M30 50 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 60 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M36 40 q4 -4 8 0 t8 0 t8 0')}`),
+  /* ငရုတ်သီးစိမ်း အနှစ်: green chili paste in a little dish */
+  greenchili: S(`
+    <path d="M14 52 Q16 86 50 86 Q84 86 86 52Z" fill="#fff"/>
+    <ellipse cx="50" cy="52" rx="36" ry="10" fill="#6FAE3E"/>
+    <path d="M30 50 q8 -6 16 0 q8 6 18 -2" stroke="#4C8A28" stroke-width="2.5"/>
+    ${dots([[34,54],[48,48],[62,54],[56,50]], '#E9F2C0', 1.8)}
+    <path d="M58 30 q16 -8 26 6 q-4 4 -10 0 q-8 -6 -16 -6z" fill="#4E9A2E"/><path d="M58 30 q-4 -4 -2 -8" stroke="#3E7D3E" stroke-width="2.5"/>`),
+  /* မန်ကျည်းရည် အနှစ်: tamarind paste with a tamarind pod */
+  tamarind: S(`
+    <path d="M14 52 Q16 86 50 86 Q84 86 86 52Z" fill="#fff"/>
+    <ellipse cx="50" cy="52" rx="36" ry="10" fill="#8A4A1E"/>
+    <path d="M30 50 q8 -6 16 0 q8 6 18 -2" stroke="#6A3412" stroke-width="2.5"/>
+    <path d="M20 28 q10 -8 20 0 q10 -8 20 0 q10 -8 20 0 q4 8 -4 10 q-10 6 -18 -2 q-10 8 -20 0 q-10 6 -18 -8z" fill="#B7793E"/>
+    <path d="M30 26 q4 6 0 10 M50 26 q4 6 0 10 M70 26 q4 6 0 10" stroke="#8A5A3B" stroke-width="2"/>`),
   /* ---- New treasures ---- */
   /* စောင်း: Burmese arched harp, red and gold */
   saung: S(`
@@ -1813,6 +1853,9 @@ const TOPPINGS = [
   { id: 'lime',   my: 'သံပုရာစိတ်',      en: 'Lime wedges',     sound: 'than ba ya sate' },
   /* shared by both dishes */
   { id: 'blood',  my: 'ပဲသွေး/ဘဲသွေး',   en: 'Duck blood',      sound: 'beh thway' },
+  /* Rakhine seasonings: ချဉ်ငံစပ် */
+  { id: 'greenchili', my: 'ငရုတ်သီးစိမ်း အနှစ်', en: 'Green chili paste', sound: 'nga yoke thee sane' },
+  { id: 'tamarind',   my: 'မန်ကျည်းရည် အနှစ်',  en: 'Tamarind paste',    sound: 'man jee yay' },
   /* Shan toppings */
   { id: 'porkskin', my: 'ဝက်ခေါက်ကြော်', en: 'Fried pork skin', sound: 'wet khauk jaw' },
   { id: 'tofu',     my: 'တို့ဖူးကြော်',   en: 'Tofu fritters',   sound: 'toh hpu jaw' },
@@ -1827,7 +1870,8 @@ const DISHES = {
              toppings: ['pegyaw', 'ngaphe', 'nannan', 'chili', 'onion', 'lime', 'blood'] },
   salad:   { my: 'ခေါက်ဆွဲသုပ်',      en: 'Noodle salad',   sound: 'khao swe thoke',  art: 'salad',   base: 'saladbowl',
              toppings: ['pegyaw', 'ngaphe', 'nannan', 'chili', 'buthee', 'lime'] },
-  rakhine:    { my: 'ရခိုင်မုန့်တီ',    en: 'Rakhine mont ti', sound: 'ya khine mont tee', art: 'rakhine',    base: 'rakhinebowl', toppings: ['pegyaw', 'ngaphe'] },
+  rakhine:    { my: 'ရခိုင်မုန့်တီ',    en: 'Rakhine mont ti', sound: 'ya khine mont tee', art: 'rakhine',    base: 'rakhinebowl', toppings: ['ngaphe', 'pegyaw', 'blood', 'greenchili', 'tamarind'] },
+  mphatthoke: { my: 'မုန့်ဖတ်သုပ်',      en: 'Rice noodle salad', sound: 'mont pat thoke', art: 'mphatthoke', base: 'mphatbowl',   toppings: ['ngaphe', 'pegyaw', 'blood', 'greenchili', 'tamarind'] },
   shannoodle: { my: 'ရှမ်းခေါက်ဆွဲ',    en: 'Shan noodles',    sound: 'shan khao swe',     art: 'shannoodle', base: 'shanbowl',    toppings: ['porkskin', 'tofu', 'khaopote'] },
   htaminchin: { my: 'ရှမ်းထမင်းချဉ်',   en: 'Shan sour rice',  sound: 'shan hta min chin', art: 'htaminchin', base: 'htaminbowl',  toppings: ['porkskin', 'tofu', 'khaopote'] }
 };
@@ -1858,7 +1902,7 @@ const LEVELS = [
   /* Level 7: a little harder than Level 6, all three dishes */
   { place: 'Mingaladon', placeMy: 'မင်္ဂလာဒုံ', dishes: ['mohinga', 'ohnno', 'salad'], total: 38, slots: 4, tables: 8, spawn: [5.3, 2.8], patience: [31, 17], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 33, hearts: 5, plane: true, chili: 6 },
   /* Myanmar regions */
-  { place: 'Rakhine', placeMy: 'ရခိုင်', region: 'Rakhine State · ရခိုင်ပြည်နယ်', dishes: ['rakhine'], total: 28, slots: 4, tables: 6, spawn: [6, 3.4], patience: [30, 17], tops: [1, 2], big: true, prep: ['motephat'], goal: 24, hearts: 4, theme: 'rakhine', music: 'rakhine', chili: 3 },
+  { place: 'Rakhine', placeMy: 'ရခိုင်', region: 'Rakhine State · ရခိုင်ပြည်နယ်', dishes: ['rakhine', 'mphatthoke'], total: 28, slots: 4, tables: 6, spawn: [6.4, 3.6], patience: [34, 19], tops: [2, 3], big: true, prep: ['motephat'], goal: 24, hearts: 4, theme: 'rakhine', music: 'rakhine', chili: 3 },
   { place: 'Taunggyi', placeMy: 'တောင်ကြီး', region: 'Southern Shan · ရှမ်းပြည်တောင်ပိုင်း', dishes: ['shannoodle'], total: 30, slots: 4, tables: 6, spawn: [6, 3.2], patience: [32, 18], tops: [1, 3], big: true, prep: [], goal: 26, hearts: 4, theme: 'shans', music: 'shan', chili: 4 },
   { place: 'Lashio', placeMy: 'လားရှိုး', region: 'Northern Shan · ရှမ်းပြည်မြောက်ပိုင်း', dishes: ['htaminchin', 'shannoodle'], total: 32, slots: 4, tables: 8, spawn: [5.8, 3], patience: [34, 18], tops: [1, 3], big: true, prep: [], goal: 28, hearts: 5, theme: 'shann', music: 'shan', chili: 5 }
 ];
@@ -1886,8 +1930,8 @@ const INTROS = [
   { mm: 'ဒီနေ့ မင်္ဂလာဒုံမှာ ဆိုင်ဖွင့်မယ်။\nလေဆိပ်နားမို့ ခရီးသွားတွေ အများကြီး စားဖို့လာမှာနော်!',
     en: "Today we open at Mingaladon, near the airport. Lots of hungry travellers will come!",
     evening: false, who: 'dad', btn: '<span class="my">ဆိုင်ဖွင့်မယ်!</span> · Open the stall! →' },
-  { mm: 'ရခိုင်မှာ ရခိုင်မုန့်တီ ရောင်းကြမယ်။\nမုန့်ဖတ်ကို ကိုယ်တိုင်လုပ်ပြီး ပဲကြော်၊ ငါးဖယ်နဲ့ ထည့်ရောင်းမယ်နော်။',
-    en: "In Rakhine we'll sell Rakhine mont ti! Let's make the rice noodles ourselves and serve them with bean fritters and fish cake.",
+  { mm: 'ရခိုင်မှာ ရခိုင်မုန့်တီနဲ့ မုန့်ဖတ်သုပ် ရောင်းကြမယ်။\nမုန့်ဖတ်ကို ကိုယ်တိုင်လုပ်မယ်။ ငါးဖယ်၊ ပဲကြော်၊ ဘဲသွေး ထည့်ပြီး ငရုတ်သီးစိမ်းအနှစ်၊ မန်ကျည်းရည်နဲ့ ချဉ်ငံစပ် လုပ်ပေးရမယ်နော်။',
+    en: "In Rakhine we'll sell Rakhine mont ti and rice noodle salad! Let's make the rice noodles ourselves. Add fish cake, bean fritters and duck blood, and make it sour, salty and spicy with green chili paste and tamarind paste.",
     evening: false, who: 'gma', btn: '<span class="my">မုန့်တီ လုပ်ကြမယ်!</span> · Let\'s make mont ti! →' },
   { mm: 'တောင်ကြီးမှာ ရှမ်းခေါက်ဆွဲ ရောင်းကြမယ်။\nဝက်ခေါက်ကြော်၊ တို့ဖူးကြော်၊ ခေါပုတ်ကြော်နဲ့ ထည့်ပေးရမယ်နော်။',
     en: "In Taunggyi we'll sell Shan noodles, with fried pork skin, tofu fritters and rice crackers.",
@@ -2597,7 +2641,7 @@ function showMenu(){
       </div>
     </div>`;
   const rows = i < YGN_LEVELS ? [['mohinga', 'Open', 'ရပြီ'], ['ohnno', 'Lv 2+', 'အဆင့် ၂ မှစ'], ['salad', 'Lv 4+', 'အဆင့် ၄ မှစ']]
-                             : [['rakhine', 'Rakhine', 'ရခိုင်'], ['shannoodle', 'Shan', 'ရှမ်း'], ['htaminchin', 'Lashio', 'လားရှိုး']];
+                             : [['rakhine', 'Rakhine', 'ရခိုင်'], ['mphatthoke', 'Rakhine', 'ရခိုင်'], ['shannoodle', 'Shan', 'ရှမ်း'], ['htaminchin', 'Lashio', 'လားရှိုး']];
   $('menu-rows').innerHTML = rows.map(([d, en, my]) => `<div class="mrow ${cfg.dishes.includes(d) ? '' : 'dim'}">${art(DISHES[d].art)}
     <div class="mname"><b class="my">${DISHES[d].my}</b><small>${DISHES[d].en}</small></div><span class="mtag open">${en}<span class="my">${my}</span></span></div>`).join('');
   renderTeamPick();
@@ -3313,6 +3357,7 @@ function startMini(k){
          tut: !PROG.mini.tutDone, st: Object.fromEntries(m.prep.map(id => [id, { step: 0, frying: 0 }])) };
   $('mg-over').className = 'mg-over';
   $('mg-sauce').querySelector('.art').innerHTML = DOODLES.sauce;
+  $('mg-bag').querySelector('.art').innerHTML = DOODLES.parcel;
   for (let i = 0; i < 3; i++) mgRenderSlot(i);
   mgBuildPrep();
   mgRender();
@@ -3329,7 +3374,8 @@ function mgHowTo(){
     <div class="mg-how">
       <div><b>1</b><span class="art">${DOODLES[f.steps[0].art]}</span><span>Make the fritters once: tap the glowing steps in order<br>${MY('တောက်နေတဲ့ အဆင့်တွေကို အစဉ်လိုက်နှိပ်ပြီး တစ်ခါကြော်ပါ')}</span></div>
       <div><b>2</b><span class="art">${DOODLES[f.art]}</span><span>Tap the fritters to put them on a plate<br>${MY('ကြော်ပြီးသားကို နှိပ်ပြီး ပန်းကန်ပေါ်တင်ပါ')}</span></div>
-      <div><b>3</b><span class="art">${DOODLES.sauce}</span><span>Add sour sauce<br>${MY('အချဉ်ရည် ထည့်ပါ')}</span></div>
+      <div><b>3</b><span class="art">${DOODLES.sauce}</span><span>Add sour sauce only if they ask for it<br>${MY('အချဉ်ရည် မှာမှ ထည့်ပါ')}</span></div>
+      <div><b>+</b><span class="art">${DOODLES.parcel}</span><span>Takeaway (ပါဆယ်)? Put it in a bag<br>${MY('ပါဆယ်ဆိုရင် အိတ်ထဲ ထည့်ပါ')}</span></div>
       <div><b>4</b><span class="art">${customerSVG(newCustomer(), 'happy')}</span><span>Tap the customer to serve<br>${MY('ဝယ်သူကို နှိပ်ပြီး ရောင်းပါ')}</span></div>
     </div>
     <p style="font-size:16px">Sell ${MG_GOAL} in 1 minute to win ${fmtKs(MG_PRIZE)}<br>${MY('၁ မိနစ်အတွင်း ' + mmN(MG_GOAL) + ' ယောက် ရောင်းရင် ' + mmN('5,000') + ' ကျပ် ရမယ်')}</p>
@@ -3361,13 +3407,16 @@ function mgRender(){
   $('mg-time').innerHTML = `⏱ ${Math.max(0, Math.ceil(MG.left))}`;
   $('mg-time').style.color = MG.left <= 10 ? 'var(--red)' : '';
   $('mg-count').innerHTML = `${MG.served}/${MG_GOAL} ${MY('ယောက်')}`;
-  $('mg-plate').innerHTML = `<span class="art">${DOODLES.plate}</span>${MG.plate ? `<span class="art on">${DOODLES[FRITTERS[MG.plate].art]}</span>` : ''}${MG.sauce ? `<span class="art sc">${DOODLES.sauce}</span>` : ''}`;
-  $('mg-sauce').classList.toggle('need', MG.phase === 'sell' && !!MG.plate && !MG.sauce);
+  $('mg-plate').innerHTML = `<span class="art">${DOODLES.plate}</span>${MG.plate ? `<span class="art on">${DOODLES[FRITTERS[MG.plate].art]}</span>` : ''}${MG.sauce ? `<span class="art sc">${DOODLES.sauce}</span>` : ''}${MG.parcel ? `<span class="art bg">${DOODLES.parcel}</span>` : ''}`;
+  const tc = MG.tut && MG.slots.find(c => c && !c.leaving);
+  $('mg-sauce').classList.toggle('need', !!tc && !!MG.plate && tc.sauce && !MG.sauce);
+  $('mg-bag').classList.toggle('need', !!tc && !!MG.plate && tc.parcel && !MG.parcel);
+  $('mg-sauce').classList.toggle('on', !!MG.sauce); $('mg-bag').classList.toggle('on', !!MG.parcel);
   const prep = MG.phase === 'prep';
   $('mg-counter').style.opacity = prep ? .45 : 1;
   const hint = prep ? ['Make the fritters: tap the glowing steps (no timer yet)', 'တောက်နေတဲ့ အဆင့်တွေကို နှိပ်ပြီး ကြော်ပါ (အချိန် မစသေးဘူး)']
              : !MG.plate ? ['Tap the fritters the customer wants', 'ဝယ်သူ လိုချင်တာကို နှိပ်ပါ']
-             : !MG.sauce ? ['Add sour sauce', 'အချဉ်ရည် ထည့်ပါ'] : ['Tap the customer who ordered it', 'မှာထားတဲ့ ဝယ်သူကို နှိပ်ပါ'];
+             : ['Sour sauce? Takeaway? Check the order, then tap the customer', 'အချဉ်ရည်လား၊ ပါဆယ်လား စစ်ပြီး ဝယ်သူကို နှိပ်ပါ'];
   $('mg-hint').innerHTML = `${hint[0]} · ${MY(hint[1])}`;
   if (prep) Object.entries(MG.st).forEach(([id, s]) => {
     const box = document.querySelector(`.mg-station[data-st="${id}"]`); if (!box) return;
@@ -3386,7 +3435,7 @@ function mgHand(){
     if (id) target = document.querySelector(`.mg-step[data-id="${id}"][data-i="${MG.st[id].step}"]`);
   } else {
     const i = MG.slots.findIndex(c => c && !c.leaving), c = MG.slots[i];
-    if (c) target = !MG.plate ? document.querySelector(`.mg-ready[data-tray="${c.item}"]`) : !MG.sauce ? $('mg-sauce') : document.querySelector(`#mgs${i} .cust`);
+    if (c) target = !MG.plate ? document.querySelector(`.mg-ready[data-tray="${c.item}"]`) : c.sauce && !MG.sauce ? $('mg-sauce') : c.parcel && !MG.parcel ? $('mg-bag') : document.querySelector(`#mgs${i} .cust`);
   }
   if (!target) return off();
   if (!hand) { hand = document.createElement('div'); hand.id = 'mg-hand'; hand.className = 'tut-hand'; hand.innerHTML = HAND_SVG; document.body.appendChild(hand); }
@@ -3415,21 +3464,28 @@ function mgOpenSell(){
 }
 function mgTake(id){
   if (!MG || MG.over || MG.phase !== 'sell') return;
-  MG.plate = id; MG.sauce = false; beep(760, .06); mgRender();    // tapping again swaps the fritter
+  MG.plate = id; MG.sauce = false; MG.parcel = false; beep(760, .06); mgRender();    // tapping again swaps the fritter
 }
 $('mg-sauce').addEventListener('click', () => {
   if (!MG || MG.over || MG.phase !== 'sell') return;
   if (!MG.plate) { beep(220, .12, 'square'); return; }
-  MG.sauce = true; beep(900, .06); mgRender();
+  MG.sauce = !MG.sauce; beep(MG.sauce ? 900 : 500, .06); mgRender();      // tap again to take the sauce off
+});
+$('mg-bag').addEventListener('click', () => {
+  if (!MG || MG.over || MG.phase !== 'sell') return;
+  if (!MG.plate) { beep(220, .12, 'square'); return; }
+  MG.parcel = !MG.parcel; beep(MG.parcel ? 760 : 500, .06); noiseHit(.12, 3500, 'highpass', .12); mgRender();
 });
 $('mg-trash').addEventListener('click', () => {
   if (!MG || MG.over || !MG.plate) return;
-  MG.plate = null; MG.sauce = false; mgRender();
+  MG.plate = null; MG.sauce = false; MG.parcel = false; mgRender();
 });
 function mgSpawn(i){
   const item = MG.m.items.length > 1 ? pick(MG.m.items) : MG.m.items[0];
-  const patience = lerp(16, 11, MG.served / MG_GOAL);
-  MG.slots[i] = { id: ++MG.uid, look: newCustomer(), item, patience, left: patience, mood: '' };
+  const patience = lerp(13, 8.5, MG.served / MG_GOAL);
+  /* three kinds of order: with sour sauce (eat here) · takeaway · sour sauce + takeaway */
+  const kind = MG.tut ? 2 : Math.floor(Math.random() * 3);
+  MG.slots[i] = { id: ++MG.uid, look: newCustomer(), item, sauce: kind !== 1, parcel: kind !== 0, patience, left: patience, mood: '' };
   mgRenderSlot(i, true); beep(740, .07);
   if (MG.tut) setTimeout(mgHand, 450);
 }
@@ -3437,7 +3493,8 @@ function mgRenderSlot(i, entering){
   const el = $('mgs' + i), c = MG.slots[i];
   if (!c) { el.className = 'mg-slot empty'; el.innerHTML = ''; return; }
   el.className = 'mg-slot' + (entering ? ' in' : '');
-  el.innerHTML = `${c.leaving ? '' : `<div class="obub"><span class="art">${DOODLES[FRITTERS[c.item].art]}</span><span class="art">${DOODLES.sauce}</span></div>`}
+  const say = `${FRITTERS[c.item].my}${c.sauce ? ' အချဉ်ရည်' : ''}${c.parcel ? ' ပါဆယ်' : ''}`;
+  el.innerHTML = `${c.leaving ? '' : `<div class="obub"><span class="art">${DOODLES[FRITTERS[c.item].art]}</span>${c.sauce ? `<span class="art">${DOODLES.sauce}</span>` : ''}${c.parcel ? `<span class="art">${DOODLES.parcel}</span>` : ''}</div><div class="osay my">${say}</div>`}
     <button class="cust" data-s="${i}" aria-label="Customer">${customerSVG(c.look, c.mood)}</button>${c.leaving ? '<div style="height:8px"></div>' : '<div class="pbar"><div></div></div>'}`;
   el.querySelector('.cust').addEventListener('click', () => mgServe(i));
 }
@@ -3447,8 +3504,11 @@ function mgServe(i){
   const el = $('mgs' + i);
   if (!MG.plate) { toast2('Pick the fritters first · ကြော်ထားတာ အရင်ယူပါ'); bad(); return; }
   if (MG.plate !== c.item) { toast2(`Wrong one! They want ${FRITTERS[c.item].en} · မှားနေတယ်! ${FRITTERS[c.item].my} လိုချင်တာ`); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
-  if (!MG.sauce) { toast2('Add sour sauce! · အချဉ်ရည် ထည့်ပေးပါ'); bad(); return; }
-  MG.plate = null; MG.sauce = false; MG.served++;
+  if (c.sauce && !MG.sauce) { toast2('Add sour sauce! · အချဉ်ရည် ထည့်ပေးပါ'); bad(); return; }
+  if (!c.sauce && MG.sauce) { toast2('No sauce for this one! · ဒီတစ်ယောက်က အချဉ်ရည် မထည့်ဘူး'); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
+  if (c.parcel && !MG.parcel) { toast2('It\'s a takeaway! Put it in a bag · ပါဆယ်ပါ! အိတ်ထဲ ထည့်ပေးပါ'); bad(); return; }
+  if (!c.parcel && MG.parcel) { toast2('They\'re eating here, no bag! · ဒီမှာစားမှာ၊ ပါဆယ် မဟုတ်ဘူး'); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
+  MG.plate = null; MG.sauce = false; MG.parcel = false; MG.served++;
   c.mood = 'happy'; c.leaving = true; mgRenderSlot(i);
   good(); playClips(['thanks'], c.look.vo, true);
   setTimeout(() => { if (MG && MG.slots[i] === c) { MG.slots[i] = null; mgRenderSlot(i); } }, 450);
