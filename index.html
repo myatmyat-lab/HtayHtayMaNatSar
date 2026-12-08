@@ -647,6 +647,8 @@ html,body{overflow-x:hidden}
 .shop[data-theme="rakhine"] .sky{background:linear-gradient(#9FD3F2,#E6F5FF)}
 .shop[data-theme="shans"] .sky{background:linear-gradient(#C7DDF3,#F3F8FF)}
 .shop[data-theme="shann"] .sky{background:linear-gradient(#D6ECD9,#F6FBF4)}
+.shop[data-theme="pathein"] .sky{background:linear-gradient(#FFE3B3,#FFF6E0)}
+.shop[data-theme="mawla"] .sky{background:linear-gradient(#F6D3C0,#FFF3E8)}
 /* ---- intro: the whole family ---- */
 .scene[data-cast="all"] .gma{left:-8px;width:150px;height:196px}
 .scene[data-cast="all"] .mom{right:auto;left:31%;width:165px;height:216px}
@@ -858,6 +860,22 @@ html,body{overflow-x:hidden}
 .wdeco .wlan{position:absolute;left:32px;top:-70px;width:16px;height:28px;animation:swing 2.6s ease-in-out infinite;transform-origin:50% 0}
 .wdeco svg{width:100%;height:100%}
 </style>
+<script>
+/* =========================================================
+   GOOGLE ANALYTICS 4 (free). Paste your Measurement ID below, e.g. 'G-AB12CD34EF'.
+   While it is empty, nothing is loaded or sent.
+   ========================================================= */
+const GA_ID = '';
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA_ID) {
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(sc);
+  gtag('js', new Date()); gtag('config', GA_ID);
+}
+/* send one game event to Google Analytics (does nothing without GA_ID) */
+function track(name, params){ try { if (GA_ID) gtag('event', name, params || {}); } catch (e) {} }
+</script>
 </head>
 <body>
 
@@ -1289,6 +1307,99 @@ const nest = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#FFF8EA"/><path
 const strands = d => `<path d="${d}" stroke-width="5"/><path d="${d}" stroke="#FFF8EA" stroke-width="2.4"/>`;
 
 const DOODLES = {
+  /* ---- Pathein & Mawlamyine ---- */
+  /* ပုသိမ်ဟလဝါ: sticky dark halawa cut into diamonds on a banana-leaf tray */
+  halawa: S(`
+    <ellipse cx="50" cy="64" rx="44" ry="22" fill="#6FB36A"/>
+    <path d="M14 60 Q50 50 86 58" stroke="#3E7D3E" stroke-width="2"/>
+    <path d="M22 58 L50 40 L78 58 L50 76Z" fill="#7A4A26"/>
+    <path d="M36 49 L64 67 M64 49 L36 67" stroke="#5A3218" stroke-width="2"/>
+    <path d="M30 54 q10 -6 18 -2" stroke="#B9824E" stroke-width="2"/>
+    ${dots([[42,56],[56,52],[50,64],[60,60]], '#F7E7C4', 1.8)}
+    <path d="M70 30 q8 -8 14 0 q-6 6 -14 0z M18 30 q8 -8 14 0 q-6 6 -14 0z" fill="#F2C94C" stroke-width="2"/>`),
+  /* ဟင်္သာ: the golden hamsa bird of Mon State, on a pedestal */
+  hintha: S(`
+    <rect x="30" y="78" width="40" height="12" rx="3" fill="#B8322A"/>
+    <path d="M36 78 q14 -8 28 0" fill="#F2C94C"/>
+    <path d="M30 70 Q24 50 40 44 Q48 40 50 30 Q50 16 60 14 Q70 14 70 22 Q62 22 60 30 Q58 44 66 52 Q80 54 82 40 Q90 54 78 66 Q64 76 30 70Z" fill="#F2C94C"/>
+    <path d="M70 22 l8 3 l-8 2z" fill="#E9A93B" stroke-width="2"/>
+    <circle cx="63" cy="19" r="2" fill="${INK}" stroke="none"/>
+    <path d="M40 58 q12 -6 24 0 M44 64 q10 -4 20 0" stroke="#D9A33B" stroke-width="2"/>
+    <path d="M82 40 q4 -10 0 -18 M86 46 q8 -8 6 -18" stroke="#E9A93B" stroke-width="2.5"/>`),
+  /* ထမင်းကြော်: fried rice with peas, egg and sausage slices */
+  friedrice: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#5E8FD0" stroke-width="2.5"/>
+    <path d="M22 58 Q26 30 50 30 Q76 30 78 58 Q70 76 50 76 Q28 76 22 58Z" fill="#F2D38A"/>
+    ${dots([[34,48],[42,40],[58,42],[66,52],[40,62],[56,66],[48,52],[30,58],[70,60]], '#FFF6D6', 2)}
+    ${dots([[38,54],[60,58],[52,44]], '#7BC47F', 2.8)}
+    <path d="M44 34 q8 -6 14 0 q-6 6 -14 0z" fill="#fff" stroke-width="2"/><circle cx="51" cy="34" r="3" fill="#F2B544" stroke-width="1.4"/>`),
+  friedbowl: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#5E8FD0" stroke-width="2.5"/>
+    <path d="M22 58 Q26 30 50 30 Q76 30 78 58 Q70 76 50 76 Q28 76 22 58Z" fill="#F2D38A"/>
+    ${dots([[34,48],[42,40],[58,42],[66,52],[40,62],[56,66],[48,52],[30,58],[70,60]], '#FFF6D6', 2)}`),
+  /* လက်ဖက်ရည်: a cup of Burmese milk tea on a saucer */
+  tea: S(`
+    <ellipse cx="50" cy="80" rx="38" ry="10" fill="#fff"/>
+    <path d="M24 38 h48 l-5 38 h-38z" fill="#fff"/>
+    <path d="M27 44 h42" stroke="#D59A62" stroke-width="7"/>
+    <path d="M72 46 q14 2 10 16 q-4 8 -12 6" stroke-width="3"/>
+    <path d="M40 30 q4 -8 0 -14 M54 30 q4 -8 0 -14" stroke="#C9BBA2" stroke-width="2.5"/>`),
+  teacup: S(`
+    <ellipse cx="50" cy="80" rx="38" ry="10" fill="#fff"/>
+    <path d="M24 38 h48 l-5 38 h-38z" fill="#fff"/>
+    <path d="M72 46 q14 2 10 16 q-4 8 -12 6" stroke-width="3"/>`),
+  /* ဝက်အူချောင်း / ကြက်အူချောင်း: sausage slices */
+  porksausage: S(`
+    <path d="M10 60 Q20 30 50 30 Q80 30 90 60 Q80 70 50 70 Q20 70 10 60Z" fill="#C9372C"/>
+    <ellipse cx="34" cy="56" rx="9" ry="7" fill="#E88A7E" stroke-width="2"/><ellipse cx="62" cy="56" rx="9" ry="7" fill="#E88A7E" stroke-width="2"/>
+    ${dots([[30,54],[37,58],[60,54],[66,58]], '#FFF0EC', 1.6)}
+    <path d="M10 60 l-4 4 M90 60 l4 4" stroke-width="3"/>`),
+  chicksausage: S(`
+    <path d="M10 60 Q20 30 50 30 Q80 30 90 60 Q80 70 50 70 Q20 70 10 60Z" fill="#E9A24E"/>
+    <ellipse cx="34" cy="56" rx="9" ry="7" fill="#F7D9A8" stroke-width="2"/><ellipse cx="62" cy="56" rx="9" ry="7" fill="#F7D9A8" stroke-width="2"/>
+    ${dots([[30,54],[37,58],[60,54],[66,58]], '#FFF6E6', 1.6)}
+    <path d="M10 60 l-4 4 M90 60 l4 4" stroke-width="3"/>`),
+  /* tea styles: ပုံမှန် (regular) and ကျဆိမ့် (strong & creamy) */
+  ponemhan: S(`
+    <path d="M22 34 h56 l-6 46 h-44z" fill="#fff"/>
+    <path d="M25 44 h50 l-4 34 h-42z" fill="#D59A62" stroke="none"/>
+    <path d="M25 44 h50" stroke-width="3"/>
+    <text x="50" y="70" text-anchor="middle" font-family="Noto Sans Myanmar, sans-serif" font-size="13" font-weight="700" fill="#fff" stroke="none">ပုံမှန်</text>`),
+  kyaseint: S(`
+    <path d="M22 34 h56 l-6 46 h-44z" fill="#fff"/>
+    <path d="M25 44 h50 l-4 34 h-42z" fill="#9A5A2E" stroke="none"/>
+    <path d="M25 44 h50" stroke-width="3"/>
+    <path d="M36 52 q14 -8 28 0" stroke="#F7E7C4" stroke-width="3"/>
+    <text x="50" y="72" text-anchor="middle" font-family="Noto Sans Myanmar, sans-serif" font-size="12" font-weight="700" fill="#fff" stroke="none">ကျဆိမ့်</text>`),
+  /* ကော်ရည်ခေါက်ဆွဲ: dark broth, egg noodles and roast pork */
+  kawyay: S(`
+    <circle cx="50" cy="50" r="45" fill="#fff"/>
+    <circle cx="50" cy="50" r="40" stroke="#8A3A22" stroke-width="4"/>
+    <circle cx="50" cy="50" r="34" fill="#9A5A32"/>
+    ${strands('M26 52 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 M28 60 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 44 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0')}
+    <path d="M34 32 h14 v8 h-14z M54 30 h14 v8 h-14z" fill="#C9503A" stroke-width="2"/>
+    <circle cx="66" cy="62" r="6" fill="#FFF8EE" stroke-width="2"/><circle cx="66" cy="62" r="3" fill="#F2B544" stroke="none"/>`),
+  kawbowl: S(`
+    <circle cx="50" cy="50" r="46" fill="#fff"/>
+    <circle cx="50" cy="50" r="41" stroke="#8A3A22" stroke-width="4"/>
+    <circle cx="50" cy="50" r="35" fill="#9A5A32"/>
+    ${strands('M26 50 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 M28 60 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 40 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0')}`),
+  /* toppings for kaw yay noodles */
+  sprouts: S(`
+    ${[[20,30],[32,22],[46,28],[60,20],[72,30],[28,48],[52,44],[66,50]].map(([x,y]) => `<path d="M${x} ${y} q6 20 2 40" stroke="#F3EBD6" stroke-width="6"/><path d="M${x} ${y} q6 20 2 40" stroke-width="1.6" fill="none"/><ellipse cx="${x}" cy="${y}" rx="4" ry="5" fill="#E9D96A" stroke-width="1.6"/>`).join('')}`),
+  mushroom: S(`
+    <path d="M14 50 Q14 20 40 20 Q66 20 66 50Z" fill="#8A5A3B"/>
+    <path d="M34 50 h12 v26 q-6 4 -12 0z" fill="#F3E2C2"/>
+    <path d="M42 56 Q42 34 64 34 Q86 34 86 56Z" fill="#A0714B"/>
+    <path d="M58 56 h12 v22 q-6 4 -12 0z" fill="#F3E2C2"/>
+    ${dots([[28,34],[46,30],[60,44],[74,42]], '#C9A27A', 2)}`),
+  springonion: S(`
+    ${[[22,40],[40,28],[58,44],[74,30],[30,62],[52,64],[70,60]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#7BC47F"/><circle cx="${x}" cy="${y}" r="3" fill="#D9F0C8" stroke-width="1.4"/>`).join('')}`),
+  ngapi: S(`
+    <path d="M16 52 Q18 86 50 86 Q82 86 84 52Z" fill="#fff"/>
+    <ellipse cx="50" cy="52" rx="34" ry="10" fill="#B0614E"/>
+    <path d="M32 48 q8 -10 18 -4 q8 -8 18 2 q-8 8 -18 2 q-10 6 -18 0z" fill="#8E4A3A" stroke-width="2"/>
+    ${dots([[40,52],[56,50],[48,56]], '#E6B3A6', 1.6)}`),
   /* ပါဆယ်: a takeaway plastic bag */
   parcel: S(`
     <path d="M22 34 L78 34 L84 90 L16 90 Z" fill="#EAF4FB"/>
@@ -2027,7 +2138,17 @@ const TOPPINGS = [
   /* Shan toppings */
   { id: 'porkskin', my: 'ဝက်ခေါက်ကြော်', en: 'Fried pork skin', sound: 'wet khauk jaw' },
   { id: 'tofu',     my: 'တို့ဖူးကြော်',   en: 'Tofu fritters',   sound: 'toh hpu jaw' },
-  { id: 'khaopote', my: 'ခေါပုတ်ကြော်',   en: 'Rice crackers',   sound: 'khaw pote jaw' }
+  { id: 'khaopote', my: 'ခေါပုတ်ကြော်',   en: 'Rice crackers',   sound: 'khaw pote jaw' },
+  /* Pathein: fried rice comes with one kind of sausage, tea in one style */
+  { id: 'porksausage',  my: 'ဝက်အူချောင်း',  en: 'Pork sausage',     sound: 'wet oo chaung' },
+  { id: 'chicksausage', my: 'ကြက်အူချောင်း', en: 'Chicken sausage',  sound: 'kyet oo chaung' },
+  { id: 'ponemhan',     my: 'ပုံမှန်',        en: 'Regular (pone mhan)', sound: 'pone mhan' },
+  { id: 'kyaseint',     my: 'ကျဆိမ့်',        en: 'Strong & creamy (kya seint)', sound: 'kya seint' },
+  /* Mawlamyine: kaw yay noodle toppings */
+  { id: 'sprouts',      my: 'ပဲပင်ပေါက်',     en: 'Bean sprouts',     sound: 'peh pin pauk' },
+  { id: 'mushroom',     my: 'မှို',           en: 'Mushrooms',        sound: 'hmo' },
+  { id: 'springonion',  my: 'ကြက်သွန်မြိတ်',  en: 'Spring onion',     sound: 'kyet thun myeik' },
+  { id: 'ngapi',        my: 'ငါးပိ',          en: 'Shrimp paste',     sound: 'nga pi' }
 ];
 const SAY_MOHINGA = 'moh hin gah';   // how customers say မုန့်ဟင်းခါး
 /* Dishes: each has its own soup pot and its own toppings (some are shared) */
@@ -2041,7 +2162,10 @@ const DISHES = {
   rakhine:    { my: 'ရခိုင်မုန့်တီ',    en: 'Rakhine mont ti', sound: 'ya khine mont tee', art: 'rakhine',    base: 'rakhinebowl', toppings: ['ngaphe', 'pegyaw', 'blood', 'greenchili', 'tamarind'] },
   mphatthoke: { my: 'မုန့်ဖတ်သုပ်',      en: 'Rice noodle salad', sound: 'mont pat thoke', art: 'mphatthoke', base: 'mphatbowl',   toppings: ['ngaphe', 'pegyaw', 'blood', 'greenchili', 'tamarind'] },
   shannoodle: { my: 'ရှမ်းခေါက်ဆွဲ',    en: 'Shan noodles',    sound: 'shan khao swe',     art: 'shannoodle', base: 'shanbowl',    toppings: ['porkskin', 'tofu', 'khaopote'] },
-  htaminchin: { my: 'ရှမ်းထမင်းချဉ်',   en: 'Shan sour rice',  sound: 'shan hta min chin', art: 'htaminchin', base: 'htaminbowl',  toppings: ['porkskin', 'tofu', 'khaopote'] }
+  htaminchin: { my: 'ရှမ်းထမင်းချဉ်',   en: 'Shan sour rice',  sound: 'shan hta min chin', art: 'htaminchin', base: 'htaminbowl',  toppings: ['porkskin', 'tofu', 'khaopote'] },
+  friedrice:  { my: 'ထမင်းကြော်',       en: 'Fried rice',       sound: 'hta min jaw',       art: 'friedrice', base: 'friedbowl', toppings: ['porksausage', 'chicksausage'], pickOne: true },
+  tea:        { my: 'လက်ဖက်ရည်',        en: 'Milk tea',         sound: 'la phet yay',       art: 'tea',       base: 'teacup',    toppings: ['ponemhan', 'kyaseint'], pickOne: true },
+  kawyay:     { my: 'ကော်ရည်ခေါက်ဆွဲ',   en: 'Kaw yay noodles',  sound: 'kaw yay khao swe',  art: 'kawyay',    base: 'kawbowl',   toppings: ['sprouts', 'mushroom', 'springonion', 'ngapi'] }
 };
 /* Treasures, ranked: one per level, the Pagoda is the hardest */
 const TREASURES = [
@@ -2055,7 +2179,9 @@ const TREASURES = [
   /* Myanmar regions */
   { key: 'mrauku',   my: 'မြောက်ဦးစေတီ', en: 'Mrauk U temple' },
   { key: 'shanhat',  my: 'ရှမ်းခမောက်', en: 'Shan bamboo hat' },
-  { key: 'shanbag',  my: 'ရှမ်းလွယ်အိတ်', en: 'Shan bag' }
+  { key: 'shanbag',  my: 'ရှမ်းလွယ်အိတ်', en: 'Shan bag' },
+  { key: 'halawa',   my: 'ပုသိမ်ဟလဝါ',  en: 'Pathein halawa' },
+  { key: 'hintha',   my: 'ဟင်္သာ',       en: 'Golden Hintha bird' }
 ];
 /* Level difficulty. Inside each level customers come faster, lose patience sooner and order more toppings as it goes on.
    total = customers that day · slots = customers at the counter at once · tables = seats
@@ -2072,7 +2198,11 @@ const LEVELS = [
   /* Myanmar regions */
   { place: 'Rakhine', placeMy: 'ရခိုင်', region: 'Rakhine State · ရခိုင်ပြည်နယ်', dishes: ['rakhine', 'mphatthoke'], total: 28, slots: 4, tables: 6, spawn: [6.4, 3.6], patience: [34, 19], tops: [2, 3], big: true, prep: ['motephat'], goal: 24, hearts: 4, theme: 'rakhine', music: 'rakhine', chili: 3 },
   { place: 'Taunggyi', placeMy: 'တောင်ကြီး', region: 'Southern Shan · ရှမ်းပြည်တောင်ပိုင်း', dishes: ['shannoodle'], total: 30, slots: 4, tables: 6, spawn: [6, 3.2], patience: [32, 18], tops: [1, 3], big: true, prep: [], goal: 26, hearts: 4, theme: 'shans', music: 'shan', chili: 4 },
-  { place: 'Lashio', placeMy: 'လားရှိုး', region: 'Northern Shan · ရှမ်းပြည်မြောက်ပိုင်း', dishes: ['htaminchin', 'shannoodle'], total: 32, slots: 4, tables: 8, spawn: [5.8, 3], patience: [34, 18], tops: [1, 3], big: true, prep: [], goal: 28, hearts: 5, theme: 'shann', music: 'shan', chili: 5 }
+  { place: 'Lashio', placeMy: 'လားရှိုး', region: 'Northern Shan · ရှမ်းပြည်မြောက်ပိုင်း', dishes: ['htaminchin', 'shannoodle'], total: 32, slots: 4, tables: 8, spawn: [5.8, 3], patience: [34, 18], tops: [1, 3], big: true, prep: [], goal: 28, hearts: 5, theme: 'shann', music: 'shan', chili: 5 },
+  /* Ayeyarwady delta: fried rice with a sausage, and tea in two styles */
+  { place: 'Pathein', placeMy: 'ပုသိမ်', region: 'Ayeyarwady Region · ဧရာဝတီတိုင်း', dishes: ['friedrice', 'tea'], total: 30, slots: 4, tables: 8, spawn: [5.6, 3], patience: [30, 17], tops: [1, 1], big: true, prep: [], goal: 26, hearts: 4, theme: 'pathein', chili: 5 },
+  /* Mon State: the last level for now */
+  { place: 'Mawlamyine', placeMy: 'မော်လမြိုင်', region: 'Mon State · မွန်ပြည်နယ်', dishes: ['kawyay'], total: 34, slots: 4, tables: 8, spawn: [5.4, 2.9], patience: [32, 17], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 30, hearts: 5, theme: 'mawla', music: 'rakhine', chili: 6 }
 ];
 /* Rush hour: in the last part of every level customers come much faster and order one extra topping */
 const RUSH_AT = 0.65, RUSH_SPEED = 0.6;   // a level can set its own rushSpeed (smaller = busier)
@@ -2106,7 +2236,13 @@ const INTROS = [
     evening: false, who: 'mom', btn: '<span class="my">ရှမ်းခေါက်ဆွဲ ရောင်းမယ်!</span> · Let\'s sell Shan noodles! →' },
   { mm: 'လားရှိုးမှာ ရှမ်းထမင်းချဉ် ရောင်းကြမယ်။\nရှမ်းခေါက်ဆွဲလည်း ရောင်းရမယ်။ ထည့်စရာတွေက အတူတူပဲနော်။',
     en: "In Lashio we'll sell Shan sour rice, and Shan noodles too. The toppings are the same!",
-    evening: false, who: 'momdad', btn: '<span class="my">ရောင်းကြမယ်!</span> · Let\'s sell! →' }
+    evening: false, who: 'momdad', btn: '<span class="my">ရောင်းကြမယ်!</span> · Let\'s sell! →' },
+  { mm: 'ပုသိမ်ရောက်ပြီ! ဒီမှာ ထမင်းကြော်နဲ့ လက်ဖက်ရည် ရောင်းကြမယ်။\nထမင်းကြော်ကို ဝက်အူချောင်း ဒါမှမဟုတ် ကြက်အူချောင်းနဲ့ ကြော်ပေးမယ်။ လက်ဖက်ရည်က ပုံမှန် ဒါမှမဟုတ် ကျဆိမ့် နော်။',
+    en: "We're in Pathein! Here we'll sell fried rice and milk tea. Fried rice comes with pork sausage or chicken sausage, and tea is regular (pone mhan) or strong and creamy (kya seint).",
+    evening: false, who: 'momdad', btn: '<span class="my">ရောင်းကြမယ်!</span> · Let\'s sell! →' },
+  { mm: 'မော်လမြိုင် ရောက်ပြီ! ဒီနေ့ ကော်ရည်ခေါက်ဆွဲ ရောင်းကြမယ်။\nပဲပင်ပေါက်၊ မှို၊ ကြက်သွန်မြိတ်၊ ငါးပိ ထည့်ပေးရမယ်နော်။',
+    en: "We're in Mawlamyine! Today we'll sell kaw yay noodles, with bean sprouts, mushrooms, spring onion and shrimp paste.",
+    evening: false, who: 'gma', btn: '<span class="my">ကော်ရည် ရောင်းမယ်!</span> · Let\'s sell kaw yay! →' }
 ];
 const TOTAL_CUSTOMERS = 8;
 const PRICE = 1500;        // Kyat per bowl
@@ -2362,6 +2498,7 @@ function submitName(){
   const v = $('name-input').value.trim();
   if (!v) { $('name-err').textContent = 'Please type your name · နာမည် ရေးပေးပါ'; beep(220, .12, 'square'); return; }
   player = v;
+  track('player_named');
   try { localStorage.setItem('mohinga-name', player); } catch (e) {}
   applyName(); good();
   showMap();
@@ -2562,7 +2699,7 @@ const goalOf = cfg => cfg.goal || cfg.total - 2;      // customers you must serv
 const heartsOf = cfg => cfg.hearts || 3;               // mistakes allowed before the level ends
 const mmN = n => String(n).replace(/\d/g, d => '၀၁၂၃၄၅၆၇၈၉'[d]);   // Burmese digits
 const MY = t => `<span class="my">${t}</span>`;
-const OPEN_LEVELS = 10;   // levels that are ready to play; raise this when Levels 3-6 are designed
+const OPEN_LEVELS = 12;   // levels that are ready to play; raise this when Levels 3-6 are designed
 const isSoon = i => i >= OPEN_LEVELS;
 const isLocked = i => !isSoon(i) && i + 1 > PROG.unlocked;
 let LV = 0;      // index of the level being played / selected
@@ -2581,7 +2718,7 @@ function landscapeSVG(theme = 'yangon', plane = false){
   return SV('0 0 400 86', (LANDSCAPES[theme] || LANDSCAPES.yangon)(plane), 'preserveAspectRatio="xMidYMid slice"');
 }
 /* striped awning with scallops (lacquer red + cream) */
-const AWNING = { yangon: '#B8322A', rakhine: '#2F6FB0', shans: '#3E7D3E', shann: '#D9772E' };
+const AWNING = { yangon: '#B8322A', rakhine: '#2F6FB0', shans: '#3E7D3E', shann: '#D9772E', pathein: '#E5533D', mawla: '#8E6CC9' };
 function awningSVG(theme = 'yangon'){
   let st = '';
   for (let i = 0; i < 16; i++) {
@@ -2627,6 +2764,26 @@ const LANDSCAPES = {
     <path d="M0 66 Q200 60 400 66 V86 H0Z" fill="#8EC9F0" stroke-width="2.5"/>
     <g transform="translate(120 72)" class="ns"><path d="M-18 0 h36 l-4 5 h-28z" fill="#8A5A3B" stroke-width="2"/><path d="M8 0 v-16 M8 -14 l-8 12 M4 -16 h8" stroke-width="2"/><path d="M-8 -2 L-14 -24 L-2 -24 Z" fill="none" stroke-width="1.6"/></g>
     <g transform="translate(300 68)" class="ns"><path d="M-16 0 v14 M16 0 v14 M0 0 v14" stroke-width="2"/><rect x="-20" y="-12" width="40" height="12" fill="#D7A86E" stroke-width="2"/><path d="M-24 -12 L0 -26 L24 -12Z" fill="#B7793E" stroke-width="2"/></g>`,
+  /* Pathein: river delta, paddy fields and colourful umbrellas drying in the sun */
+  pathein: () => `
+    <circle cx="350" cy="22" r="12" fill="#F7C948" stroke-width="2.5"/>
+    <path d="M0 52 Q100 44 200 52 T400 50 V86 H0Z" fill="#B9DA8C" stroke-width="2.5"/>
+    <path d="M10 60 h80 M20 68 h90 M220 58 h90 M240 66 h100" stroke="#8DBA5E" stroke-width="2.5"/>
+    ${stupaD(70, 50, .55, '#F2C94C')}
+    ${[[150, 46, '#E5533D'], [182, 44, '#F2B544'], [214, 46, '#5B8FC9'], [246, 44, '#7BC47F']].map(([x, y, c]) => `<g transform="translate(${x} ${y})" class="ns"><path d="M-14 0 Q0 -18 14 0Z" fill="${c}" stroke-width="2"/><path d="M0 0 v12" stroke-width="2"/></g>`).join('')}
+    <path d="M0 74 Q200 66 400 74 V86 H0Z" fill="#8EC9F0" stroke-width="2.5"/>
+    ${fishBoat(320, 78, .8, '#F2B544')}${palmD(30, 52, .7)}${palmD(380, 50, .7)}`,
+  /* Mawlamyine: Kyaikthanlan pagoda on the ridge and the wide Thanlwin river */
+  mawla: () => `
+    <circle cx="60" cy="22" r="12" fill="#F7C948" stroke-width="2.5"/>
+    <path d="M120 54 Q220 14 340 54Z" fill="#8FC07A" stroke-width="2.5"/>
+    ${stupaD(230, 34, .7, '#F2C94C')}${stupaD(290, 44, .4, '#fff')}
+    ${treeD(160, 54, .6)}${palmD(330, 56, .6)}
+    <path d="M0 56 Q200 50 400 56 V86 H0Z" fill="#7FB8DE" stroke-width="2.5"/>
+    <path d="M0 64 h400" stroke="#8A5A3B" stroke-width="3"/>
+    <path d="M0 64 v-6 M40 64 v-6 M80 64 v-6 M120 64 v-6 M160 64 v-6 M200 64 v-6 M240 64 v-6 M280 64 v-6 M320 64 v-6 M360 64 v-6 M400 64 v-6" stroke="#8A5A3B" stroke-width="2"/>
+    <path d="M20 76 q8 -3 16 0 M150 78 q8 -3 16 0 M300 74 q8 -3 16 0" stroke="#fff" stroke-width="2.2"/>
+    ${fishBoat(100, 76, .8, '#8E6CC9')}`,
   shann: () => `
     <path d="M0 40 Q60 26 120 40 Q190 22 260 40 Q330 24 400 38" stroke="#fff" stroke-width="6" opacity=".8"/>
     <path d="M0 54 Q70 28 150 50 Q230 26 310 48 Q360 34 400 44 V86 H0Z" fill="#7DB86A" stroke-width="2.5"/>
@@ -2810,7 +2967,8 @@ function showMenu(){
       </div>
     </div>`;
   const rows = i < YGN_LEVELS ? [['mohinga', 'Open', 'ရပြီ'], ['ohnno', 'Lv 2+', 'အဆင့် ၂ မှစ'], ['salad', 'Lv 4+', 'အဆင့် ၄ မှစ']]
-                             : [['rakhine', 'Rakhine', 'ရခိုင်'], ['mphatthoke', 'Rakhine', 'ရခိုင်'], ['shannoodle', 'Shan', 'ရှမ်း'], ['htaminchin', 'Lashio', 'လားရှိုး']];
+                             : i < 10 ? [['rakhine', 'Rakhine', 'ရခိုင်'], ['mphatthoke', 'Rakhine', 'ရခိုင်'], ['shannoodle', 'Shan', 'ရှမ်း'], ['htaminchin', 'Lashio', 'လားရှိုး']]
+                             : [['friedrice', 'Pathein', 'ပုသိမ်'], ['tea', 'Pathein', 'ပုသိမ်'], ['kawyay', 'Mawlamyine', 'မော်လမြိုင်']];
   $('menu-rows').innerHTML = rows.map(([d, en, my]) => `<div class="mrow ${cfg.dishes.includes(d) ? '' : 'dim'}">${art(DISHES[d].art)}
     <div class="mname"><b class="my">${DISHES[d].my}</b><small>${DISHES[d].en}</small></div><span class="mtag open">${en}<span class="my">${my}</span></span></div>`).join('');
   renderTeamPick();
@@ -2825,6 +2983,10 @@ $('btn-menu-play').addEventListener('click', () => {
   if (LV === 0 && !replay && !PROG.homeIntro) {               // very first time: meet the house first
     PROG.homeIntro = true; saveProg();
     return showHome({ intro: true, next: () => startIntro(0), continueLabel: `Let's start! → · ${MY('စကြမယ်')}` });
+  }
+  if (LV === 5 && !replay && !PROG.commIntro) {               // start of Level 6: Grandma explains Community
+    PROG.commIntro = true; PROG.community = true; saveProg();
+    return startIntro(storyCommunity(() => startIntro(5)));
   }
   if (!replay) startIntro(LV); else startL1();
 });
@@ -2851,6 +3013,7 @@ function stopTimers(){
 }
 
 function startL2(){
+  track('level_start', { level: LV + 1, place: LEVELS[LV].place });
   stopTimers();
   const cfg = LEVELS[LV];
   ensureProg();
@@ -3349,6 +3512,7 @@ function finishHelperMeal(i){
   setTimeout(() => showEnd(win), 1300);
 }
 function showEnd(win){
+  track('level_end', { level: LV + 1, place: LEVELS[LV].place, result: win ? 'win' : 'lose', served: G.served, earned: G.kyat, helper: G.helper ? (G.helper.id === 2 ? 'Ko Aung' : 'Ma Chue') : 'none' });
   const t = TREASURES[LV], cfg = G.cfg;
   ensureProg(); PROG.wallet += G.kyat; saveProg();                // everything earned goes into savings
   const allowed = heartsOf(cfg);
@@ -3401,7 +3565,26 @@ function showEnd(win){
   show('s-end');
 }
 /* what happens after winning a level: story scenes first, then the map */
+/* Grandma tells you about Community (start of Level 6) */
+function storyCommunity(next){
+  const h = PROG.owned.helper2 ? ['Ko Aung', 'ကိုအောင်'] : PROG.owned.helper1 ? ['Ma Chue', 'မခြူး'] : null;
+  return { who: 'gma', evening: false,
+    mm: 'မြေးလေးရေ၊ ဆိုင်မှာ \'အသိုင်းအဝိုင်း\' ဆိုတာ ဖွင့်ထားပြီနော်။\n' +
+        (h ? `${h[1]} လည်း ကူပေးနေပြီပဲ! ` : '') +
+        'စုထားတဲ့ ပိုက်ဆံနဲ့ အကူ မခြူး၊ ကိုအောင်ကို ခေါ်လို့ရတယ်။ ကုလားထိုင်၊ စားပွဲ၊ ရေသန့်ဘူး၊ နှလုံးအပို၊ ဂျီနီလည်း ဝယ်လို့ရတယ်။\nဆိုင်မဖွင့်ခင် ဒီနေ့ ဘယ်အကူနဲ့ လုပ်မလဲ ရွေးလို့ရတယ်နော်။',
+    en: 'My dear, the stall now has a Community tab! ' + (h ? `${h[0]} is already helping you! ` : '') +
+        'Use your savings to call helpers Ma Chue or Ko Aung, or buy chairs, a table, a water bottle, extra hearts or a genie. Before each level you can choose which helper works with you today.',
+    btn: `<span class="my">ဟုတ်ကဲ့ အဖွား!</span> · Got it, Grandma! →`,
+    next };
+}
+/* Mom tells you about Mini games (after Level 1) */
+const STORY_MINI = { who: 'mom', evening: false,
+  mm: 'မုန့်ဖတ် လုပ်တာ တော်လိုက်တာ သမီးရေ!\nဆိုင်ပိတ်ချိန်မှာ မီနီဂိမ်းလေးတွေ ဆော့ပြီး ပိုက်ဆံ ထပ်ရှာလို့ရတယ်နော်။ ဘူးသီးကြော် ကြော်ပြီး ရောင်းကြည့်ရအောင်!',
+  en: 'Great job with the rice noodles! When the stall is closed, you can play mini games to earn extra money. Let\'s fry some gourd fritters and sell them!',
+  btn: `<span class="my">မီနီဂိမ်း ကြည့်မယ်!</span> · See mini games →`,
+  next: () => showMiniPick() };
 function afterWin(){
+  if (LV === 0 && !PROG.miniIntro) { PROG.miniIntro = true; saveProg(); return startIntro(STORY_MINI); }
   if (LV === YGN_LEVELS - 1 && !PROG.seenExplore) return startIntro(STORY_EXPLORE);
   if (LV === 2 && !PROG.tripsIntro) { PROG.tripsIntro = true; saveProg(); return startIntro(STORY_TRIPS); }
   showMap(Math.min(LV + 1, LEVELS.length - 1));
@@ -3432,6 +3615,7 @@ $('offer-later').addEventListener('click', closeOffer);
 function buyItem(id){
   ensureProg();
   const it = SHOP_ITEMS.find(x => x.id === id); if (!it) return false;
+  if (PROG.wallet >= it.price && !(it.kind === 'own' && PROG.owned[id])) track('community_buy', { item: id, price: it.price });
   if (it.kind === 'own' && PROG.owned[id]) return false;
   if (it.needs && !PROG.owned[it.needs]) return false;
   if (PROG.wallet < it.price) { toast('Not enough savings · စုငွေ မလောက်ဘူး'); bad(); return false; }
@@ -3489,7 +3673,7 @@ const MINIS = [
   { key: 'gourd',  num: 1, items: ['gourd'],           prep: ['gourd'],  icon: 'buthee' },
   { key: 'banana', num: 2, items: ['gourd', 'banana'], prep: ['banana'], icon: 'bananafried' },   // gourd is already fried
 ];
-const mgOpen = k => k === 0 ? PROG.got.includes('chinlone') || PROG.unlocked >= 3 : !!(PROG.mini && PROG.mini.won && PROG.mini.won.gourd);
+const mgOpen = k => k === 0 ? PROG.got.includes('lotus') || PROG.unlocked >= 2 : !!(PROG.mini && PROG.mini.won && PROG.mini.won.gourd);
 const mgAny = () => mgOpen(0);
 let MG = null;
 const MGT = { tick: null };
@@ -3500,7 +3684,7 @@ function showMiniPick(){
   $('mgp-wallet').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
   $('mgp-list').innerHTML = MINIS.map((m, k) => {
     const f = FRITTERS[m.key], open = mgOpen(k), won = PROG.mini.won[m.key];
-    const lock = k === 0 ? 'Win Level 2 to unlock · အဆင့် ၂ အောင်ရင် ဖွင့်မယ်' : 'Win Gourd fritters first · ဘူးသီးကြော် အရင်အောင်ပါ';
+    const lock = k === 0 ? 'Win Level 1 to unlock · အဆင့် ၁ အောင်ရင် ဖွင့်မယ်' : 'Win Gourd fritters first · ဘူးသီးကြော် အရင်အောင်ပါ';
     const [le, lm] = lock.split(' · ');
     return `<div class="card">
       <div class="mg-card ${open ? '' : 'locked'}">
@@ -3733,6 +3917,7 @@ function mgTick(){
   if (MG.left <= 0) mgEnd(false);
 }
 function mgEnd(win){
+  if (MG && !MG.over) track('mini_game_end', { game: MG.m.key, result: win ? 'win' : 'lose', sold: MG.served });
   if (MG.over) return;
   MG.over = true; clearInterval(MGT.tick); ensureProg(); mgHand();
   const f = FRITTERS[MG.m.key];
@@ -3995,6 +4180,7 @@ function buyNight(itemId){
   PROG.bagDetail = PROG.bagDetail || {}; PROG.bagDetail[key] = (PROG.bagDetail[key] || 0) + 1;
   saveProg();
   SFX.crinkle();
+  track('night_market_buy', { stall: STALL.st.id, item: it.id, price: it.p });
   const opt = it.opts ? it.opts.find(o => o[0] === STALL.opt[it.id]) : null;
   renderStall(it.food ? `Yum! You enjoyed ${it.en}${opt ? ' (' + opt[2] + ')' : ''} · ${MY('စားကောင်းလိုက်တာ!')}` : `In the bag! · ${MY('အိတ်ထဲ ထည့်ပြီ!')}`);
   renderBagBtn();
@@ -4017,7 +4203,7 @@ $('night-back').addEventListener('click', showTrips);
    REVIEW: asked when the player quits, or after every level is won
    Answers are kept on the phone and, if FEEDBACK_URL is set, sent to you.
    ========================================================= */
-const FEEDBACK_URL = '';   // paste your Formspree link here, e.g. 'https://formspree.io/f/abcdwxyz'
+const FEEDBACK_URL = 'https://formsubmit.co/ajax/mntk612000@gmail.com';   // reviews are emailed here (FormSubmit). After activating, you can swap the email for the secret code FormSubmit sends you.
 let reviewNext = null, reviewAskedThisVisit = false;
 const RV = { like: null, more: null };
 function openReview(next, force){
@@ -4044,7 +4230,15 @@ $('rv-send').addEventListener('click', () => {
   if (!RV.like && !RV.more && !text) { beep(220, .12, 'square'); return; }
   const entry = { like: RV.like, keepPlaying: RV.more, message: text, player: player || '', treasures: PROG.got.length, level: LV + 1, date: new Date().toISOString() };
   PROG.reviews = (PROG.reviews || []).concat([entry]).slice(-10); PROG.reviewed = true; saveProg();
-  if (FEEDBACK_URL) { try { fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(entry) }).catch(() => {}); } catch (e) {} }
+  track('review_sent', { like: entry.like || 'none', keep_playing: entry.keepPlaying || 'none', has_message: text ? 'yes' : 'no' });
+  if (FEEDBACK_URL) {
+    const likeTxt = { 5: '😍 Love it', 4: '🙂 Like it', 3: '😐 It\'s OK', 2: '🙁 Not really' }[entry.like] || '-';
+    const moreTxt = { yes: '👍 Yes', maybe: '🤔 Maybe', no: '👋 No' }[entry.keepPlaying] || '-';
+    const mail = { _subject: `New review: ဌေးဌေးမနက်စာ (${likeTxt})`, _template: 'table', _captcha: 'false',
+      'Likes the game · ကြိုက်လား': likeTxt, 'Keep playing · ဆက်ဆော့ချင်လား': moreTxt, 'Message · အကြံပြုချက်': entry.message || '-',
+      'Player name': entry.player || '-', 'Treasures collected': entry.treasures, 'Level when asked': entry.level, 'Date': entry.date };
+    try { fetch(FEEDBACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(mail) }).catch(() => {}); } catch (e) {}
+  }
   $('rv-body').querySelectorAll('.rv-q, .rv-row, textarea, #rv-send, #rv-skip, h2, p').forEach(el => el.style.display = 'none');
   const th = document.createElement('div'); th.id = 'rv-thanks'; th.className = 'center';
   th.innerHTML = `<div style="font-size:54px">💛</div><h2>Thank you!</h2><p class="my" style="font-weight:700">ကျေးဇူးတင်ပါတယ်!</p><button class="btn" id="rv-done">OK · ${MY('ရပြီ')}</button>`;
@@ -4219,7 +4413,7 @@ const tripsOpen = () => PROG.got.includes('lacquer') || PROG.unlocked >= 4;   //
 let mapRegion = 'yangon';
 /* node positions on a 400 x 820 picture */
 const NODE_POS = [[96, 430], [124, 252], [104, 594], [302, 452], [228, 700], [112, 748], [282, 118],   // Yangon
-                  [60, 320], [270, 370], [300, 230]];                                                    // Rakhine · Taunggyi · Lashio
+                  [60, 320], [270, 370], [300, 230], [100, 600], [276, 630]];                                                    // Rakhine · Taunggyi · Lashio
 const MM_SPOTS = { yangon: [196, 520], pyay: [150, 432], chaung: [80, 562], kyaik: [318, 505], mandalay: [150, 270] };
 const YGN_TRIPS = [330, 300];                            // the "Trips" sign on the Yangon map
 
@@ -4254,7 +4448,7 @@ function myanmarSVG(){
     ${[[96, 330], [110, 400], [124, 470]].map(([x, y]) => `<path d="M${x - 12} ${y} L${x} ${y - 16} L${x + 12} ${y}Z" fill="#C9DC9E" stroke-width="2"/>`).join('')}
     <path d="M30 600 q10 -4 20 0 M60 700 q10 -4 20 0 M340 470 q10 -4 20 0" stroke="#fff" stroke-width="2.5"/>
     <text x="30" y="660" font-family="Patrick Hand, sans-serif" font-size="16" fill="#3E6F8F" stroke="none">Bay of Bengal</text>
-    <path d="M196 520 Q100 450 60 320 Q180 300 270 370 Q320 300 300 230" stroke="#8A5A3B" stroke-width="5" stroke-dasharray="1 13"/>
+    <path d="M196 520 Q100 450 60 320 Q180 300 270 370 Q320 300 300 230 Q220 420 100 600 Q190 680 276 630" stroke="#8A5A3B" stroke-width="5" stroke-dasharray="1 13"/>
     <text x="200" y="40" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="26" fill="${INK}" stroke="none">Myanmar</text>`, 'preserveAspectRatio="xMidYMid slice"');
 }
 function mapNode(i){
@@ -4269,7 +4463,7 @@ function tripNode(trip, x, y){
   return `<button class="node trip ${tripsOpen() ? '' : 'locked'}" data-trip="${trip.key}" style="left:${x / 4}%;top:${y / 8.2}%">${art(trip.icon)}${been ? '<span class="badge">✓</span>' : ''}<span class="nlbl">${trip.en}<br>${MY(trip.my)}</span></button>`;
 }
 function renderMapRegion(){
-  const ids = mapRegion === 'yangon' ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9];
+  const ids = mapRegion === 'yangon' ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9, 10, 11];
   $('map-tab-ygn').classList.toggle('on', mapRegion === 'yangon');
   $('map-tab-mm').classList.toggle('on', mapRegion === 'myanmar');
   $('map-tab-mm').classList.toggle('locked', !ygnDone());
@@ -4385,6 +4579,7 @@ function askTrip(key){
   $('trip-yes').addEventListener('click', () => {
     $('trip-ask').className = 'mg-over';
     PROG.wallet -= tr.cost; PROG.trips[key] = { done: {}, photos: 0 }; saveProg();
+    track('trip_buy', { place: key, price: tr.cost });
     [784, 988, 1175, 1568].forEach((q, k) => setTimeout(() => beep(q, .12, 'triangle'), k * 110));
     startTrip(key);
   });
@@ -4489,6 +4684,7 @@ function doActivity(key){
   tripView(a);
   tripSay(a.who, a.say[0], a.say[1]);
   const first = !st.done[key]; st.done[key] = true; saveProg();
+  track('trip_activity', { place: tr.key, activity: key });
   if (a.photo) {
     photoMoment(() => { st.photos = (st.photos || 0) + 1; saveProg(); renderTripActs(); renderAlbum(); });
   } else { good(); renderTripActs(); renderAlbum(); }
@@ -4532,7 +4728,9 @@ const DECOR = {
               { id: 'home',    my: 'အိမ်ထဲမှာ တီးဖို့ ထားမယ်',          en: 'Keep it at home to play',        x: 262, y: 230, s: 56 } ],
   mrauku:   [ { id: 'shrine',  my: 'အိမ်ပေါ်မှာ ဝတ်ပြုဖို့တင်ထားမယ်',   en: 'Place it upstairs for prayer',   x: 146, y: 176, s: 50 } ],
   shanhat:  [ { id: 'hang',    my: 'ဆိုင်မှာ ချိတ်ထားမယ်',            en: 'Hang it at the stall',           x: 206, y: 368, s: 54, hang: true } ],
-  shanbag:  [ { id: 'home',    my: 'အိမ်ထဲမှာ ချိတ်ထားမယ်',           en: 'Hang it inside the home',        x: 206, y: 214, s: 44 } ]
+  shanbag:  [ { id: 'home',    my: 'အိမ်ထဲမှာ ချိတ်ထားမယ်',           en: 'Hang it inside the home',        x: 206, y: 214, s: 44 } ],
+  halawa:   [ { id: 'table',   my: 'ဆိုင်ရဲ့ စားပွဲပေါ်မှာ ထားမယ်',      en: 'Put it on the table at the stall', x: 80,  y: 430, s: 42 } ],
+  hintha:   [ { id: 'home',    my: 'အိမ်ထဲမှာ အလှထားမယ်',             en: 'Show it inside the home',        x: 310, y: 226, s: 42 } ]
 };
 PROG.decor = PROG.decor || {};
 const HOME_H = 560;   // the house picture is 400 x 560
