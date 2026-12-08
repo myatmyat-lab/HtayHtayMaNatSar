@@ -649,6 +649,9 @@ html,body{overflow-x:hidden}
 .shop[data-theme="shann"] .sky{background:linear-gradient(#D6ECD9,#F6FBF4)}
 .shop[data-theme="pathein"] .sky{background:linear-gradient(#FFE3B3,#FFF6E0)}
 .shop[data-theme="mawla"] .sky{background:linear-gradient(#F6D3C0,#FFF3E8)}
+.shop[data-theme="pyay"] .sky{background:linear-gradient(#FFD9A0,#FFF4DE)}
+.shop[data-theme="mdy"] .sky{background:linear-gradient(#BFD9F2,#FFF1DA)}
+.shop[data-theme="taungoo"] .sky{background:linear-gradient(#CDE8D6,#FFF6E4)}
 /* ---- intro: the whole family ---- */
 .scene[data-cast="all"] .gma{left:-8px;width:150px;height:196px}
 .scene[data-cast="all"] .mom{right:auto;left:31%;width:165px;height:216px}
@@ -1695,6 +1698,104 @@ const DOODLES = {
     <path d="M14 30 q20 -8 36 4 t36 -2" stroke="${INK}" stroke-width="13"/><path d="M14 30 q20 -8 36 4 t36 -2" stroke="#FFFBEA" stroke-width="9"/>
     <path d="M12 52 q22 10 40 -2 t36 4" stroke="${INK}" stroke-width="13"/><path d="M12 52 q22 10 40 -2 t36 4" stroke="#FFFBEA" stroke-width="9"/>
     <path d="M16 74 q20 -8 36 2 t34 -4" stroke="${INK}" stroke-width="13"/><path d="M16 74 q20 -8 36 2 t34 -4" stroke="#FFFBEA" stroke-width="9"/>`),
+
+  /* ---- Pyay · Mandalay · Taungoo ---- */
+  /* ပြည်ထမင်းသုတ်: rice salad with glass noodles, tofu, red crackers and sprouts */
+  pyaythoke: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#C9503A" stroke-width="2.5"/>
+    <path d="M20 60 Q24 34 50 32 Q78 34 80 60 Q72 78 50 78 Q28 78 20 60Z" fill="#F6E2A6"/>
+    ${dots([[32,50],[42,42],[58,44],[66,54],[38,64],[54,68],[46,56],[28,60],[70,62],[60,58]], '#FFF9E6', 2)}
+    <path d="M30 44 q6 -8 12 0 q6 8 12 0" stroke="#E7E1D3" stroke-width="3"/>
+    <rect x="56" y="38" width="9" height="9" rx="2" fill="#F2C94C" stroke-width="1.8"/><rect x="36" y="62" width="9" height="9" rx="2" fill="#F2C94C" stroke-width="1.8"/>
+    <path d="M62 62 l7 -4 l2 7z M48 48 l6 -5 l2 7z" fill="#D9443A" stroke-width="1.6"/>`),
+  pyaybowl: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#C9503A" stroke-width="2.5"/>
+    <path d="M20 60 Q24 34 50 32 Q78 34 80 60 Q72 78 50 78 Q28 78 20 60Z" fill="#F6E2A6"/>
+    ${dots([[32,50],[42,42],[58,44],[66,54],[38,64],[54,68],[46,56],[28,60],[70,62],[60,58]], '#FFF9E6', 2)}`),
+  /* Mandalay noodle salads: thick round (နန်းကြီး), medium (နန်းလတ်), flat (နန်းပြား) */
+  nangyi: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
+    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
+    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/>
+    <circle cx="66" cy="40" r="5" fill="#C9503A" stroke-width="1.6"/><circle cx="34" cy="68" r="4" fill="#7BC47F" stroke-width="1.4"/>`),
+  nangyibowl: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
+    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
+    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/>`),
+  nanlat: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
+    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
+    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="6"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="6"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="6"/>
+    <circle cx="66" cy="40" r="5" fill="#C9503A" stroke-width="1.6"/><circle cx="34" cy="68" r="4" fill="#7BC47F" stroke-width="1.4"/>`),
+  nanlatbowl: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
+    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
+    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="6"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="6"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="6"/>`),
+  nanbyar: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
+    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
+    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#C98B3C" stroke-width="1.2"/>
+    <circle cx="66" cy="40" r="5" fill="#C9503A" stroke-width="1.6"/><circle cx="34" cy="68" r="4" fill="#7BC47F" stroke-width="1.4"/>`),
+  nanbyarbowl: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
+    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
+    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#C98B3C" stroke-width="1.2"/>`),
+  /* Taungoo mohinga: orange fish soup with rice noodles */
+  tgmohinga: S(`
+    <circle cx="50" cy="50" r="45" fill="#fff"/><circle cx="50" cy="50" r="40" stroke="#B8322A" stroke-width="4"/>
+    <circle cx="50" cy="50" r="34" fill="#E58A3C"/>
+    ${strands('M26 52 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 M28 62 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 42 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0')}
+    <path d="M36 30 q6 -4 12 0 q-6 4 -12 0z M58 32 q6 -4 12 0 q-6 4 -12 0z" fill="#F3D9B0" stroke-width="1.8"/>
+    <circle cx="64" cy="64" r="6" fill="#E5533D" stroke-width="1.8"/>`),
+  tgmbowl: S(`
+    <circle cx="50" cy="50" r="46" fill="#fff"/><circle cx="50" cy="50" r="41" stroke="#B8322A" stroke-width="4"/>
+    <circle cx="50" cy="50" r="35" fill="#E58A3C"/>
+    ${strands('M26 50 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 M28 60 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 40 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0')}`),
+  /* Taungoo mohinga salad: noodles tossed with the thick fish paste */
+  tgthoke: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#B8322A" stroke-width="2.5"/>
+    <path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#D9843A"/>
+    ${strands('M28 56 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 66 q4 -4 8 0 t8 0 t8 0 t8 0 M32 46 q4 -4 8 0 t8 0 t8 0 t8 0')}
+    <circle cx="64" cy="42" r="5" fill="#E5533D" stroke-width="1.6"/><path d="M36 38 l8 -2" stroke="#4E9450" stroke-width="4"/>`),
+  tgtbowl: S(`
+    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#B8322A" stroke-width="2.5"/>
+    <path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#D9843A"/>
+    ${strands('M28 56 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 66 q4 -4 8 0 t8 0 t8 0 t8 0 M32 46 q4 -4 8 0 t8 0 t8 0 t8 0')}`),
+  /* new toppings */
+  kyazan: S(`
+    ${['M18 40 q8 -16 16 0 t16 0 t16 0 t16 0','M16 56 q8 -16 16 0 t16 0 t16 0 t18 0','M22 72 q8 -16 16 0 t16 0 t16 0'].map(d => `<path d="${d}" stroke="${INK}" stroke-width="7"/><path d="${d}" stroke="#F4F1EA" stroke-width="4"/>`).join('')}`),
+  friedegg: S(`
+    <path d="M18 52 Q14 28 38 26 Q52 14 68 26 Q90 30 84 54 Q88 76 62 78 Q44 90 28 76 Q12 70 18 52Z" fill="#fff"/>
+    <circle cx="50" cy="50" r="15" fill="#F2B544"/><path d="M44 44 q4 -4 8 -2" stroke="#FFE7A6" stroke-width="2.5"/>
+    <path d="M22 60 q4 6 10 8 M76 40 q4 6 2 12" stroke="#C98B4E" stroke-width="2"/>`),
+  redcrisp: S(`
+    ${[[28,36,-10],[58,30,12],[40,60,6],[70,58,-14]].map(([x,y,r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-16 -8 Q-4 -16 14 -10 Q18 4 10 12 Q-6 16 -16 8Z" fill="#E0483E"/>${dots([[-6,-2],[4,4],[6,-6],[-8,6]], '#F7A59C', 1.6)}</g>`).join('')}`),
+  mcrisp: S(`
+    ${[[30,40,-8],[62,34,10],[44,64,4],[72,62,-12]].map(([x,y,r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-15 -8 Q-2 -15 14 -9 Q17 4 9 11 Q-6 15 -15 7Z" fill="#E9C46A"/>${dots([[-6,-2],[4,4],[6,-6],[-8,5]], '#B98A3A', 1.6)}</g>`).join('')}`),
+  tomato: S(`
+    ${[[34,44],[64,40],[48,68]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#E5533D"/><circle cx="${x}" cy="${y}" r="10" fill="#F28B7E" stroke-width="1.6"/>${dots([[x-4,y-3],[x+4,y-3],[x-4,y+4],[x+4,y+4]], '#FFE3A6', 1.8)}`).join('')}`),
+  beans: S(`
+    ${[[20,30,30],[50,24,-20],[24,62,-10],[56,58,25],[40,44,5]].map(([x,y,r]) => `<g transform="translate(${x + 12} ${y + 6}) rotate(${r})"><rect x="-16" y="-6" width="32" height="12" rx="6" fill="#7BC47F"/><path d="M-10 0 h20" stroke="#4E9450" stroke-width="1.6"/>${dots([[-7,0],[0,0],[7,0]], '#B8E2A8', 1.6)}</g>`).join('')}`),
+  /* new treasures */
+  bawbawgyi: S(`
+    <rect x="16" y="78" width="68" height="10" fill="#C9A27A"/>
+    <rect x="22" y="68" width="56" height="10" fill="#D9B48C"/>
+    <path d="M30 68 V30 Q30 22 50 20 Q70 22 70 30 V68Z" fill="#C98B5A"/>
+    <path d="M30 40 h40 M30 52 h40 M40 30 v38 M60 30 v38" stroke="#A86B3E" stroke-width="1.6"/>
+    <path d="M50 20 v-10" stroke-width="3"/><path d="M46 10 h8" stroke="#F2C94C" stroke-width="3"/>`),
+  marionette: S(`
+    <path d="M20 10 h60 M50 10 v6" stroke="#8A5A3B" stroke-width="4"/>
+    <path d="M24 10 L34 44 M76 10 L66 44 M40 10 L44 30 M60 10 L56 30" stroke="#9A8F84" stroke-width="1.4"/>
+    <circle cx="50" cy="30" r="9" fill="#F3D2B1"/><path d="M41 26 Q50 14 59 26Z" fill="#F2C94C" stroke-width="2"/>
+    <path d="M36 42 Q50 34 64 42 L68 64 Q50 70 32 64Z" fill="#B8322A"/>
+    <path d="M38 46 q12 6 24 0" stroke="#F2C94C" stroke-width="2.5"/>
+    <path d="M36 44 L28 58 M64 44 L72 58" stroke-width="4"/>
+    <path d="M34 64 Q50 92 66 64Z" fill="#5B8FC9"/><path d="M38 70 q12 8 24 0" stroke="#F2C94C" stroke-width="2"/>`),
+  areca: S(`
+    <path d="M14 70 Q40 40 86 30 Q60 60 14 70Z" fill="#7BC47F"/><path d="M14 70 Q50 50 86 30" stroke="#3E7D3E" stroke-width="2"/>
+    <ellipse cx="38" cy="58" rx="14" ry="17" fill="#E9A24E"/><path d="M34 44 q4 -4 8 0" stroke="#7A9A3A" stroke-width="2.5"/>
+    <ellipse cx="62" cy="62" rx="14" ry="17" fill="#D9843A"/>
+    <circle cx="56" cy="82" r="11" fill="#E8D2B0"/><path d="M50 78 q6 4 12 0 M50 84 q6 4 12 0 M52 88 q4 2 8 0" stroke="#A0612B" stroke-width="1.6"/>`),
   /* ---- Pathein & Mawlamyine ---- */
   /* ပုသိမ်ဟလဝါ: sticky dark halawa cut into diamonds on a banana-leaf tray */
   halawa: S(`
@@ -2323,6 +2424,7 @@ const DOODLES = {
   star: S(`<path d="M50 8 L61 36 L92 38 L68 58 L76 90 L50 72 L24 90 L32 58 L8 38 L39 36Z" fill="#F2B544"/>`),
   starOff: S(`<path d="M50 8 L61 36 L92 38 L68 58 L76 90 L50 72 L24 90 L32 58 L8 38 L39 36Z" fill="#fff"/>`),
 };
+DOODLES.pyaytofu = DOODLES.tofu;   // Pyay uses the same tofu picture
 
 /* little hearts and stars for the HUD (no wobble so they stay crisp) */
 const heart = full => `<svg class="mini" viewBox="0 0 24 24"><path d="M12 21 C-1 12 3 2 12 8 C21 2 25 12 12 21Z" fill="${full ? '#E5533D' : '#fff'}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
@@ -2537,7 +2639,17 @@ const TOPPINGS = [
   { id: 'sprouts',      my: 'ပဲပင်ပေါက်',     en: 'Bean sprouts',     sound: 'peh pin pauk' },
   { id: 'mushroom',     my: 'မှို',           en: 'Mushrooms',        sound: 'hmo' },
   { id: 'springonion',  my: 'ကြက်သွန်မြိတ်',  en: 'Spring onion',     sound: 'kyet thun myeik' },
-  { id: 'ngapi',        my: 'ငါးပိ',          en: 'Shrimp paste',     sound: 'nga pi' }
+  { id: 'ngapi',        my: 'ငါးပိ',          en: 'Shrimp paste',     sound: 'nga pi' },
+  /* Pyay rice salad: customers ask for plenty of each */
+  { id: 'kyazan',       my: 'ကြာဇံ များများ',     en: 'Extra glass noodles', sound: 'kya zan myar myar' },
+  { id: 'friedegg',     my: 'ကြက်ဥကြော်',        en: 'Fried egg',        sound: 'kyet oo jaw' },
+  { id: 'redcrisp',     my: 'မုန့်ကြွပ်အနီ များများ', en: 'Extra red crackers', sound: 'mont kyut a nee myar myar' },
+  { id: 'pyaytofu',     my: 'တို့ဖူး များများ',    en: 'Extra tofu',       sound: 'toh hpu myar myar' },
+  /* Mandalay noodle salads */
+  { id: 'mcrisp',       my: 'မုန့်ကြွပ်ကြော်',     en: 'Crispy crackers',  sound: 'mont kyut jaw' },
+  /* Taungoo mohinga */
+  { id: 'tomato',       my: 'ခရမ်းချဉ်သီး',      en: 'Tomato',           sound: 'kha yan chin thee' },
+  { id: 'beans',        my: 'ပဲသီး',            en: 'Green beans',      sound: 'peh thee' }
 ];
 const SAY_MOHINGA = 'moh hin gah';   // how customers say မုန့်ဟင်းခါး
 /* Dishes: each has its own soup pot and its own toppings (some are shared) */
@@ -2554,7 +2666,13 @@ const DISHES = {
   htaminchin: { my: 'ရှမ်းထမင်းချဉ်',   en: 'Shan sour rice',  sound: 'shan hta min chin', art: 'htaminchin', base: 'htaminbowl',  toppings: ['porkskin', 'tofu', 'khaopote'] },
   friedrice:  { my: 'ထမင်းကြော်',       en: 'Fried rice',       sound: 'hta min jaw',       art: 'friedrice', base: 'friedbowl', toppings: ['porksausage', 'chicksausage'], pickOne: true },
   tea:        { my: 'လက်ဖက်ရည်',        en: 'Milk tea',         sound: 'la phet yay',       art: 'tea',       base: 'teacup',    toppings: ['ponemhan', 'kyaseint'], pickOne: true },
-  kawyay:     { my: 'ကော်ရည်ခေါက်ဆွဲ',   en: 'Kaw yay noodles',  sound: 'kaw yay khao swe',  art: 'kawyay',    base: 'kawbowl',   toppings: ['sprouts', 'mushroom', 'springonion', 'ngapi'] }
+  kawyay:     { my: 'ကော်ရည်ခေါက်ဆွဲ',   en: 'Kaw yay noodles',  sound: 'kaw yay khao swe',  art: 'kawyay',    base: 'kawbowl',   toppings: ['sprouts', 'mushroom', 'springonion', 'ngapi'] },
+  pyaythoke:  { my: 'ပြည်ထမင်းသုတ်',     en: 'Pyay rice salad',  sound: 'pyay hta min thoke', art: 'pyaythoke', base: 'pyaybowl', toppings: ['kyazan', 'sprouts', 'friedegg', 'redcrisp', 'pyaytofu'] },
+  nangyi:     { my: 'နန်းကြီးသုတ်',      en: 'Nan gyi thoke (thick)', sound: 'nan gyi thoke', art: 'nangyi', base: 'nangyibowl', toppings: ['egg', 'onion', 'mcrisp'] },
+  nanlat:     { my: 'နန်းလတ်သုတ်',       en: 'Nan lat thoke (medium)', sound: 'nan lat thoke', art: 'nanlat', base: 'nanlatbowl', toppings: ['egg', 'onion', 'mcrisp'] },
+  nanbyar:    { my: 'နန်းပြားသုတ်',       en: 'Nan byar thoke (flat)', sound: 'nan byar thoke', art: 'nanbyar', base: 'nanbyarbowl', toppings: ['egg', 'onion', 'mcrisp'] },
+  tgmohinga:  { my: 'တောင်ငူ မုန့်ဟင်းခါး', en: 'Taungoo mohinga',  sound: 'taung ngu moh hin gah', art: 'tgmohinga', base: 'tgmbowl', toppings: ['tomato', 'beans'] },
+  tgthoke:    { my: 'မုန့်ဟင်းခါးအသုတ်',  en: 'Mohinga salad',    sound: 'moh hin gah a thoke', art: 'tgthoke', base: 'tgtbowl', toppings: ['tomato', 'beans'] }
 };
 /* Treasures, ranked: one per level, the Pagoda is the hardest */
 const TREASURES = [
@@ -2570,7 +2688,10 @@ const TREASURES = [
   { key: 'shanhat',  my: 'ရှမ်းခမောက်', en: 'Shan bamboo hat' },
   { key: 'shanbag',  my: 'ရှမ်းလွယ်အိတ်', en: 'Shan bag' },
   { key: 'halawa',   my: 'ပုသိမ်ဟလဝါ',  en: 'Pathein halawa' },
-  { key: 'hintha',   my: 'ဟင်္သာ',       en: 'Golden Hintha bird' }
+  { key: 'hintha',   my: 'ဟင်္သာ',       en: 'Golden Hintha bird' },
+  { key: 'bawbawgyi', my: 'ဗော်ဗော်ကြီးစေတီ', en: 'Bawbawgyi stupa (Sri Ksetra)' },
+  { key: 'marionette', my: 'မန္တလေး ရုပ်သေး', en: 'Mandalay marionette' },
+  { key: 'areca',    my: 'တောင်ငူ ကွမ်းသီး',  en: 'Taungoo areca nuts' }
 ];
 /* Level difficulty. Inside each level customers come faster, lose patience sooner and order more toppings as it goes on.
    total = customers that day · slots = customers at the counter at once · tables = seats
@@ -2591,7 +2712,11 @@ const LEVELS = [
   /* Ayeyarwady delta: fried rice with a sausage, and tea in two styles */
   { place: 'Pathein', placeMy: 'ပုသိမ်', region: 'Ayeyarwady Region · ဧရာဝတီတိုင်း', dishes: ['friedrice', 'tea'], total: 30, slots: 4, tables: 8, spawn: [5.6, 3], patience: [30, 17], tops: [1, 1], big: true, prep: [], goal: 26, hearts: 4, theme: 'pathein', music: 'delta', chili: 5 },
   /* Mon State: the last level for now */
-  { place: 'Mawlamyine', placeMy: 'မော်လမြိုင်', region: 'Mon State · မွန်ပြည်နယ်', dishes: ['kawyay'], total: 34, slots: 4, tables: 8, spawn: [5.4, 2.9], patience: [32, 17], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 30, hearts: 5, theme: 'mawla', music: 'mon', chili: 6 }
+  { place: 'Mawlamyine', placeMy: 'မော်လမြိုင်', region: 'Mon State · မွန်ပြည်နယ်', dishes: ['kawyay'], total: 34, slots: 4, tables: 8, spawn: [5.4, 2.9], patience: [32, 17], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 30, hearts: 5, theme: 'mawla', music: 'mon', chili: 6 },
+  /* Pyay, Mandalay, Taungoo */
+  { place: 'Pyay', placeMy: 'ပြည်', region: 'Bago Region · ပဲခူးတိုင်း', dishes: ['pyaythoke'], total: 34, slots: 4, tables: 8, spawn: [5.4, 2.9], patience: [33, 18], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 30, hearts: 5, theme: 'pyay', music: 'delta', chili: 6 },
+  { place: 'Mandalay', placeMy: 'မန္တလေး', region: 'Mandalay Region · မန္တလေးတိုင်း', dishes: ['nangyi', 'nanlat', 'nanbyar'], total: 36, slots: 4, tables: 8, spawn: [5.3, 2.8], patience: [32, 17], tops: [1, 3], rushSpeed: 0.55, big: true, prep: [], goal: 32, hearts: 5, theme: 'mdy', music: 'yangon', chili: 6 },
+  { place: 'Taungoo', placeMy: 'တောင်ငူ', region: 'Bago Region · ပဲခူးတိုင်း', dishes: ['tgmohinga', 'tgthoke'], total: 38, slots: 4, tables: 8, spawn: [5, 2.7], patience: [30, 16], tops: [1, 2], rushSpeed: 0.5, big: true, prep: [], goal: 34, hearts: 5, theme: 'taungoo', music: 'mon', chili: 7 }
 ];
 /* Rush hour: in the last part of every level customers come much faster and order one extra topping */
 const RUSH_AT = 0.65, RUSH_SPEED = 0.6;   // a level can set its own rushSpeed (smaller = busier)
@@ -2631,7 +2756,16 @@ const INTROS = [
     evening: false, who: 'momdad', btn: '<span class="my">ရောင်းကြမယ်!</span> · Let\'s sell! →' },
   { mm: 'မော်လမြိုင် ရောက်ပြီ! ဒီနေ့ ကော်ရည်ခေါက်ဆွဲ ရောင်းကြမယ်။\nပဲပင်ပေါက်၊ မှို၊ ကြက်သွန်မြိတ်၊ ငါးပိ ထည့်ပေးရမယ်နော်။',
     en: "We're in Mawlamyine! Today we'll sell kaw yay noodles, with bean sprouts, mushrooms, spring onion and shrimp paste.",
-    evening: false, who: 'gma', btn: '<span class="my">ကော်ရည် ရောင်းမယ်!</span> · Let\'s sell kaw yay! →' }
+    evening: false, who: 'gma', btn: '<span class="my">ကော်ရည် ရောင်းမယ်!</span> · Let\'s sell kaw yay! →' },
+  { mm: 'ပြည်ရောက်ပြီ! ဒီနေ့ ပြည်ထမင်းသုတ် ရောင်းကြမယ်။\nဝယ်သူတွေက ကြာဇံ၊ တို့ဖူး၊ မုန့်ကြွပ်အနီ များများ ထည့်ခိုင်းကြတယ်။ ပဲပင်ပေါက်နဲ့ ကြက်ဥကြော်လည်း ပါမယ်နော်။',
+    en: "We're in Pyay! Today we'll sell Pyay rice salad. Customers love extra glass noodles, tofu and red crackers, with bean sprouts and fried egg too!",
+    evening: false, who: 'gma', btn: '<span class="my">ထမင်းသုတ် ရောင်းမယ်!</span> · Let\'s sell rice salad! →' },
+  { mm: 'မန္တလေး ရောက်ပြီ! နန်းကြီးသုတ်၊ နန်းလတ်သုတ်၊ နန်းပြားသုတ် သုံးမျိုး ရောင်းကြမယ်။\nဘဲဥ၊ ကြက်သွန်နီ၊ မုန့်ကြွပ်ကြော် ထည့်ပေးရမယ်နော်။',
+    en: "We're in Mandalay! We'll sell three noodle salads: nan gyi (thick), nan lat (medium) and nan byar (flat), with duck egg, shallots and crispy crackers.",
+    evening: false, who: 'dad', btn: '<span class="my">နန်းကြီးသုတ် ရောင်းမယ်!</span> · Let\'s sell! →' },
+  { mm: 'တောင်ငူ ရောက်ပြီ! တောင်ငူ မုန့်ဟင်းခါးနဲ့ မုန့်ဟင်းခါးအသုတ် ရောင်းကြမယ်။\nခရမ်းချဉ်သီး၊ ပဲသီး ထည့်ပေးရမယ်နော်။',
+    en: "We're in Taungoo! We'll sell Taungoo mohinga and mohinga salad, with tomato and green beans.",
+    evening: false, who: 'mom', btn: '<span class="my">ရောင်းကြမယ်!</span> · Let\'s sell! →' }
 ];
 const TOTAL_CUSTOMERS = 8;
 const PRICE = 1500;        // Kyat per bowl
@@ -3097,6 +3231,8 @@ function finishL1(){
    ========================================================= */
 let PROG = { unlocked: 1, got: [], stars: {}, best: {}, wallet: 0, owned: {}, uses: {} };
 try { const p = JSON.parse(localStorage.getItem('mohinga-progress') || 'null'); if (p) PROG = Object.assign(PROG, p); } catch (e) {}
+/* players who already won the old last level (Mawlamyine) get the new levels opened */
+if (PROG.got && PROG.got.includes('hintha') && PROG.unlocked < 13) PROG.unlocked = 13;
 function ensureProg(){ PROG.wallet = PROG.wallet || 0; PROG.owned = PROG.owned || {}; PROG.uses = PROG.uses || {}; }
 function saveProg(){
   ensureProg(); try { localStorage.setItem('mohinga-progress', JSON.stringify(PROG)); } catch (e) {} }
@@ -3104,7 +3240,7 @@ const goalOf = cfg => cfg.goal || cfg.total - 2;      // customers you must serv
 const heartsOf = cfg => cfg.hearts || 3;               // mistakes allowed before the level ends
 const mmN = n => String(n).replace(/\d/g, d => '၀၁၂၃၄၅၆၇၈၉'[d]);   // Burmese digits
 const MY = t => `<span class="my">${t}</span>`;
-const OPEN_LEVELS = 12;   // levels that are ready to play; raise this when Levels 3-6 are designed
+const OPEN_LEVELS = 15;   // levels that are ready to play; raise this when Levels 3-6 are designed
 const isSoon = i => i >= OPEN_LEVELS;
 const isLocked = i => !isSoon(i) && i + 1 > PROG.unlocked;
 let LV = 0;      // index of the level being played / selected
@@ -3123,7 +3259,7 @@ function landscapeSVG(theme = 'yangon', plane = false){
   return SV('0 0 400 86', (LANDSCAPES[theme] || LANDSCAPES.yangon)(plane), 'preserveAspectRatio="xMidYMid slice"');
 }
 /* striped awning with scallops (lacquer red + cream) */
-const AWNING = { yangon: '#B8322A', rakhine: '#2F6FB0', shans: '#3E7D3E', shann: '#D9772E', pathein: '#E5533D', mawla: '#8E6CC9' };
+const AWNING = { yangon: '#B8322A', rakhine: '#2F6FB0', shans: '#3E7D3E', shann: '#D9772E', pathein: '#E5533D', mawla: '#8E6CC9', pyay: '#C9503A', mdy: '#A0392C', taungoo: '#3E8E7E' };
 function awningSVG(theme = 'yangon'){
   let st = '';
   for (let i = 0; i < 16; i++) {
@@ -3189,6 +3325,38 @@ const LANDSCAPES = {
     <path d="M0 64 v-6 M40 64 v-6 M80 64 v-6 M120 64 v-6 M160 64 v-6 M200 64 v-6 M240 64 v-6 M280 64 v-6 M320 64 v-6 M360 64 v-6 M400 64 v-6" stroke="#8A5A3B" stroke-width="2"/>
     <path d="M20 76 q8 -3 16 0 M150 78 q8 -3 16 0 M300 74 q8 -3 16 0" stroke="#fff" stroke-width="2.2"/>
     ${fishBoat(100, 76, .8, '#8E6CC9')}`,
+  /* Pyay: golden Shwesandaw on the hill, the old Bawbawgyi stupa and the wide Ayeyarwady */
+  pyay: () => `
+    <circle cx="360" cy="20" r="12" fill="#F7C948" stroke-width="2.5"/>
+    <path d="M150 56 Q230 12 320 56Z" fill="#9CC46C" stroke-width="2.5"/>
+    ${stupaD(234, 34, .75, '#F2C94C')}
+    <g transform="translate(80 56)" class="ns"><rect x="-22" y="-4" width="44" height="6" fill="#C9A27A" stroke-width="2"/><path d="M-14 -4 V-30 Q-14 -36 0 -38 Q14 -36 14 -30 V-4Z" fill="#C98B5A" stroke-width="2.5"/><path d="M0 -38 v-8" stroke-width="2.5"/></g>
+    ${treeD(130, 56, .6)}${palmD(340, 56, .6)}${palmD(28, 58, .6)}
+    <path d="M0 58 Q200 52 400 58 V86 H0Z" fill="#8EC9F0" stroke-width="2.5"/>
+    <path d="M30 70 q8 -3 16 0 M190 74 q8 -3 16 0 M330 70 q8 -3 16 0" stroke="#fff" stroke-width="2.2"/>
+    ${fishBoat(250, 74, .8, '#C9503A')}`,
+  /* Mandalay: palace walls and moat, the palace spire, Mandalay Hill */
+  mdy: () => `
+    <circle cx="40" cy="20" r="12" fill="#F7C948" stroke-width="2.5"/>
+    <path d="M270 50 Q320 4 380 50Z" fill="#9CC46C" stroke-width="2.5"/>
+    ${stupaD(322, 22, .5, '#F2C94C')}${stupaD(352, 38, .35, '#fff')}
+    <g transform="translate(160 44)" class="ns"><path d="M-6 0 V-8 M6 0 V-8" stroke-width="2"/><path d="M-14 -8 h28 l-6 -6 h-16z M-10 -14 h20 l-5 -5 h-10z M-7 -19 h14 l-4 -5 h-6z" fill="#B8322A" stroke-width="2"/><path d="M0 -24 v-12" stroke="#F2C94C" stroke-width="2.5"/></g>
+    <path d="M0 44 h400 V58 H0Z" fill="#C9503A" stroke-width="2.5"/>
+    <path d="M0 44 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5" fill="#C9503A" stroke-width="2"/>
+    <path d="M300 44 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5 h10 v-5 h10 v5" fill="#C9503A" stroke-width="2"/>
+    <path d="M0 50 h400" stroke="#A0392C" stroke-width="1.6"/>
+    <path d="M0 62 Q200 58 400 62 V86 H0Z" fill="#8EC9F0" stroke-width="2.5"/>
+    <path d="M40 74 q8 -3 16 0 M200 76 q8 -3 16 0 M330 72 q8 -3 16 0" stroke="#fff" stroke-width="2.2"/>
+    ${treeD(70, 44, .5)}${treeD(250, 44, .5)}`,
+  /* Taungoo: Kandawgyi lake with tall areca palms and the pagoda */
+  taungoo: () => `
+    <circle cx="352" cy="20" r="12" fill="#F7C948" stroke-width="2.5"/>
+    <path d="M0 48 L60 30 L120 46 L190 28 L260 44 L330 30 L400 44 V86 H0Z" fill="#B9CF95" stroke-width="2.5"/>
+    ${stupaD(206, 52, .7, '#F2C94C')}
+    ${[40, 70, 300, 330, 362].map((x, k) => `<g transform="translate(${x} 60)" class="ns"><path d="M0 0 V-40" stroke="#8A5A3B" stroke-width="2.5"/><path d="M0 -40 q-10 0 -14 8 M0 -40 q10 0 14 8 M0 -40 q-8 -8 -14 -6 M0 -40 q8 -8 14 -6" stroke="#3E7D3E" stroke-width="3"/><circle cx="3" cy="-36" r="2.5" fill="#E9A24E" stroke-width="1.2"/></g>`).join('')}
+    <path d="M0 60 Q200 54 400 60 V86 H0Z" fill="#8EC9F0" stroke-width="2.5"/>
+    <path d="M120 60 h70 M150 60 v-10 M160 60 v-10" stroke="#8A5A3B" stroke-width="2.5"/>
+    <path d="M60 74 q8 -3 16 0 M220 76 q8 -3 16 0 M330 72 q8 -3 16 0" stroke="#fff" stroke-width="2.2"/>`,
   shann: () => `
     <path d="M0 40 Q60 26 120 40 Q190 22 260 40 Q330 24 400 38" stroke="#fff" stroke-width="6" opacity=".8"/>
     <path d="M0 54 Q70 28 150 50 Q230 26 310 48 Q360 34 400 44 V86 H0Z" fill="#7DB86A" stroke-width="2.5"/>
@@ -3395,7 +3563,8 @@ function showMenu(){
     </div>`;
   const rows = i < YGN_LEVELS ? [['mohinga', 'Open', 'ရပြီ'], ['ohnno', 'Lv 2+', 'အဆင့် ၂ မှစ'], ['salad', 'Lv 4+', 'အဆင့် ၄ မှစ']]
                              : i < 10 ? [['rakhine', 'Rakhine', 'ရခိုင်'], ['mphatthoke', 'Rakhine', 'ရခိုင်'], ['shannoodle', 'Shan', 'ရှမ်း'], ['htaminchin', 'Lashio', 'လားရှိုး']]
-                             : [['friedrice', 'Pathein', 'ပုသိမ်'], ['tea', 'Pathein', 'ပုသိမ်'], ['kawyay', 'Mawlamyine', 'မော်လမြိုင်']];
+                             : i < 12 ? [['friedrice', 'Pathein', 'ပုသိမ်'], ['tea', 'Pathein', 'ပုသိမ်'], ['kawyay', 'Mawlamyine', 'မော်လမြိုင်']]
+                             : [['pyaythoke', 'Pyay', 'ပြည်'], ['nangyi', 'Mandalay', 'မန္တလေး'], ['nanlat', 'Mandalay', 'မန္တလေး'], ['nanbyar', 'Mandalay', 'မန္တလေး'], ['tgmohinga', 'Taungoo', 'တောင်ငူ'], ['tgthoke', 'Taungoo', 'တောင်ငူ']];
   $('menu-rows').innerHTML = rows.map(([d, en, my]) => `<div class="mrow ${cfg.dishes.includes(d) ? '' : 'dim'}">${art(DISHES[d].art)}
     <div class="mname"><b class="my">${DISHES[d].my}</b><small>${DISHES[d].en}</small></div><span class="mtag open">${en}<span class="my">${my}</span></span></div>`).join('');
   renderTeamPick();
@@ -5305,8 +5474,9 @@ const tripsOpen = () => PROG.got.includes('lacquer') || PROG.unlocked >= 4;   //
 let mapRegion = 'yangon';
 /* node positions on a 400 x 820 picture */
 const NODE_POS = [[96, 430], [124, 252], [104, 594], [302, 452], [228, 700], [112, 748], [282, 118],   // Yangon
-                  [60, 320], [270, 370], [300, 230], [100, 600], [276, 630]];                                                    // Rakhine · Taunggyi · Lashio
-const MM_SPOTS = { yangon: [196, 520], pyay: [150, 432], chaung: [80, 562], kyaik: [318, 505], mandalay: [150, 270] };
+                  [60, 320], [300, 318], [300, 200], [100, 600], [276, 630],                                                   // Rakhine · Taunggyi · Lashio · Pathein · Mawlamyine
+                  [100, 440], [170, 236], [250, 430]];                                                                         // Pyay · Mandalay · Taungoo                                                    // Rakhine · Taunggyi · Lashio
+const MM_SPOTS = { yangon: [180, 540], pyay: [150, 432], chaung: [80, 562], kyaik: [318, 505], mandalay: [150, 270] };
 const YGN_TRIPS = [330, 300];                            // the "Trips" sign on the Yangon map
 
 function yangonSVG(){
@@ -5340,7 +5510,7 @@ function myanmarSVG(){
     ${[[96, 330], [110, 400], [124, 470]].map(([x, y]) => `<path d="M${x - 12} ${y} L${x} ${y - 16} L${x + 12} ${y}Z" fill="#C9DC9E" stroke-width="2"/>`).join('')}
     <path d="M30 600 q10 -4 20 0 M60 700 q10 -4 20 0 M340 470 q10 -4 20 0" stroke="#fff" stroke-width="2.5"/>
     <text x="30" y="660" font-family="Patrick Hand, sans-serif" font-size="16" fill="#3E6F8F" stroke="none">Bay of Bengal</text>
-    <path d="M196 520 Q100 450 60 320 Q180 300 270 370 Q320 300 300 230 Q220 420 100 600 Q190 680 276 630" stroke="#8A5A3B" stroke-width="5" stroke-dasharray="1 13"/>
+    <path d="M180 540 Q100 450 60 320 Q180 290 300 318 Q330 260 300 200 Q220 420 100 600 Q190 680 276 630 Q160 560 100 440 Q100 330 170 236 Q280 320 250 430" stroke="#8A5A3B" stroke-width="5" stroke-dasharray="1 13"/>
     <text x="200" y="40" text-anchor="middle" font-family="Patrick Hand, sans-serif" font-size="26" fill="${INK}" stroke="none">Myanmar</text>`, 'preserveAspectRatio="xMidYMid slice"');
 }
 function mapNode(i){
@@ -5355,7 +5525,7 @@ function tripNode(trip, x, y){
   return `<button class="node trip ${tripsOpen() ? '' : 'locked'}" data-trip="${trip.key}" style="left:${x / 4}%;top:${y / 8.2}%">${art(trip.icon)}${been ? '<span class="badge">✓</span>' : ''}<span class="nlbl">${trip.en}<br>${MY(trip.my)}</span></button>`;
 }
 function renderMapRegion(){
-  const ids = mapRegion === 'yangon' ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9, 10, 11];
+  const ids = mapRegion === 'yangon' ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9, 10, 11, 12, 13, 14];
   $('map-tab-ygn').classList.toggle('on', mapRegion === 'yangon');
   $('map-tab-mm').classList.toggle('on', mapRegion === 'myanmar');
   $('map-tab-mm').classList.toggle('locked', !ygnDone());
@@ -5366,9 +5536,10 @@ function renderMapRegion(){
   if (mapRegion === 'yangon') {
     if (false) extra += `<button class="node trip signpost" data-trips="1" style="left:${YGN_TRIPS[0] / 4}%;top:${YGN_TRIPS[1] / 8.2}%">${art('tripbeach')}${PROG.tripsSeen ? '' : '<span class="badge newb">NEW</span>'}<span class="nlbl">Family trips<br>${MY('မိသားစု ခရီးထွက်')}</span></button>`;
   } else {
-    const [yx, yy] = MM_SPOTS.yangon, [px, py] = MM_SPOTS.pyay;
+    const [yx, yy] = MM_SPOTS.yangon;
     extra += `<button class="node done ygn" data-region="yangon" style="left:${yx / 4}%;top:${yy / 8.2}%">${art('pagoda')}<span class="badge">✓</span><span class="nlbl">Yangon<br>${MY('ရန်ကုန်')}</span></button>`;
-    extra += `<button class="node locked soonnode" style="left:${px / 4}%;top:${py / 8.2}%">${art('stupa2')}<span class="badge soonb">Soon</span><span class="nlbl">Pyay · coming soon<br>${MY('ပြည် · မကြာမီ')}</span></button>`;
+    for (const [sx, sy, en, my] of [[210, 96, 'Kachin', 'ကချင်'], [300, 742, 'Tanintharyi', 'တနင်္သာရီ']])
+      extra += `<button class="node locked soonnode" style="left:${sx / 4}%;top:${sy / 8.2}%">${art('stupa2')}<span class="badge soonb">Soon</span><span class="nlbl">${en} · coming soon<br>${MY(my + ' · မကြာမီ')}</span></button>`;
 
   }
   const frontier = Math.min(PROG.unlocked, OPEN_LEVELS) - 1;
@@ -5622,7 +5793,10 @@ const DECOR = {
   shanhat:  [ { id: 'hang',    my: 'ဆိုင်မှာ ချိတ်ထားမယ်',            en: 'Hang it at the stall',           x: 206, y: 368, s: 54, hang: true } ],
   shanbag:  [ { id: 'home',    my: 'အိမ်ထဲမှာ ချိတ်ထားမယ်',           en: 'Hang it inside the home',        x: 206, y: 214, s: 44 } ],
   halawa:   [ { id: 'table',   my: 'ဆိုင်ရဲ့ စားပွဲပေါ်မှာ ထားမယ်',      en: 'Put it on the table at the stall', x: 80,  y: 430, s: 42 } ],
-  hintha:   [ { id: 'home',    my: 'အိမ်ထဲမှာ အလှထားမယ်',             en: 'Show it inside the home',        x: 310, y: 226, s: 42 } ]
+  hintha:   [ { id: 'home',    my: 'အိမ်ထဲမှာ အလှထားမယ်',             en: 'Show it inside the home',        x: 310, y: 226, s: 42 } ],
+  bawbawgyi: [ { id: 'shrine', my: 'အိမ်ပေါ်မှာ ဝတ်ပြုဖို့တင်ထားမယ်',   en: 'Place it upstairs for prayer',   x: 58,  y: 228, s: 40 } ],
+  marionette: [ { id: 'hang',  my: 'အိမ်ထဲမှာ ချိတ်ထားမယ်',           en: 'Hang it inside the home',        x: 150, y: 222, s: 44 } ],
+  areca:    [ { id: 'stall',   my: 'ဆိုင်မှာ ပြထားမယ်',              en: 'Show it at the stall',           x: 128, y: 432, s: 36 } ]
 };
 PROG.decor = PROG.decor || {};
 const HOME_H = 560;   // the house picture is 400 x 560
