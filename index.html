@@ -859,13 +859,216 @@ html,body{overflow-x:hidden}
 .wdeco .wsit{position:absolute;left:20px;bottom:24px;width:40px;height:50px;z-index:-1}
 .wdeco .wlan{position:absolute;left:32px;top:-70px;width:16px;height:28px;animation:swing 2.6s ease-in-out infinite;transform-origin:50% 0}
 .wdeco svg{width:100%;height:100%}
+/* ---- Mohinga map quiz ---- */
+.quiz-map{position:relative;padding:0;overflow:hidden;aspect-ratio:250/380}
+.quiz-map > svg{position:absolute;inset:0;width:100%;height:100%}
+.qspot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px dashed var(--ink);background:rgba(255,255,255,.8);font-family:inherit;font-size:22px;font-weight:700;color:var(--ink);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;z-index:2;animation:qpulse 1.6s ease-in-out infinite}
+@keyframes qpulse{50%{box-shadow:0 0 0 6px rgba(242,181,68,.45)}}
+.qspot.ok{border:3px solid var(--green);background:#fff;animation:none;width:46px;height:46px}
+.qspot.ok .art{width:36px;height:36px}
+.qspot.ok small{position:absolute;top:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;line-height:1.1;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:0 4px;text-align:center}
+.qspot.ok small .my{font-size:10px}
+.qspot.bad{animation:shake .35s;background:#FFD6D0}
+.quiz-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.qcard{display:flex;align-items:center;gap:6px;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:5px 6px;font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:2px 3px 0 var(--ink);line-height:1.15;font-size:14px}
+.qcard .art{width:38px;height:38px;flex:none}
+.qcard .my{font-size:12px}
+.qcard.on{background:#FFF0C2;box-shadow:0 0 0 4px rgba(242,181,68,.6),2px 3px 0 var(--ink);transform:translateY(-2px)}
+/* ---- Mohinga team poll ---- */
+#poll{z-index:58}
+.poll-card{position:relative;max-width:420px;width:100%;max-height:92vh;overflow:auto}
+.poll-teams{display:flex;gap:8px;margin-top:10px}
+.poll-teams button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 4px;font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:3px 4px 0 var(--ink)}
+.poll-teams button:active{transform:translateY(2px)}
+.poll-teams .pe{font-size:42px}
+.poll-teams b.my{font-size:15px}
+.poll-badge{display:block;width:max-content;margin:0 auto 6px;background:#F2B544;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:15px}
+.poll-bowl{position:relative;width:150px;height:150px;margin:6px auto}
+.poll-bowl .art.base{width:100%;height:100%;position:absolute;left:0;top:0}
+.poll-bowl .art.pt{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;animation:campop .3s both}
+.poll-tops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.poll-top{display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 2px;font-family:inherit;color:var(--ink);cursor:pointer;line-height:1.1}
+.poll-top .art{width:40px;height:40px}
+.poll-top small{font-size:11px}
+.poll-top .my{font-size:10px}
+.poll-top.on{background:#DDF1DA;box-shadow:0 0 0 3px rgba(95,163,90,.6)}
+/* ---- breakfast photo studio ---- */
+.ph-live{position:relative;height:250px;overflow:hidden;background:linear-gradient(#FFF3DA 70%,#B7793E 70%,#8A5A3B)}
+.ph-me{position:absolute;left:50%;top:4px;width:150px;height:195px;transform:translateX(-50%)}
+.ph-me svg,.ph-bowl .art svg{width:100%;height:100%}
+.ph-bowl{position:absolute;left:50%;bottom:4px;width:128px;height:128px;transform:translateX(-50%)}
+.ph-bowl .art.base{position:absolute;inset:0}
+.ph-bowl .art.pt{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px}
+.ph-live .flash{position:absolute;inset:0;background:#fff;animation:flash .7s ease-out forwards}
+.ph-dishes{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.ph-dish{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px;font-family:inherit;color:var(--ink);cursor:pointer;line-height:1.1}
+.ph-dish .art{width:48px;height:48px}
+.ph-dish small{font-size:12px}
+.ph-dish .my{font-size:10.5px}
+.ph-dish.on{background:#FFF0C2;box-shadow:0 0 0 3px rgba(242,181,68,.7)}
+.ph-who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ph-g{flex:1;font-family:inherit;font-size:16px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:6px;cursor:pointer;color:var(--ink)}
+.ph-g.on{background:#FFF0C2;box-shadow:0 0 0 3px rgba(242,181,68,.7)}
+.ph-sw{display:flex;gap:8px;width:100%;justify-content:center}
+.ph-sw button{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer}
+.ph-sw button.on{box-shadow:0 0 0 4px rgba(242,181,68,.8)}
+.ph-photo{padding:6px}
+.ph-mini{width:54px;height:70px;display:block}.ph-mini svg{width:100%;height:100%}
+.ph-photo img{width:100%;display:block;border-radius:8px}
+/* ---- character creator ---- */
+.ch-stage{position:relative;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 60%,#FFF6D6,#FFE3B3)}
+.ch-preview{width:170px;height:221px}
+.ch-preview svg{width:100%;height:100%}
+.ch-tag{background:#F2B544;border:2px solid var(--ink);border-radius:99px;padding:0 12px;font-size:16px;margin-top:-4px}
+.ch-lbl{font-size:15px;margin:10px 0 4px;font-weight:700}
+.ch-opts{display:flex;flex-wrap:wrap;gap:6px}
+.ch-opt{flex:1 1 30%;font-family:inherit;font-size:14px;line-height:1.15;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:5px 4px;cursor:pointer;color:var(--ink)}
+.ch-opt .my{font-size:11.5px}
+.ch-opt.on{background:#FFF0C2;box-shadow:0 0 0 3px rgba(242,181,68,.7)}
+.ch-sw{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.ch-sw button{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink);cursor:pointer}
+.ch-sw button.on{box-shadow:0 0 0 4px rgba(242,181,68,.85)}
+/* ================= PHONES: keep customers and kitchen on one screen ================= */
+@media (max-width: 600px){
+  #app{padding:8px 10px 24px}
+  /* compact stall sign and HUD while playing */
+  #s-l2 .shop-sign{margin-bottom:4px}
+  #s-l2 .shop-sign .art{width:30px;height:30px}
+  #s-l2 .sign-board{padding:0 10px}
+  #s-l2 .sign-board .my{font-size:13px}
+  #s-l2 .sign-board small{font-size:12px;margin-top:-2px}
+  #s-l2 .hud{margin-bottom:6px;gap:4px;row-gap:4px}
+  #s-l2 .pill{font-size:15px;padding:1px 9px}
+  #s-l2 .goalbar{height:9px;margin:-2px 0 6px}
+  /* shorter shop: smaller sky, tables and queue */
+  .shop .sky{height:58px}
+  .awning{top:44px;height:24px}
+  .floor{top:60px}
+  .seats{top:70px;height:100px}
+  .tbl .sitter{width:46px;height:46px}
+  .tbl .table{width:78px;height:50px;bottom:4px}
+  .tbl .stool{width:20px;height:24px}
+  .tbl.chairs .stool{width:24px;height:28px}
+  .tbl .dish{width:28px;height:28px;bottom:34px}
+  .shop{height:340px;margin-bottom:8px}
+  .slots{height:156px;bottom:14px}
+  .cslot .cust{width:62px;height:62px}
+  .cslot .pbar{width:62px;height:9px}
+  .obub .art{width:26px;height:26px}
+  .obub .dishic{width:30px;height:30px}
+  .cslot .obub{max-width:120px;padding:2px 4px}
+  .queue-badge{top:150px}
+  .helper{top:66px;width:50px}
+  .shop.big{height:440px}
+  .shop.big .seats{top:70px;height:196px}
+  .shop.big .slots{height:156px}
+  .shop.big .cslot .cust{width:56px;height:56px}
+  .shop.big .obub .art{width:23px;height:23px}
+  .shop.big .obub .dishic{width:27px;height:27px}
+  .shop.big .cslot .obub{max-width:94px}
+  .shop.big .cslot .pbar{width:56px}
+  .shop.big .queue-badge{top:256px}
+  .shop.big .helper{top:66px}
+  .water{width:34px;height:34px}
+  /* compact kitchen: bowl on the left, toppings in 4 columns */
+  .kitchen{padding:6px 8px}
+  .soups{margin-bottom:6px;gap:6px}
+  .soup{font-size:14px}
+  .kbowl{width:84px;height:84px}
+  .kbowl .topping{width:30px;height:30px}
+  .kitchen-row{gap:6px}
+  .ktops,.ktops.nine{grid-template-columns:repeat(4,1fr);gap:4px}
+  .ktops .top{padding:2px 1px}
+  .ktops .top .art{width:30px;height:30px}
+  .ktops .top .en{font-size:11px}
+  .ktops .top .mm{font-size:10px}
+  #s-l2 .tip{display:none}
+  .mini-btn{min-height:36px}
+  .rv-x{font-size:24px;padding:6px 10px}
+}
+/* very short phones: a little smaller still */
+@media (max-width: 600px) and (max-height: 700px){
+  .shop{height:310px}
+  .shop.big{height:400px}
+  .shop.big .seats{height:160px}
+  .shop.big .queue-badge{top:222px}
+  .slots,.shop.big .slots{height:146px}
+}
+/* long replay row on the results screen wraps instead of spilling off the screen */
+.replay-row{flex-wrap:wrap;justify-content:center}
+
+@media (max-width: 600px){
+  #s-l2 .pill{font-size:14px;padding:0 7px;box-shadow:1px 2px 0 var(--ink)}
+  #s-l2 .shop-sign .art{display:none}
+  .shop.big{height:400px}
+  .shop.big .seats{height:160px}
+  .shop.big .queue-badge{top:222px}
+  .soups .soup,.soups.three .soup{font-size:12px;padding:1px 4px;gap:3px;line-height:1.1}
+  .soups .soup .art,.soups.three .soup .art{width:28px;height:28px;flex:none}
+  .soups .soup .my,.soups.three .soup .my{font-size:10px}
+  .kbowl{width:78px;height:78px}
+  .ktops .top{padding:1px;line-height:1.05;min-height:0}
+  .ktops .top .art{width:28px;height:28px}
+  .ktops .top .en{font-size:10.5px}
+  .ktops .top .mm{font-size:9.5px}
+}
+@media (max-width: 600px) and (max-height: 760px){
+  .shop{height:300px}
+  .seats{height:86px}
+  .slots{height:146px}
+  .queue-badge{top:130px}
+  .shop.big{height:360px}
+  .shop.big .seats{height:130px}
+  .shop.big .slots{height:146px}
+  .shop.big .queue-badge{top:190px}
+}
+
+@media (max-width: 600px){
+  .ktops{align-content:start;grid-auto-rows:min-content}
+  .ktops .top{box-shadow:1px 2px 0 var(--ink);border-width:2px}
+  .ktops .top .mm{line-height:1.25;font-size:9.5px}
+  .ktops .top .en{line-height:1.05}
+  .kitchen-row{align-items:flex-start}
+  .bowl-col .mini-btn{font-size:13px;padding:2px 6px}
+}
+
+@media (max-width: 600px){
+  #s-l2 .sign-board > .my{display:none}
+  #s-l2 .sign-board small .my{font-size:11px}
+  #s-l2 .sign-board small{margin:0;font-size:12px}
+  #s-l2 .hud{flex-wrap:nowrap}
+  #s-l2 .pill{font-size:13px;padding:0 6px;gap:2px}
+  #sh-hearts.many{font-size:11px}
+  .ktops,.ktops.nine{grid-template-columns:repeat(5,1fr);gap:3px}
+  .ktops .top .art{width:26px;height:26px}
+  .ktops .top .en{font-size:9.5px}
+  .ktops .top .mm{font-size:9px}
+  .kbowl{width:70px;height:70px}
+  .bowl-col{width:74px}
+  .soups{margin-bottom:4px}
+}
+
+@media (max-width: 600px){
+  #s-l2 .pill-btn{min-height:34px;min-width:40px;justify-content:center}
+  #sh-genie{min-height:34px}
+}
+@media (max-width: 380px){
+  #s-l2 .hud{flex-wrap:wrap;justify-content:center}
+}
+.ph-social{display:flex;gap:10px;margin-bottom:6px}
+.soc{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:19px;color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 6px;cursor:pointer;box-shadow:3px 4px 0 var(--ink)}
+.soc:active{transform:translateY(2px);box-shadow:1px 2px 0 var(--ink)}
+.soc.ig{background:linear-gradient(45deg,#F9A13B,#E1306C 50%,#833AB4)}
+.soc.fb{background:#1877F2}
+.soc-ic{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.ph-hint{font-size:14px;min-height:0;margin:2px 0 8px}
 </style>
 <script>
 /* =========================================================
    GOOGLE ANALYTICS 4 (free). Paste your Measurement ID below, e.g. 'G-AB12CD34EF'.
    While it is empty, nothing is loaded or sent.
    ========================================================= */
-const GA_ID = '';
+const GA_ID = 'G-RZGB0249EC';
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 if (GA_ID) {
@@ -900,8 +1103,8 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
       <h1 class="my" style="font-size:28px">ဌေးဌေးမနက်စာ</h1>
       <h1>HtayHtayBreakfast</h1>
       <div class="acheik"></div>
-      <p class="sub">Make the noodles, run your Burmese tea-shop stall and travel up the river collecting treasures!</p>
-      <p class="sub"><span class="my">ခေါက်ဆွဲလုပ်၊ မနက်စာဆိုင်လေးဖွင့်ပြီး မြစ်တလျှောက် ရတနာတွေ စုဆောင်းကြမယ်!</span></p>
+      <p class="sub">Make the noodles, run your Burmese breakfast stall and travel across Myanmar collecting treasures!</p>
+      <p class="sub"><span class="my">မုန့်ဖတ်လုပ်၊ မနက်စာဆိုင်လေးဖွင့်ပြီး မြန်မာပြည်အနှံ့ ခရီးထွက်ရင်း ရတနာတွေ စုဆောင်းကြမယ်!</span></p>
     </div>
 
     <div class="card">
@@ -953,6 +1156,9 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
     <button class="btn ghost" id="btn-home">🏠 Htay Htay's Home · <span class="my">ဌေးဌေးတို့အိမ်</span></button>
     <button class="btn ghost" id="btn-trips" style="display:none">🧳 Places to visit · <span class="my">သွားလည်စရာနေရာများ</span><span class="mg-new" id="trips-new" style="display:none">NEW</span></button>
     <button class="btn ghost" id="btn-mini" style="display:none">🍌 Mini games · <span class="my">မီနီဂိမ်းများ</span><span class="mg-new" id="mini-new" style="display:none">NEW</span></button>
+    <button class="btn ghost" id="btn-look">👗 Change my look · <span class="my">ကိုယ့်ပုံစံ ပြောင်းမယ်</span></button>
+    <button class="btn ghost" id="btn-photo">📸 Breakfast photo · <span class="my">မနက်စာ ဓာတ်ပုံ</span></button>
+    <button class="btn ghost" id="btn-quiz" style="display:none">🍜 Mohinga Map Quiz · <span class="my">မုန့်ဟင်းခါး မြေပုံ ပဟေဠိ</span></button>
     <button class="btn ghost" id="btn-review">⭐ Review the game · <span class="my">အကြံပြုမယ်</span></button>
     <button class="btn ghost" id="btn-comm" style="display:none">👥 Community · <span class="my">အသိုင်းအဝိုင်း</span></button>
   </section>
@@ -1201,6 +1407,60 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
     <div class="mg-over" id="night-pop"></div>
   </section>
 
+  <!-- MOHINGA MAP QUIZ -->
+  <section id="s-quiz" class="screen">
+    <div class="hud">
+      <button class="pill pill-btn" id="quiz-back">← Map · <span class="my">မြေပုံ</span></button>
+      <span class="pill" id="quiz-count">0/8</span>
+    </div>
+    <div class="card center">
+      <h2>Mohinga Map Quiz</h2>
+      <p class="my" style="font-size:16px;font-weight:700">မုန့်ဟင်းခါး မြေပုံ ပဟေဠိ</p>
+      <p class="sub" id="quiz-msg" style="font-size:15px;margin:4px 0 0"></p>
+    </div>
+    <div class="card quiz-map" id="quiz-map"></div>
+    <div class="quiz-cards" id="quiz-cards"></div>
+    <div class="mg-over" id="quiz-over"><div class="card center" id="quiz-result" style="max-width:380px"></div></div>
+  </section>
+
+  <!-- BREAKFAST PHOTO STUDIO -->
+  <section id="s-photo" class="screen">
+    <div class="hud"><button class="pill pill-btn" id="ph-back">← Back · <span class="my">နောက်သို့</span></button></div>
+    <div id="ph-make">
+      <div class="card center"><h2>📸 My go-to breakfast</h2><p class="my" style="font-weight:700">ကိုယ်အကြိုက်ဆုံး မနက်စာ ဓာတ်ပုံ</p>
+        <p class="sub" style="margin:2px 0 0">Make your favourite bowl, then take a photo to save or share!<br><span class="my">အကြိုက်ဆုံး ပွဲကို ပြင်ပြီး ဓာတ်ပုံရိုက်၊ သိမ်း၊ မျှဝေပါ!</span></p></div>
+      <div class="card ph-live" id="ph-live"></div>
+      <div class="today-label">1. Pick a dish · <span class="my">ဟင်းပွဲ ရွေးပါ</span></div>
+      <div class="ph-dishes" id="ph-dishes"></div>
+      <div class="today-label">2. Your favourite toppings · <span class="my">ကြိုက်တဲ့ ထည့်စရာ</span></div>
+      <div class="poll-tops" id="ph-tops"></div>
+      <div class="today-label">3. You in the photo · <span class="my">ဓာတ်ပုံထဲက ကိုယ်</span></div>
+      <div class="card ph-who" id="ph-who"></div>
+      <button class="btn" id="ph-snap">📸 Take photo · <span class="my">ဓာတ်ပုံရိုက်မယ်</span></button>
+    </div>
+    <div id="ph-preview" style="display:none">
+      <div class="card ph-photo"><img id="ph-img" alt="Your breakfast photo"></div>
+      <p class="sub center" style="margin:0 0 8px">Tip: on a phone you can also press and hold the photo to save it<br><span class="my">ဖုန်းမှာ ဓာတ်ပုံကို ဖိထားပြီးလည်း သိမ်းလို့ရတယ်</span></p>
+      <div class="today-label center">Share to · <span class="my">မျှဝေမယ်</span></div>
+      <div class="ph-social">
+        <button class="soc ig" id="ph-ig"><span class="soc-ic">📸</span>Instagram</button>
+        <button class="soc fb" id="ph-fb"><span class="soc-ic">f</span>Facebook</button>
+      </div>
+      <p class="sub center ph-hint" id="ph-hint"></p>
+      <button class="btn ghost" id="ph-share">📤 More apps · <span class="my">တခြား app များ</span></button>
+      <button class="btn" id="ph-save">💾 Save photo · <span class="my">ဓာတ်ပုံ သိမ်းမယ်</span></button>
+      <button class="btn ghost" id="ph-retake">↻ Change & retake · <span class="my">ပြင်ပြီး ပြန်ရိုက်မယ်</span></button>
+    </div>
+  </section>
+
+  <!-- CHARACTER CREATOR -->
+  <section id="s-char" class="screen">
+    <div class="card center"><h2>Make your character</h2><p class="my" style="font-weight:700">ကိုယ့်ဇာတ်ကောင်ကို ပြင်ဆင်ပါ</p></div>
+    <div class="card ch-stage"><div class="ch-preview" id="ch-preview"></div><div class="ch-tag" id="ch-name"></div></div>
+    <div class="card" id="ch-panel"></div>
+    <button class="btn" id="ch-done">Ready! Let's go → · <span class="my">အဆင်သင့်ပြီ!</span></button>
+  </section>
+
   <!-- RESULTS -->
   <section id="s-end" class="screen">
     <div class="bunting" data-bunting></div>
@@ -1216,6 +1476,7 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
       <div class="acheik"></div>
       <p class="sub" id="end-best"></p>
     </div>
+    <button class="btn" id="end-photo" style="display:none">📸 Make my go-to breakfast photo · <span class="my">ကိုယ်အကြိုက်ဆုံး မနက်စာ ဓာတ်ပုံ</span></button>
     <button class="btn" id="btn-next">Next</button>
     <div class="replay-row" id="end-replay"></div>
     <button class="btn ghost" id="btn-tomap">Treasure map · <span class="my">ရတနာမြေပုံ</span></button>
@@ -1282,6 +1543,9 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
   </div>
 </div>
 
+<!-- MOHINGA TEAM POLL -->
+<div class="pause-wrap" id="poll"><div class="card poll-card" id="poll-body"></div></div>
+
 <!-- PAUSE MENU -->
 <div class="pause-wrap" id="pause">
   <div class="card center pause-card">
@@ -1307,6 +1571,11 @@ const nest = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#FFF8EA"/><path
 const strands = d => `<path d="${d}" stroke-width="5"/><path d="${d}" stroke="#FFF8EA" stroke-width="2.4"/>`;
 
 const DOODLES = {
+  /* ညှပ်ဖတ်: wide flat rice noodles */
+  nyatphat: S(`
+    <path d="M14 30 q20 -8 36 4 t36 -2" stroke="${INK}" stroke-width="13"/><path d="M14 30 q20 -8 36 4 t36 -2" stroke="#FFFBEA" stroke-width="9"/>
+    <path d="M12 52 q22 10 40 -2 t36 4" stroke="${INK}" stroke-width="13"/><path d="M12 52 q22 10 40 -2 t36 4" stroke="#FFFBEA" stroke-width="9"/>
+    <path d="M16 74 q20 -8 36 2 t34 -4" stroke="${INK}" stroke-width="13"/><path d="M16 74 q20 -8 36 2 t34 -4" stroke="#FFFBEA" stroke-width="9"/>`),
   /* ---- Pathein & Mawlamyine ---- */
   /* ပုသိမ်ဟလဝါ: sticky dark halawa cut into diamonds on a banana-leaf tray */
   halawa: S(`
@@ -1386,7 +1655,7 @@ const DOODLES = {
     ${strands('M26 50 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 M28 60 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0 M30 40 q4 -4 8 0 t8 0 t8 0 t8 0 t8 0')}`),
   /* toppings for kaw yay noodles */
   sprouts: S(`
-    ${[[20,30],[32,22],[46,28],[60,20],[72,30],[28,48],[52,44],[66,50]].map(([x,y]) => `<path d="M${x} ${y} q6 20 2 40" stroke="#F3EBD6" stroke-width="6"/><path d="M${x} ${y} q6 20 2 40" stroke-width="1.6" fill="none"/><ellipse cx="${x}" cy="${y}" rx="4" ry="5" fill="#E9D96A" stroke-width="1.6"/>`).join('')}`),
+    ${[[18,26,8],[36,18,-4],[54,24,6],[72,18,-6],[26,50,-6],[50,46,4],[70,48,-2]].map(([x,y,b]) => `<path d="M${x} ${y} q${b} 22 ${b / 2} 42" stroke="${INK}" stroke-width="9"/><path d="M${x} ${y} q${b} 22 ${b / 2} 42" stroke="#FFFBEA" stroke-width="5.5"/><path d="M${x + b / 2} ${y + 42} l-3 6 M${x + b / 2} ${y + 42} l3 6" stroke-width="2.2"/><ellipse cx="${x}" cy="${y}" rx="6.5" ry="8" fill="#F2DC5D" stroke-width="2.8"/><path d="M${x - 2} ${y - 7} q4 -5 7 -2" stroke="#7BC47F" stroke-width="3"/>`).join('')}`),
   mushroom: S(`
     <path d="M14 50 Q14 20 40 20 Q66 20 66 50Z" fill="#8A5A3B"/>
     <path d="M34 50 h12 v26 q-6 4 -12 0z" fill="#F3E2C2"/>
@@ -2132,6 +2401,7 @@ const TOPPINGS = [
   { id: 'lime',   my: 'သံပုရာစိတ်',      en: 'Lime wedges',     sound: 'than ba ya sate' },
   /* shared by both dishes */
   { id: 'blood',  my: 'ပဲသွေး/ဘဲသွေး',   en: 'Duck blood',      sound: 'beh thway' },
+  { id: 'nyatphat', my: 'ညှပ်ဖတ် (ညှပ်ခေါက်ဆွဲ)', en: 'Flat noodles (nyat)', sound: 'nyat pat' },
   /* Rakhine seasonings: ချဉ်ငံစပ် */
   { id: 'greenchili', my: 'ငရုတ်သီးစိမ်း အနှစ်', en: 'Green chili paste', sound: 'nga yoke thee sane' },
   { id: 'tamarind',   my: 'မန်ကျည်းရည် အနှစ်',  en: 'Tamarind paste',    sound: 'man jee yay' },
@@ -2200,9 +2470,9 @@ const LEVELS = [
   { place: 'Taunggyi', placeMy: 'တောင်ကြီး', region: 'Southern Shan · ရှမ်းပြည်တောင်ပိုင်း', dishes: ['shannoodle'], total: 30, slots: 4, tables: 6, spawn: [6, 3.2], patience: [32, 18], tops: [1, 3], big: true, prep: [], goal: 26, hearts: 4, theme: 'shans', music: 'shan', chili: 4 },
   { place: 'Lashio', placeMy: 'လားရှိုး', region: 'Northern Shan · ရှမ်းပြည်မြောက်ပိုင်း', dishes: ['htaminchin', 'shannoodle'], total: 32, slots: 4, tables: 8, spawn: [5.8, 3], patience: [34, 18], tops: [1, 3], big: true, prep: [], goal: 28, hearts: 5, theme: 'shann', music: 'shan', chili: 5 },
   /* Ayeyarwady delta: fried rice with a sausage, and tea in two styles */
-  { place: 'Pathein', placeMy: 'ပုသိမ်', region: 'Ayeyarwady Region · ဧရာဝတီတိုင်း', dishes: ['friedrice', 'tea'], total: 30, slots: 4, tables: 8, spawn: [5.6, 3], patience: [30, 17], tops: [1, 1], big: true, prep: [], goal: 26, hearts: 4, theme: 'pathein', chili: 5 },
+  { place: 'Pathein', placeMy: 'ပုသိမ်', region: 'Ayeyarwady Region · ဧရာဝတီတိုင်း', dishes: ['friedrice', 'tea'], total: 30, slots: 4, tables: 8, spawn: [5.6, 3], patience: [30, 17], tops: [1, 1], big: true, prep: [], goal: 26, hearts: 4, theme: 'pathein', music: 'delta', chili: 5 },
   /* Mon State: the last level for now */
-  { place: 'Mawlamyine', placeMy: 'မော်လမြိုင်', region: 'Mon State · မွန်ပြည်နယ်', dishes: ['kawyay'], total: 34, slots: 4, tables: 8, spawn: [5.4, 2.9], patience: [32, 17], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 30, hearts: 5, theme: 'mawla', music: 'rakhine', chili: 6 }
+  { place: 'Mawlamyine', placeMy: 'မော်လမြိုင်', region: 'Mon State · မွန်ပြည်နယ်', dishes: ['kawyay'], total: 34, slots: 4, tables: 8, spawn: [5.4, 2.9], patience: [32, 17], tops: [2, 4], rushSpeed: 0.55, big: true, prep: [], goal: 30, hearts: 5, theme: 'mawla', music: 'mon', chili: 6 }
 ];
 /* Rush hour: in the last part of every level customers come much faster and order one extra topping */
 const RUSH_AT = 0.65, RUSH_SPEED = 0.6;   // a level can set its own rushSpeed (smaller = busier)
@@ -2312,11 +2582,23 @@ function scheduleMusic(){
     if (m !== null) {
       if (th.lead === 'hne') { hne(t, NOTE(m)); saung(t, NOTE(m - 12)); }
       else if (th.lead === 'pluck') { pluck(t, NOTE(m)); if (th.flute2) flute(t, NOTE(m)); }
+      else if (th.lead === 'kyam') { kyam(t, NOTE(m)); }
       else { saung(t, NOTE(m)); if (th.flute && s % 2 === 0) flute(t, NOTE(m)); }
     }
     const d = th.drums[s % 16];  if (d !== null) patwaing(t, NOTE(d));
     if (th.clap) { if (s % 2 === 0) si(t); if (s % 4 === 2 || s % 8 === 7) wa(t); }
-    else if (th.shan) { if (s % 32 === 0) gong(t); if (s % 4 === 2) { if (!noiseBuf) wa(t); cymbal(t); } if (s % 8 === 4) si(t); }
+    else if (th.shan) {
+      /* Shan ozi long drum with the gong pattern "naung - pein - naung" */
+      const b = s % 8;
+      if (b === 0 || b === 3 || b === 6) ozi(t, b === 0 ? 1 : .7);
+      if (b === 0) maung(t, 110, .22);                       // naung
+      if (b === 2) { if (!noiseBuf) wa(t); cymbal(t); maung(t, 165, .14); }   // pein
+      if (b === 4) maung(t, 110, .2);                        // naung
+      if (b === 6) cymbal(t);
+      if (s % 32 === 0) gong(t);
+    }
+    else if (th.gongs) { if (s % 16 === 0) maung(t, 130, .18); if (s % 16 === 8) maung(t, 174, .12); if (s % 4 === 2) si(t); }
+    else if (th.soft2) { if (s % 4 === 0) si(t); if (s % 8 === 6) wa(t); }
     else if (th.soft) { if (s % 4 === 0) si(t); }
     else { if (s % 2 === 0) si(t); if (s % 4 === 2) wa(t); }
     music.step++; music.next += eighth;
@@ -2343,7 +2625,7 @@ function wa(t){
 function duck(on){
   if (!music.timer || !music.gain) return;
   const g = music.gain.gain, t = actx.currentTime;
-  g.cancelScheduledValues(t); g.setValueAtTime(Math.max(g.value, .0001), t); g.exponentialRampToValueAtTime(on ? 0.12 : 0.5, t + 0.3);
+  g.cancelScheduledValues(t); g.setValueAtTime(Math.max(g.value, .0001), t); g.exponentialRampToValueAtTime(on ? 0.3 : 0.5, t + 0.3);
 }
 
 /*VO-START*/
@@ -2375,6 +2657,7 @@ function loadClip(name, v){
   return VO_BUF[key];
 }
 function stopVO(){ vo.token++; vo.sources.forEach(s => { try { s.stop(); } catch (e) {} }); vo.sources = []; vo.busy = false; duck(false); }
+const VO_VOLUME = 0.45;   // customer voices: balanced with the music
 async function playClips(names, v, interrupt = true){
   names = names.filter(n => VO_CLIPS[n] && VO_CLIPS[n][v]);
   if (!names.length || !ctx()) return;
@@ -2387,7 +2670,7 @@ async function playClips(names, v, interrupt = true){
   bufs.forEach(b => {
     if (!b) return;
     const s = actx.createBufferSource(), g = actx.createGain();
-    s.buffer = b; g.gain.value = 1; s.connect(g); g.connect(actx.destination); s.start(t);
+    s.buffer = b; g.gain.value = VO_VOLUME; s.connect(g); g.connect(actx.destination); s.start(t);
     vo.sources.push(s); t += b.duration + 0.06;
   });
   setTimeout(() => { if (my === vo.token) { vo.busy = false; vo.sources = []; duck(false); setTimeout(nextOrderInLine, 250); } }, (t - actx.currentTime) * 1000 + 50);
@@ -2501,6 +2784,9 @@ function submitName(){
   track('player_named');
   try { localStorage.setItem('mohinga-name', player); } catch (e) {}
   applyName(); good();
+  ensureProg();
+  const fresh = !PROG.got.length && !PROG.homeIntro;
+  if (!PROG.look || fresh) return openCharacter(fresh ? startFirstLevel : () => showMap());
   showMap();
 }
 $('btn-name').addEventListener('click', submitName);
@@ -2769,7 +3055,7 @@ const LANDSCAPES = {
     <circle cx="350" cy="22" r="12" fill="#F7C948" stroke-width="2.5"/>
     <path d="M0 52 Q100 44 200 52 T400 50 V86 H0Z" fill="#B9DA8C" stroke-width="2.5"/>
     <path d="M10 60 h80 M20 68 h90 M220 58 h90 M240 66 h100" stroke="#8DBA5E" stroke-width="2.5"/>
-    ${stupaD(70, 50, .55, '#F2C94C')}
+    ${stupaD(70, 52, .85, '#F2C94C')}
     ${[[150, 46, '#E5533D'], [182, 44, '#F2B544'], [214, 46, '#5B8FC9'], [246, 44, '#7BC47F']].map(([x, y, c]) => `<g transform="translate(${x} ${y})" class="ns"><path d="M-14 0 Q0 -18 14 0Z" fill="${c}" stroke-width="2"/><path d="M0 0 v12" stroke-width="2"/></g>`).join('')}
     <path d="M0 74 Q200 66 400 74 V86 H0Z" fill="#8EC9F0" stroke-width="2.5"/>
     ${fishBoat(320, 78, .8, '#F2B544')}${palmD(30, 52, .7)}${palmD(380, 50, .7)}`,
@@ -2805,7 +3091,15 @@ const THEMES = {
   /* Shan: original tune in a Shan folk style: bamboo flute and a plucked lute, ozi long drum, cymbals and a big gong */
   shan: { mel: [9,null,12,14, 16,null,14,12, 9,null,12,null, 14,null,null,null, 16,null,19,16, 14,null,12,14, 12,null,9,7, 9,null,null,null,
                 7,null,9,12, 14,null,12,9, 7,null,4,null, 7,null,null,null, 9,12,14,16, 14,12,9,7, 9,null,12,null, 9,null,null,null],
-          drums: [-19,null,null,-12, null,null,-19,null, -19,null,-12,null, null,-12,null,null], shan: true, lead: 'pluck', flute2: true },
+          drums: [null,null,null,null, null,null,null,null, null,null,null,null, null,null,null,null], shan: true, lead: 'pluck', flute2: true },
+  /* Pathein (delta): original light boat-song style, swaying saung and bamboo flute */
+  delta: { mel: [7,null,9,12, null,9,7,null, 4,null,7,9, null,null,null,null, 12,null,14,12, null,9,12,null, 9,null,7,4, null,null,null,null,
+                 7,9,12,null, 14,null,16,14, 12,null,9,null, 7,null,null,null, 9,null,7,4, 2,null,4,7, 4,null,null,2, 0,null,null,null],
+           drums: [-17,null,null,-12, null,null,-17,null, -12,null,null,-17, null,-12,null,null], flute: true, soft2: true },
+  /* Mawlamyine (Mon): original Mon style, plucked zither (kyam) with gongs */
+  mon: { mel: [12,null,10,12, 15,null,12,null, 10,7,10,null, 7,null,null,null, 5,null,7,10, 12,null,10,7, 5,null,3,5, 7,null,null,null,
+               15,null,12,15, 17,null,15,12, 10,null,12,10, 7,null,null,null, 10,7,5,3, 5,null,7,null, 3,null,0,null, 3,null,null,null],
+         drums: [-19,null,null,null, -12,null,null,-19, null,null,-12,null, null,null,-17,null], lead: 'kyam', gongs: true },
   trip: { mel: [12,null,9,null, 7,null,4,null, 7,null,9,null, 12,null,null,null, 14,null,12,null, 9,null,7,null, 9,null,4,null, 7,null,null,null],
           drums: [-17,null,null,null, null,null,null,null, -12,null,null,null, null,null,null,null], soft: true }
 };
@@ -2830,6 +3124,19 @@ function hne(t, f){
     o.connect(fl); fl.connect(g); g.connect(music.gain); o.start(t); lf.start(t); o.stop(t + 0.36); lf.stop(t + 0.36);
   } catch (e) {}
 }
+/* ozi: the Shan long drum, a deep thump that slides down */
+function ozi(t, v = 1){
+  const c = actx; try {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(58, t + 0.35);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55 * v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(g); g.connect(music.gain); o.start(t); o.stop(t + 0.55);
+  } catch (e) {}
+}
+/* maung: a bossed gong (naung / pein) */
+function maung(t, f, v = .2){ tone(t, f, 'sine', v, 1.3); tone(t, f * 2.76, 'sine', v * .25, .6); tone(t, f * 5.4, 'sine', v * .08, .3); }
+/* kyam: the Mon crocodile zither, a plucked string with a little shimmer */
+function kyam(t, f){ tone(t, f, 'triangle', 0.18, 0.6); tone(t + 0.07, f, 'triangle', 0.08, 0.4); tone(t, f * 3, 'sine', 0.02, 0.2); }
 /* pluck: a bright plucked lute (Shan tin) */
 function pluck(t, f){ tone(t, f, 'triangle', 0.2, 0.35); tone(t, f * 2, 'square', 0.018, 0.12); }
 function flute(t, f){ const o = tone(t, f * 2, 'sine', 0.06, 0.4); try { o.frequency.setValueAtTime(f * 2 * 0.98, t); o.frequency.linearRampToValueAtTime(f * 2, t + 0.08); } catch (e) {} }
@@ -2913,6 +3220,7 @@ function showMap(sel){
   $('btn-comm').style.display = PROG.community ? '' : 'none';
   $('btn-mini').style.display = mgAny() ? '' : 'none';
   $('mini-new').style.display = mgAny() && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.gourd) ? '' : 'none';
+  $('btn-quiz').style.display = quizOpen() ? '' : 'none';
   const placesOpen = tripsOpen() || nightOpen();
   $('btn-trips').style.display = placesOpen ? '' : 'none';
   $('trips-new').style.display = (tripsOpen() && !PROG.tripsSeen) || (nightOpen() && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.night)) ? '' : 'none';
@@ -2991,6 +3299,7 @@ $('btn-menu-play').addEventListener('click', () => {
   if (!replay) startIntro(LV); else startL1();
 });
 $('btn-trips').addEventListener('click', () => showTrips());
+$('btn-quiz').addEventListener('click', () => PROG.quizIntro ? startQuiz() : (PROG.quizIntro = true, saveProg(), startIntro(STORY_QUIZ)));
 $('map-home').addEventListener('click', () => { renderTreasures(); show('s-start'); });
 $('map-name').addEventListener('click', () => askName('map'));
 
@@ -3030,6 +3339,7 @@ function startL2(){
   setTheme(cfg.music || 'yangon'); setTempo(Math.min(128, 108 + LV * 4));
   $('sh-lvname').innerHTML = `Lv ${LV + 1} · ${cfg.place} · ${MY(cfg.placeMy)}`;
   show('s-l2');
+  window.scrollTo(0, 0); setTimeout(fitShop, 30);
   buildShop(); renderShopHud(); renderKitchen();
   if (bonus) setTimeout(() => toast('+2 extra hearts! · နှလုံး ၂ ခု အပို!'), 600);
   SHOP.tick = setInterval(shopTick, 100);
@@ -3261,10 +3571,26 @@ function helperMaking(c){
   b.innerHTML = `<span class="art">${DOODLES[DISHES[c.dish].art]}</span>…`;
 }
 /* the dish flies from one element to another inside the shop */
+/* phones: shrink the stall picture just enough that customers and the kitchen fit on one screen */
+function shopZoom(){ const z = parseFloat(($('shop') || {}).style ? $('shop').style.zoom : '1'); return z > 0 ? z : 1; }
+function fitShop(){
+  const shop = $('shop'), kit = document.querySelector('#s-l2 .kitchen');
+  if (!shop || !kit || !$('s-l2').classList.contains('active')) return;
+  shop.style.zoom = '';
+  if (window.innerWidth > 600) return;
+  const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+  const top = shop.getBoundingClientRect().top + window.scrollY;
+  const need = shop.offsetHeight + kit.offsetHeight + 22;
+  const z = Math.max(0.62, Math.min(1, (vh - top - kit.offsetHeight - 22) / shop.offsetHeight));
+  if (top + need > vh) shop.style.zoom = z.toFixed(3);
+}
+window.addEventListener('resize', () => setTimeout(fitShop, 60));
 function flyDish(fromEl, toEl, art, done){
-  const shop = $('shop'), sr = shop.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+  const shop = $('shop'), sr = shop.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b0 = toEl.getBoundingClientRect();
+  const z = shopZoom(), sc = r => ({ left: (r.left - sr.left) / z + sr.left, top: (r.top - sr.top) / z + sr.top, width: r.width / z, height: r.height / z });
+  const a2 = sc(a), b = sc(b0);
   const d = document.createElement('div'); d.className = 'flydish'; d.innerHTML = DOODLES[art];
-  const x0 = a.left - sr.left + a.width / 2 - 23, y0 = a.top - sr.top + 10;
+  const x0 = a2.left - sr.left + a2.width / 2 - 23, y0 = a2.top - sr.top + 10;
   d.style.left = x0 + 'px'; d.style.top = y0 + 'px';
   shop.appendChild(d); void d.offsetWidth;
   d.style.transform = `translate(${b.left - sr.left + b.width / 2 - 23 - x0}px, ${b.top - sr.top + b.height / 2 - 30 - y0}px) scale(1.15)`;
@@ -3512,6 +3838,7 @@ function finishHelperMeal(i){
   setTimeout(() => showEnd(win), 1300);
 }
 function showEnd(win){
+  { const pb = document.getElementById('end-photo'); if (pb) { pb.style.display = win ? '' : 'none'; const lvNow = LV; pb.onclick = () => openPhotoStudio(LEVELS[lvNow].dishes[0], () => show('s-end')); } }
   track('level_end', { level: LV + 1, place: LEVELS[LV].place, result: win ? 'win' : 'lose', served: G.served, earned: G.kyat, helper: G.helper ? (G.helper.id === 2 ? 'Ko Aung' : 'Ma Chue') : 'none' });
   const t = TREASURES[LV], cfg = G.cfg;
   ensureProg(); PROG.wallet += G.kyat; saveProg();                // everything earned goes into savings
@@ -3538,7 +3865,7 @@ function showEnd(win){
       LV < LAST ? `Level ${LV + 2} is open: the ${TREASURES[LV + 1].en} is next.<br>${MY('အဆင့် ' + mmN(LV + 2) + ' ပွင့်ပြီ - နောက်ရတနာက ' + TREASURES[LV + 1].my)}` : `You are a Mohinga master, ${escapeHTML(player)}!`);
     $('btn-next').innerHTML = isSoon(LV + 1) ? `Replay Level ${LV + 1} ↻ · ${MY('ပြန်ကစားမယ်')}` : LV < LAST ? `Next → · ${MY('ရှေ့ဆက်မယ်')}` : `Play again · ${MY('ထပ်ကစားမယ်')}`;
     good(); setTimeout(good, 220); setTimeout(() => beep(1320, .2, 'triangle'), 450);
-    if (allDone && firstTime) setTimeout(() => openReview(null, true), 2600);
+    if (allDone && firstTime && LV !== 11) setTimeout(() => openReview(null, true), 2600);   // after Mawlamyine the quiz comes first
   } else {
     $('end-title').innerHTML = `Out of hearts!<br>${MY('နှလုံးသားမရှိတော့ဘူး')}`;
     $('end-sub').innerHTML = `Serve ${goalOf(cfg)} customers to win the <b>${t.en}</b>. Try again, ${escapeHTML(player)}!<br>${MY('ဝယ်သူ ' + mmN(goalOf(cfg)) + ' ယောက် ကျွေးနိုင်ရင် ' + t.my + ' ရမယ်။ ထပ်ကြိုးစားပါ!')}`;
@@ -3547,7 +3874,7 @@ function showEnd(win){
   $('end-stars').innerHTML = starsHTML(stars);
   $('end-served').textContent = `${G.served}/${cfg.total}`;
   $('end-kyat').textContent = fmtKs(G.kyat);
-  $('end-best').innerHTML = `${PROG.got.length}/6 treasures collected · ${MY('ရတနာ ' + mmN(PROG.got.length) + '/၆ ရပြီ')}<br>💰 Savings · ${MY('စုငွေ')}: <b>${fmtKs(PROG.wallet)}</b>`;
+  $('end-best').innerHTML = `${PROG.got.length}/${TREASURES.length} treasures collected · ${MY('ရတနာ ' + mmN(PROG.got.length) + '/' + mmN(TREASURES.length) + ' ရပြီ')}<br>💰 Savings · ${MY('စုငွေ')}: <b>${fmtKs(PROG.wallet)}</b>`;
   if (win && LV === 4 && !PROG.helperOffered) setTimeout(openHelperOffer, 1400);   // after Level 5: time for a helper
   const nextStep = () => {
     if (!win || isSoon(LV + 1)) return startL1();
@@ -3584,8 +3911,10 @@ const STORY_MINI = { who: 'mom', evening: false,
   btn: `<span class="my">မီနီဂိမ်း ကြည့်မယ်!</span> · See mini games →`,
   next: () => showMiniPick() };
 function afterWin(){
+  if (LV === 11 && !PROG.quizIntro) { PROG.quizIntro = true; saveProg(); return startIntro(STORY_QUIZ); }
   if (LV === 0 && !PROG.miniIntro) { PROG.miniIntro = true; saveProg(); return startIntro(STORY_MINI); }
   if (LV === YGN_LEVELS - 1 && !PROG.seenExplore) return startIntro(STORY_EXPLORE);
+  if (LV === 2 && !PROG.mohingaPoll) return openMohingaPoll(afterWin);
   if (LV === 2 && !PROG.tripsIntro) { PROG.tripsIntro = true; saveProg(); return startIntro(STORY_TRIPS); }
   showMap(Math.min(LV + 1, LEVELS.length - 1));
 }
@@ -3951,6 +4280,404 @@ $('mgp-back').addEventListener('click', () => showMap(mapSel));
 $('btn-mini').addEventListener('click', showMiniPick);
 
 /* =========================================================
+   CHARACTER CREATOR: after typing your name, dress your character
+   ========================================================= */
+const LOOK_OPTS = {
+  boyHair:  [['short', 'Short', 'ဆံပင်တို'], ['buzz', 'Buzz cut', 'ခေါင်းတုံးဆံပင်']],
+  girlHair: [['yaungpaysu', 'Yaung pay soo', 'ယောင်ပေဆူး'], ['bangs', 'With bangs', 'ရှေ့ဆံမြိတ်'], ['braid', 'With braid', 'ကျစ်ဆံမြီး']],
+  boyTop:   [['taikpone', 'Taik pone', 'တိုက်ပုံ'], ['sutkyal', 'Sut kyal', 'စွပ်ကျယ်']],
+  girlTop:  [['yinphone', 'Yin phone', 'ရင်ဖုံး'], ['longsleeve', 'Long-sleeve blouse', 'လက်ရှည်အင်္ကျီ']],
+  thanaka:  [['square', 'Normal (square)', 'ပုံမှန် (လေးထောင့်)'], ['circle', 'Circle', 'အဝိုင်း'], ['rabbit', 'Rabbit', 'ယုန်ပုံ'], ['none', 'None', 'မလိမ်းဘူး']]
+};
+const TOP_COLORS = ['#FFFFFF', '#F4A6B7', '#F2B544', '#7BC47F', '#5B8FC9', '#B8322A', '#8E6CC9', '#3B3432'];
+const LONGYI_COLORS = ['#2F5E9E', '#3E7D3E', '#B8322A', '#8E6CC9', '#C98B4E', '#3B3432', '#D96BA0', '#2C8C8C'];
+const SKIN_PICK = ['#F6D2B0', '#F0C49C', '#E0A87C', '#C98B5E', '#A86F48'];
+function defaultLook(g){
+  return g === 'boy' ? { gender: 'boy', hair: 'short', top: 'taikpone', topCol: '#FFFFFF', longyi: '#2F5E9E', thanaka: 'square', skin: '#E0A87C' }
+                     : { gender: 'girl', hair: 'yaungpaysu', top: 'yinphone', topCol: '#F4A6B7', longyi: '#B8322A', thanaka: 'rabbit', skin: '#F0C49C' };
+}
+function myLook(){ return Object.assign(defaultLook((PROG.look || {}).gender || 'girl'), PROG.look || {}); }
+
+/* full-body drawing of the player (100 x 130) */
+function playerSVG(L = myLook(), mood = 'happy'){
+  const boy = L.gender === 'boy', sk = L.skin;
+  let back = '', hair = '', top = '', arms = '', thk = '';
+  /* hair */
+  if (boy && L.hair === 'buzz') hair = `<path d="M28 34 q2 -20 22 -20 q20 0 22 20 q-10 -7 -22 -7 q-12 0 -22 7z" fill="#5A4A42"/>${dots([[36,22],[44,18],[52,17],[60,19],[66,24],[40,26],[56,24]], '#3B3432', 1.3)}`;
+  else if (boy) hair = `<path d="M26 38 q0 -26 24 -26 q24 0 24 26 q-6 -13 -24 -13 q-18 0 -24 13z" fill="${INK}"/><path d="M38 16 l6 -6 l4 7" fill="${INK}"/>`;
+  else {
+    const cap = `<path d="M26 38 q0 -26 24 -26 q24 0 24 26 q-6 -13 -24 -13 q-18 0 -24 13z" fill="${INK}"/>`;
+    if (L.hair === 'bangs') { back = `<path d="M24 36 q0 -24 26 -24 q26 0 26 24 v34 h-52z" fill="${INK}"/>`; hair = cap + `<path d="M30 30 q10 -10 20 -4 q10 -6 20 4 v6 q-10 -6 -20 -2 q-10 -4 -20 2z" fill="${INK}"/>`; }
+    if (L.hair === 'braid') { hair = cap + `<path d="M70 34 q8 10 4 20 q-4 10 2 20 q2 8 -2 14" stroke="${INK}" stroke-width="8"/><path d="M71 46 l6 2 M73 58 l6 2 M74 70 l6 2" stroke="#5A4A42" stroke-width="1.6"/><circle cx="74" cy="88" r="3.5" fill="#E5533D" stroke-width="1.6"/>`; }
+    if (L.hair === 'yaungpaysu') { hair = cap + `<ellipse cx="50" cy="8" rx="11" ry="8" fill="${INK}"/><path d="M60 6 q8 -4 10 4 q-6 4 -10 -4z" fill="#F7C948" stroke-width="1.6"/><circle cx="64" cy="4" r="3" fill="#E5533D" stroke-width="1.4"/><path d="M30 30 q20 -10 40 0" stroke="#5A4A42" stroke-width="1.5"/>`; }
+  }
+  /* clothes: longyi (htamein / paso) */
+  const longyi = boy
+    ? `<path d="M30 88 h40 l4 40 h-48z" fill="${L.longyi}"/><path d="M34 96 h32 M33 106 h34 M32 116 h36" stroke="rgba(255,255,255,.35)" stroke-width="2"/><path d="M50 90 q-6 6 0 10 q6 -4 0 -10z" fill="${L.longyi}" stroke-width="2"/>`
+    : `<path d="M32 88 h36 l2 40 h-40z" fill="${L.longyi}"/><path d="M33 120 h34" stroke="#F7C948" stroke-width="4"/><path d="M34 98 q16 4 32 0 M34 108 q16 4 32 0" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`;
+  /* clothes: top */
+  if (boy && L.top === 'taikpone') {
+    top = `<path d="M24 92 q0 -26 26 -28 q26 2 26 28z" fill="#FFFFFF"/><path d="M24 92 q0 -26 26 -28 l-6 28z M76 92 q0 -26 -26 -28 l6 28z" fill="${L.topCol === '#FFFFFF' ? '#E9DCC6' : L.topCol}"/>`
+        + `<circle cx="50" cy="74" r="1.8" fill="#F2C94C" stroke-width="1"/><circle cx="50" cy="82" r="1.8" fill="#F2C94C" stroke-width="1"/>`;
+    arms = `<path d="M24 74 q-8 8 -6 18" stroke="${L.topCol === '#FFFFFF' ? '#E9DCC6' : L.topCol}" stroke-width="9"/><path d="M76 74 q8 8 6 18" stroke="${L.topCol === '#FFFFFF' ? '#E9DCC6' : L.topCol}" stroke-width="9"/><circle cx="18" cy="94" r="4.5" fill="${sk}" stroke-width="2"/><circle cx="82" cy="94" r="4.5" fill="${sk}" stroke-width="2"/>`;
+  } else if (boy) {
+    top = `<path d="M32 92 v-22 q4 -6 10 -6 q2 6 8 6 q6 0 8 -6 q6 0 10 6 v22z" fill="${L.topCol}"/>`;
+    arms = `<path d="M30 70 q-10 8 -8 22" stroke="${sk}" stroke-width="8"/><path d="M70 70 q10 8 8 22" stroke="${sk}" stroke-width="8"/>`;
+  } else if (L.top === 'yinphone') {
+    top = `<path d="M28 92 q0 -24 22 -26 q22 2 22 26z" fill="${L.topCol}"/><path d="M50 66 L40 92 M50 66 L60 92" stroke-width="2"/><path d="M42 72 q8 6 16 0" stroke="${L.topCol === '#FFFFFF' ? '#E9DCC6' : '#fff'}" stroke-width="2"/>`;
+    arms = `<path d="M28 74 q-8 8 -6 18" stroke="${L.topCol}" stroke-width="8"/><path d="M72 74 q8 8 6 18" stroke="${L.topCol}" stroke-width="8"/><circle cx="22" cy="94" r="4" fill="${sk}" stroke-width="2"/><circle cx="78" cy="94" r="4" fill="${sk}" stroke-width="2"/>`;
+  } else {
+    top = `<path d="M28 92 q0 -24 22 -26 q22 2 22 26z" fill="${L.topCol}"/><path d="M44 66 q6 6 12 0" stroke-width="2"/>`;
+    arms = `<path d="M28 74 q-8 8 -6 18" stroke="${L.topCol}" stroke-width="8"/><path d="M72 74 q8 8 6 18" stroke="${L.topCol}" stroke-width="8"/><circle cx="22" cy="94" r="4" fill="${sk}" stroke-width="2"/><circle cx="78" cy="94" r="4" fill="${sk}" stroke-width="2"/>`;
+  }
+  /* thanaka */
+  const TK = '#EED17E';
+  if (L.thanaka === 'circle') thk = `<g fill="${TK}" stroke="none"><circle cx="36" cy="46" r="6.5"/><circle cx="64" cy="46" r="6.5"/></g>`;
+  if (L.thanaka === 'square') thk = `<g fill="${TK}" stroke="none"><rect x="29" y="40" width="13" height="12" rx="3"/><rect x="58" y="40" width="13" height="12" rx="3"/><rect x="47" y="24" width="6" height="8" rx="2"/></g>`;
+  if (L.thanaka === 'rabbit') thk = [36, 64].map(x => `<g fill="${TK}" stroke="none"><circle cx="${x}" cy="48" r="5.8"/><ellipse cx="${x - 3}" cy="38.5" rx="2.2" ry="5.5" transform="rotate(-12 ${x - 3} 38.5)"/><ellipse cx="${x + 3}" cy="38.5" rx="2.2" ry="5.5" transform="rotate(12 ${x + 3} 38.5)"/></g>`).join('');
+  /* face */
+  const eyes = mood === 'happy' ? `<path d="M38 38 q4 -5 8 0 M54 38 q4 -5 8 0" stroke-width="2.5"/>` : `<circle cx="42" cy="37" r="2.6" fill="${INK}" stroke="none"/><circle cx="58" cy="37" r="2.6" fill="${INK}" stroke="none"/>`;
+  const mouth = mood === 'happy' ? `<path d="M43 47 q7 10 14 0z" fill="#C9372C" stroke-width="2.3"/>` : `<path d="M44 49 q6 4 12 0" stroke-width="2.3"/>`;
+  return CHAR_WRAP(`${back}${longyi}${top}${arms}<path d="M44 58 h12 v8 h-12z" fill="${sk}"/><circle cx="50" cy="38" r="22" fill="${sk}"/>${thk}${hair}${eyes}${mouth}`);
+}
+
+let charNext = null;
+function openCharacter(next){
+  ensureProg(); charNext = next || null;
+  PROG.look = myLook(); saveProg();
+  renderCharacter(); show('s-char');
+}
+function renderCharacter(){
+  const L = PROG.look, boy = L.gender === 'boy';
+  const row = (key, opts) => `<div class="ch-opts">${opts.map(([v, en, my]) => `<button class="ch-opt ${L[key] === v ? 'on' : ''}" data-k="${key}" data-v="${v}">${en}<br>${MY(my)}</button>`).join('')}</div>`;
+  const sw = (key, cols) => `<div class="ch-sw">${cols.map(c => `<button class="${L[key] === c ? 'on' : ''}" style="background:${c}" data-k="${key}" data-v="${c}" aria-label="colour"></button>`).join('')}</div>`;
+  $('ch-name').innerHTML = escapeHTML(player || '');
+  $('ch-preview').innerHTML = playerSVG(L, 'happy');
+  $('ch-panel').innerHTML = `
+    <div class="ch-lbl">I am a · ${MY('ကျွန်တော်/ကျွန်မက')}</div>
+    <div class="ch-opts"><button class="ch-opt ${!boy ? 'on' : ''}" data-g="girl">👧 Girl<br>${MY('မိန်းကလေး')}</button><button class="ch-opt ${boy ? 'on' : ''}" data-g="boy">👦 Boy<br>${MY('ယောက်ျားလေး')}</button></div>
+    <div class="ch-lbl">Hair · ${MY('ဆံပင်')}</div>${row('hair', boy ? LOOK_OPTS.boyHair : LOOK_OPTS.girlHair)}
+    <div class="ch-lbl">Top · ${MY('အင်္ကျီ')}</div>${row('top', boy ? LOOK_OPTS.boyTop : LOOK_OPTS.girlTop)}${sw('topCol', TOP_COLORS)}
+    <div class="ch-lbl">${boy ? 'Longyi (paso) · ' + MY('ပုဆိုး') : 'Longyi (htamein) · ' + MY('ထမီ')}</div>${sw('longyi', LONGYI_COLORS)}
+    <div class="ch-lbl">Thanaka · ${MY('သနပ်ခါး')}</div>${row('thanaka', LOOK_OPTS.thanaka)}
+    <div class="ch-lbl">Skin · ${MY('အသားအရောင်')}</div>${sw('skin', SKIN_PICK)}`;
+  $('ch-panel').querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { PROG.look = Object.assign(defaultLook(b.dataset.g), { skin: PROG.look.skin }); saveProg(); beep(700, .05); renderCharacter(); }));
+  $('ch-panel').querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { PROG.look[b.dataset.k] = b.dataset.v; saveProg(); beep(760, .04); renderCharacter(); }));
+}
+$('ch-done').addEventListener('click', () => {
+  saveProg(); good(); track('character_made', { gender: PROG.look.gender, hair: PROG.look.hair, top: PROG.look.top, thanaka: PROG.look.thanaka });
+  const f = charNext; charNext = null; (f || (() => showMap()))();
+});
+/* the very first play goes straight into Level 1 (home first, then Mom & Grandma) */
+function startFirstLevel(){
+  mapSel = 0; LV = 0;
+  if (!PROG.homeIntro) { PROG.homeIntro = true; saveProg(); return showHome({ intro: true, next: () => startIntro(0), continueLabel: `Let's start! → · ${MY('စကြမယ်')}` }); }
+  startIntro(0);
+}
+$('btn-look').addEventListener('click', () => openCharacter(() => showMap(mapSel)));
+
+/* =========================================================
+   BREAKFAST PHOTO STUDIO
+   After a level, make your go-to dish with your favourite toppings,
+   take a photo with your character, then save or share it (#HtayHtayBreakfast).
+   ========================================================= */
+const SHIRTS_PICK = ['#F4A6B7', '#5B8FC9', '#F2B544', '#7BC47F', '#FFFFFF', '#B8322A'];
+const PH = { dish: null, tops: new Set(), back: null, blob: null };
+function photoDishes(){
+  const won = LEVELS.map((c, i) => PROG.got.includes(TREASURES[i].key) ? c.dishes : []).flat();
+  return [...new Set(won.length ? won : ['mohinga'])];
+}
+function playerLook_old(){
+  const a = PROG.avatar || {};
+  return a.gender === 'boy'
+    ? { male: true, kid: false, hair: 'short', skin: a.skin || '#E0A87C', shirt: a.shirt || '#5B8FC9', wrap: '#2F5E9E', thanaka: false }
+    : { male: false, kid: false, hair: 'long', skin: a.skin || '#F0C49C', shirt: a.shirt || '#F4A6B7', wrap: '#B8322A', thanaka: true };
+}
+function openPhotoStudio(dish, back){
+  ensureProg(); stopTimers(); setTheme('trip'); setTempo(90);
+  PH.back = back || (() => showMap(mapSel));
+  const list = photoDishes();
+  PH.dish = dish && DISHES[dish] ? dish : list[0];
+  const saved = (PROG.favs || {})[PH.dish];
+  PH.tops = new Set(saved || []);
+  $('ph-preview').style.display = 'none'; $('ph-make').style.display = '';
+  renderStudio(); show('s-photo');
+}
+function renderStudio(){
+  const list = [...new Set(photoDishes().concat([PH.dish]))];
+  const a = PROG.avatar || {};
+  $('ph-dishes').innerHTML = list.map(d => `<button class="ph-dish ${d === PH.dish ? 'on' : ''}" data-d="${d}"><span class="art">${DOODLES[DISHES[d].art]}</span><small>${DISHES[d].en}</small>${MY(DISHES[d].my)}</button>`).join('');
+  $('ph-dishes').querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { PH.dish = b.dataset.d; PH.tops = new Set((PROG.favs || {})[PH.dish] || []); beep(700, .05); renderStudio(); }));
+  const tops = DISHES[PH.dish].toppings.concat(PH.dish === 'mohinga' ? ['nyatphat'] : []);
+  $('ph-tops').innerHTML = tops.map(id => { const t = TOPPINGS.find(x => x.id === id);
+    return `<button class="poll-top ${PH.tops.has(id) ? 'on' : ''}" data-t="${id}"><span class="art">${DOODLES[id]}</span><small>${t.en}</small>${MY(t.my)}</button>`; }).join('');
+  $('ph-tops').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.t; PH.tops.has(id) ? PH.tops.delete(id) : PH.tops.add(id); beep(PH.tops.has(id) ? 760 : 500, .05); renderStudio(); }));
+  $('ph-who').innerHTML = `<span class="ph-mini">${playerSVG(myLook(), 'happy')}</span><button class="ch-opt" id="ph-look">👗 Change my look<br>${MY('ကိုယ့်ပုံစံ ပြောင်းမယ်')}</button>`;
+  $('ph-look').addEventListener('click', () => { const keep = PH.back, d = PH.dish, t = [...PH.tops]; openCharacter(() => { openPhotoStudio(d, keep); PH.tops = new Set(t); renderStudio(); }); });
+  /* live preview: you behind your bowl */
+  const spots = [[30, 32], [64, 30], [24, 58], [72, 58], [48, 44], [40, 72], [60, 72], [48, 20]];
+  $('ph-live').innerHTML = `<span class="ph-me">${playerSVG(myLook(), 'happy')}</span>
+    <span class="ph-bowl"><span class="art base">${DOODLES[DISHES[PH.dish].base]}</span>${[...PH.tops].map((id, k) => { const [x, y] = spots[k % 8]; return `<span class="art pt" style="left:${x}%;top:${y}%">${DOODLES[id]}</span>`; }).join('')}</span>`;
+}
+/* ---- drawing the photo ---- */
+const svgToImg = (svg, w, h) => new Promise(res => {
+  const wob = document.getElementById('wob');
+  const s = svg.replace('<svg class="doodle"', `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"`).replace('aria-hidden="true">', `aria-hidden="true"><defs>${wob ? wob.outerHTML : ''}</defs>`);
+  const img = new Image(); img.onload = () => res(img); img.onerror = () => res(null);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+});
+function wrapText(ctx, text, x, y, maxW, lh){
+  const words = text.split(' '); let line = '', yy = y;
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = t; }
+  if (line) ctx.fillText(line, x, yy); return yy;
+}
+async function takeBreakfastPhoto(){
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), d = DISHES[PH.dish], name = player || 'Htay Htay';
+  try { await Promise.all([document.fonts.load('700 44px "Noto Sans Myanmar"'), document.fonts.load('60px "Patrick Hand"')]); } catch (e) {}
+  /* background */
+  c.fillStyle = '#FFF3DA'; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(184,50,42,.08)'; for (let y = 20; y < H; y += 40) for (let x = (y / 40 % 2) * 20; x < W; x += 40) { c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); }
+  c.strokeStyle = INK; c.lineWidth = 8; c.strokeRect(28, 28, W - 56, H - 56);
+  c.strokeStyle = '#B8322A'; c.lineWidth = 4; c.strokeRect(44, 44, W - 88, H - 88);
+  /* awning */
+  for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#FFF3DC' : '#B8322A'; c.beginPath(); c.moveTo(48 + i * 61.5, 48); c.lineTo(48 + (i + 1) * 61.5, 48); c.lineTo(48 + (i + 1) * 61.5, 100); c.quadraticCurveTo(48 + i * 61.5 + 30.75, 130, 48 + i * 61.5, 100); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
+  /* title */
+  c.textAlign = 'center'; c.fillStyle = INK;
+  c.font = '58px "Patrick Hand", sans-serif'; c.fillText(`${name}'s fav go-to`, W / 2, 196);
+  c.font = '92px "Patrick Hand", sans-serif'; c.fillStyle = '#B8322A'; c.fillText(d.en, W / 2, 288);
+  c.font = '700 40px "Noto Sans Myanmar", sans-serif'; c.fillStyle = INK; c.fillText(`${name} အကြိုက်ဆုံး ${d.my}`, W / 2, 352);
+  /* you, the table and your bowl */
+  const me = await svgToImg(playerSVG(myLook(), 'happy'), 420, 546);
+  if (me) c.drawImage(me, W / 2 - 210, 382, 420, 546);
+  c.fillStyle = '#8A5A3B'; c.strokeStyle = INK; c.lineWidth = 6;
+  c.beginPath(); c.roundRect ? c.roundRect(110, 930, W - 220, 120, 18) : c.rect(110, 930, W - 220, 120); c.fill(); c.stroke();
+  c.fillStyle = '#B7793E'; c.fillRect(100, 916, W - 200, 22); c.strokeRect(100, 916, W - 200, 22);
+  const bowl = await svgToImg(DOODLES[d.base], 380, 380);
+  if (bowl) c.drawImage(bowl, W / 2 - 190, 690, 380, 380);
+  const spots = [[30, 32], [64, 30], [24, 58], [72, 58], [48, 44], [40, 72], [60, 72], [48, 20]];
+  const tops = [...PH.tops];
+  for (let k = 0; k < tops.length; k++) { const im = await svgToImg(DOODLES[tops[k]], 120, 120); const [x, y] = spots[k % 8]; if (im) c.drawImage(im, W / 2 - 190 + 380 * x / 100 - 55, 690 + 380 * y / 100 - 55, 110, 110); }
+  /* toppings in small letters */
+  const t = tops.map(id => TOPPINGS.find(x => x.id === id));
+  c.fillStyle = INK; c.font = '34px "Patrick Hand", sans-serif';
+  let y = wrapText(c, t.length ? 'with ' + t.map(x => x.en.toLowerCase()).join(' · ') : 'just as it is, no toppings', W / 2, 1110, W - 200, 40);
+  c.font = '28px "Noto Sans Myanmar", sans-serif'; c.fillStyle = '#6B5444';
+  y = wrapText(c, t.length ? t.map(x => x.my).join(' · ') : 'ဘာမှ မထည့်ဘူး', W / 2, y + 46, W - 200, 42);
+  /* hashtag */
+  c.font = '54px "Patrick Hand", sans-serif'; c.fillStyle = '#B8322A';
+  c.fillText('#HtayHtayBreakfast', W / 2, 1250);
+  c.font = '700 32px "Noto Sans Myanmar", sans-serif'; c.fillStyle = INK;
+  c.fillText('#ဌေးဌေးမနက်စာ' + (location.protocol.startsWith('http') ? '  ·  ' + location.host : ''), W / 2, 1292);
+  return new Promise(res => cv.toBlob(b => res({ blob: b, url: cv.toDataURL('image/png') }), 'image/png'));
+}
+async function snapPhoto(){
+  PROG.favs = PROG.favs || {}; PROG.favs[PH.dish] = [...PH.tops]; saveProg();
+  track('breakfast_photo', { dish: PH.dish, toppings: [...PH.tops].join(',') || 'none' });
+  $('ph-snap').disabled = true;
+  const f = document.createElement('div'); f.className = 'flash'; $('ph-live').appendChild(f); setTimeout(() => f.remove(), 700);
+  if (typeof SFX !== 'undefined') SFX.shutter();
+  const out = await takeBreakfastPhoto();
+  PH.blob = out.blob;
+  $('ph-img').src = out.url;
+  $('ph-make').style.display = 'none'; $('ph-preview').style.display = '';
+  $('ph-hint').innerHTML = '';
+  $('ph-share').style.display = navigator.canShare && navigator.canShare({ files: [new File([out.blob], 'x.png', { type: 'image/png' })] }) ? '' : 'none';
+  $('ph-snap').disabled = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function savePhoto(){
+  if (!PH.blob) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(PH.blob); a.download = `HtayHtayBreakfast-${PH.dish}.png`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  track('photo_saved', { dish: PH.dish });
+}
+async function sharePhoto(){
+  if (!PH.blob) return;
+  const file = new File([PH.blob], `HtayHtayBreakfast-${PH.dish}.png`, { type: 'image/png' });
+  try { await navigator.share({ files: [file], title: 'My go-to breakfast', text: `My fav go-to ${DISHES[PH.dish].en}! #HtayHtayBreakfast #ဌေးဌေးမနက်စာ` }); track('photo_shared', { dish: PH.dish }); } catch (e) {}
+}
+$('ph-snap').addEventListener('click', snapPhoto);
+/* ---- share to Instagram / Facebook ---- */
+const SHARE_CAPTION = () => `My fav go-to ${DISHES[PH.dish].en}! 🍜 Come play ဌေးဌေးမနက်စာ${location.protocol.startsWith('http') ? ' ' + location.origin : ''} #HtayHtayBreakfast #ဌေးဌေးမနက်စာ`;
+const canShareFile = () => { try { return !!(PH.blob && navigator.canShare && navigator.canShare({ files: [new File([PH.blob], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } };
+async function shareTo(app){
+  if (!PH.blob) return;
+  const caption = SHARE_CAPTION();
+  try { await navigator.clipboard.writeText(caption); } catch (e) {}
+  track('photo_share_' + app, { dish: PH.dish });
+  if (canShareFile()) {
+    /* phones: the share sheet opens with the photo; pick Instagram or Facebook there */
+    shareHint(app, true);
+    const file = new File([PH.blob], `HtayHtayBreakfast-${PH.dish}.png`, { type: 'image/png' });
+    try { await navigator.share({ files: [file], text: caption }); } catch (e) {}
+    return;
+  }
+  /* computers: save the photo, then open the site so they can post it */
+  savePhoto(); shareHint(app, false);
+  setTimeout(() => window.open(app === 'fb' ? (location.protocol.startsWith('http') ? 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.origin) : 'https://www.facebook.com/') : 'https://www.instagram.com/', '_blank'), 400);
+}
+function shareHint(app, phone){
+  const name = app === 'fb' ? 'Facebook' : 'Instagram';
+  $('ph-hint').innerHTML = phone
+    ? `Choose <b>${name}</b> in the share menu. The caption with #HtayHtayBreakfast is copied, just paste it!<br>${MY(name + ' ကို ရွေးပါ။ #HtayHtayBreakfast စာသားကို ကူးထားပြီ၊ Paste လုပ်ရုံပဲ!')}`
+    : `Your photo is saved. Upload it on ${name} and paste the copied caption with #HtayHtayBreakfast!<br>${MY('ဓာတ်ပုံ သိမ်းပြီးပြီ။ ' + name + ' မှာ တင်ပြီး ကူးထားတဲ့ စာသားကို Paste လုပ်ပါ!')}`;
+}
+$('ph-ig').addEventListener('click', () => shareTo('ig'));
+$('ph-fb').addEventListener('click', () => shareTo('fb'));
+
+$('ph-save').addEventListener('click', savePhoto);
+$('ph-share').addEventListener('click', sharePhoto);
+$('ph-retake').addEventListener('click', () => { $('ph-preview').style.display = 'none'; $('ph-make').style.display = ''; });
+$('ph-back').addEventListener('click', () => { const f = PH.back; PH.back = null; (f || (() => showMap(mapSel)))(); });
+$('btn-photo').addEventListener('click', () => openPhotoStudio(null, () => showMap(mapSel)));
+
+/* =========================================================
+   AFTER LEVEL 3: "Team eat or team drink Mohinga? 🤪" and build your own Mohinga
+   ========================================================= */
+let pollNext = null;
+const POLL = { team: null, tops: new Set() };
+function openMohingaPoll(next){
+  pollNext = next || null; POLL.team = null; POLL.tops = new Set();
+  pollStep1(); $('poll').classList.add('on'); beep(880, .06, 'triangle');
+}
+function pollStep1(){
+  $('poll-body').innerHTML = `
+    <div style="font-size:52px;text-align:center">🤪</div>
+    <h2 class="center">Quick question!</h2>
+    <p class="center" style="font-size:18px;margin:4px 0">Are you Team <b>"eat"</b> Mohinga or Team <b>"drink"</b> Mohinga?</p>
+    <p class="my center" style="font-size:17px;font-weight:700">မင်းက မုန့်ဟင်းခါးစား အသင်းလား၊ မုန့်ဟင်းခါးသောက် အသင်းလား? 🤪</p>
+    <div class="poll-teams">
+      <button data-team="eat"><span class="pe">🥢</span><b class="my">မုန့်ဟင်းခါးစား</b><small>Team eat</small></button>
+      <button data-team="drink"><span class="pe">🥣</span><b class="my">မုန့်ဟင်းခါးသောက်</b><small>Team drink</small></button>
+    </div>`;
+  $('poll-body').querySelectorAll('[data-team]').forEach(b => b.addEventListener('click', () => { POLL.team = b.dataset.team; good(); pollStep2(); }));
+}
+function pollStep2(){
+  const tops = DISHES.mohinga.toppings.concat(['nyatphat']);
+  const team = POLL.team === 'eat' ? ['🥢', 'မုန့်ဟင်းခါးစား', 'eat'] : ['🥣', 'မုန့်ဟင်းခါးသောက်', 'drink'];
+  $('poll-body').innerHTML = `
+    <div class="poll-badge">${team[0]} Team ${MY(team[1])}</div>
+    <h2 class="center">Make your go-to Mohinga!</h2>
+    <p class="my center" style="font-weight:700">ကိုယ်အကြိုက်ဆုံး မုန့်ဟင်းခါးကို ပြင်ကြည့်ပါ</p>
+    <p class="sub center" style="margin:2px 0 6px">Tap your favourite toppings · ${MY('ကြိုက်တဲ့ ထည့်စရာတွေကို နှိပ်ပါ')}</p>
+    <div class="poll-bowl" id="poll-bowl"></div>
+    <div class="poll-tops">${tops.map(id => { const t = TOPPINGS.find(x => x.id === id);
+      return `<button class="poll-top ${POLL.tops.has(id) ? 'on' : ''}" data-t="${id}"><span class="art">${DOODLES[id]}</span><small>${t.en}</small>${MY(t.my)}</button>`; }).join('')}</div>
+    <button class="btn" id="poll-done">This is my Mohinga! · ${MY('ဒါ ကိုယ့်မုန့်ဟင်းခါး!')}</button>`;
+  $('poll-body').querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.t; POLL.tops.has(id) ? POLL.tops.delete(id) : POLL.tops.add(id);
+    b.classList.toggle('on', POLL.tops.has(id)); beep(POLL.tops.has(id) ? 760 : 500, .05); renderPollBowl();
+  }));
+  $('poll-done').addEventListener('click', pollDone);
+  renderPollBowl();
+}
+function renderPollBowl(){
+  const spots = [[30, 30], [62, 28], [24, 58], [70, 58], [46, 44], [40, 72], [60, 72], [48, 20]];
+  $('poll-bowl').innerHTML = `<span class="art base">${DOODLES[DISHES.mohinga.base]}</span>` +
+    [...POLL.tops].map((id, k) => { const [x, y] = spots[k % spots.length]; return `<span class="art pt" style="left:${x}%;top:${y}%">${DOODLES[id]}</span>`; }).join('');
+}
+function pollDone(){
+  ensureProg();
+  const tops = [...POLL.tops];
+  PROG.myMohinga = { team: POLL.team, tops }; PROG.mohingaPoll = true; saveProg();
+  track('mohinga_poll', { team: POLL.team, toppings: tops.join(',') || 'none', count: tops.length });
+  const names = tops.map(id => TOPPINGS.find(t => t.id === id));
+  [660, 880, 1046, 1318].forEach((q, k) => setTimeout(() => beep(q, .1, 'triangle'), k * 110));
+  $('poll-body').innerHTML = `
+    <div class="poll-badge">${POLL.team === 'eat' ? '🥢 Team ' + MY('မုန့်ဟင်းခါးစား') : '🥣 Team ' + MY('မုန့်ဟင်းခါးသောက်')}</div>
+    <div class="poll-bowl" id="poll-bowl"></div>
+    <h2 class="center">${escapeHTML(player || 'Your')}'s Mohinga</h2>
+    <p class="center" style="font-size:16px">${names.length ? names.map(t => t.en).join(', ') : 'Plain and simple, just the soup and noodles!'}<br>${MY(names.length ? names.map(t => t.my).join('၊ ') : 'ဘာမှ မထည့်ဘူး၊ ဟင်းရည်နဲ့ မုန့်ဖတ်ပဲ!')}</p>
+    <p class="sub center">Yum! We'll remember your favourite · ${MY('စားကောင်းမှာပဲ!')}</p>
+    <button class="btn" id="poll-ok">Let's go! · ${MY('ရှေ့ဆက်မယ်')}</button>`;
+  renderPollBowl();
+  $('poll-ok').addEventListener('click', () => { $('poll').classList.remove('on'); const f = pollNext; pollNext = null; if (f) f(); });
+}
+
+/* =========================================================
+   MOHINGA MAP QUIZ (edutainment, opens after Mawlamyine)
+   Put 8 regional Mohinga on the right place on the Myanmar map.
+   ========================================================= */
+const QUIZ_PRIZE = 10000;
+/* positions on the Myanmar map picture (400 x 820), nudged apart so they can be tapped */
+const MOHINGA_TYPES = [
+  { id: 'yangon',    en: 'Yangon Mohinga',     my: 'ရန်ကုန် မုန့်ဟင်းခါး',     x: 196, y: 526 },
+  { id: 'hinthada',  en: 'Hinthada Mohinga',   my: 'ဟင်္သာတ မုန့်ဟင်းခါး',    x: 158, y: 478 },
+  { id: 'mawla',     en: 'Mawlamyine Mohinga', my: 'မော်လမြိုင် မုန့်ဟင်းခါး',  x: 250, y: 552 },
+  { id: 'taungoo',   en: 'Taungoo Mohinga',    my: 'တောင်ငူ မုန့်ဟင်းခါး',     x: 206, y: 428 },
+  { id: 'myeik',     en: 'Myeik Mohinga',      my: 'မြိတ် မုန့်ဟင်းခါး',       x: 292, y: 706 },
+  { id: 'myaungmya', en: 'Myaungmya Mohinga',  my: 'မြောင်းမြ မုန့်ဟင်းခါး',   x: 140, y: 536 },
+  { id: 'kayin',     en: 'Kayin Mohinga',      my: 'ကရင် မုန့်ဟင်းခါး',        x: 266, y: 500 },
+  { id: 'dawei',     en: 'Dawei Mohinga',      my: 'ထားဝယ် မုန့်ဟင်းခါး',      x: 278, y: 632 }
+];
+const QV = { x: 90, y: 380, w: 250, h: 380 };     // the part of the map we zoom into
+const quizOpen = () => PROG.got.includes('hintha');
+let QZ = null;
+const STORY_QUIZ = { who: 'all', evening: false,
+  mm: 'မြေးလေးရေ၊ မြန်မာပြည်မှာ မုန့်ဟင်းခါး ဘယ်နှမျိုး ရှိလဲ သိလား?\nမြို့တစ်မြို့ချင်းစီမှာ ကိုယ်ပိုင် မုန့်ဟင်းခါး ရှိကြတယ်။ အမျိုးပေါင်း ၁၅ မျိုးလောက်တောင် ရှိတယ်!\nမုန့်ဟင်းခါး တချို့နဲ့ မြို့တွေကို ရွေးထားတယ်။ ဘယ်မြို့က ဘယ်မုန့်ဟင်းခါးလဲ မြေပုံပေါ်မှာ နေရာချကြည့်ပါ။ မုန့်ဟင်းခါးအကြောင်း ဘယ်လောက်သိလဲ စမ်းကြည့်ရအောင်!',
+  en: "Do you know how many kinds of Mohinga we have in Myanmar? Many towns have their own Mohinga, around 15 kinds! We picked a few Mohinga and their towns. Put each one in the right place on the map and let's see how much you know about Mohinga!",
+  btn: `<span class="my">စမ်းကြည့်မယ်!</span> · Let's try! →`,
+  next: () => startQuiz() };
+
+function startQuiz(){
+  stopTimers(); ensureProg(); setTheme('yangon'); setTempo(92);
+  QZ = { sel: null, placed: {}, tries: 0, order: MOHINGA_TYPES.map(m => m.id).sort(() => Math.random() - .5) };
+  $('quiz-map').innerHTML = SV(`${QV.x} ${QV.y} ${QV.w} ${QV.h}`, `
+    <rect x="0" y="0" width="400" height="820" fill="#9FD3F2" stroke="none"/>
+    <path d="${MM_OUTLINE}" fill="#D7E8B0" stroke-width="2.5"/>
+    <path d="M232 60 Q200 180 190 300 Q180 380 166 450 Q170 500 180 540" stroke="#5AA7DA" stroke-width="4"/>
+    <path d="M150 560 q8 -3 16 0 M110 600 q8 -3 16 0 M230 680 q8 -3 16 0" stroke="#fff" stroke-width="2"/>
+    <text x="110" y="700" font-family="Patrick Hand, sans-serif" font-size="13" fill="#3E6F8F" stroke="none">Andaman Sea</text>`, 'preserveAspectRatio="xMidYMid meet"') +
+    MOHINGA_TYPES.map(m => `<button class="qspot" data-spot="${m.id}" style="left:${(m.x - QV.x) / QV.w * 100}%;top:${(m.y - QV.y) / QV.h * 100}%"><span>?</span></button>`).join('');
+  $('quiz-map').querySelectorAll('[data-spot]').forEach(b => b.addEventListener('click', () => quizPlace(b.dataset.spot, b)));
+  renderQuizCards();
+  $('quiz-msg').innerHTML = `Tap a Mohinga, then tap its town on the map · ${MY('မုန့်ဟင်းခါးကို နှိပ်ပြီး သူ့မြို့ကို မြေပုံပေါ်မှာ နှိပ်ပါ')}`;
+  $('quiz-over').className = 'mg-over';
+  show('s-quiz');
+}
+function renderQuizCards(){
+  $('quiz-cards').innerHTML = QZ.order.filter(id => !QZ.placed[id]).map(id => { const m = MOHINGA_TYPES.find(x => x.id === id);
+    return `<button class="qcard ${QZ.sel === id ? 'on' : ''}" data-q="${id}"><span class="art">${DOODLES.mohinga}</span><span><b>${m.en}</b>${MY(m.my)}</span></button>`; }).join('');
+  $('quiz-cards').querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { QZ.sel = b.dataset.q; beep(760, .05); renderQuizCards(); }));
+  $('quiz-count').innerHTML = `${Object.keys(QZ.placed).length}/${MOHINGA_TYPES.length}`;
+}
+function quizPlace(spot, el){
+  if (QZ.placed[spot]) return;
+  if (!QZ.sel) { $('quiz-msg').innerHTML = `First tap a Mohinga card below · ${MY('အောက်က မုန့်ဟင်းခါး ကတ်ကို အရင်နှိပ်ပါ')}`; beep(300, .08, 'square'); return; }
+  QZ.tries++;
+  const m = MOHINGA_TYPES.find(x => x.id === QZ.sel);
+  if (spot === QZ.sel) {
+    QZ.placed[spot] = true; QZ.sel = null;
+    el.className = 'qspot ok'; el.innerHTML = `<span class="art">${DOODLES.mohinga}</span><small>${m.en.replace(' Mohinga', '')}<br>${MY(m.my.replace(' မုန့်ဟင်းခါး', ''))}</small>`;
+    good(); $('quiz-msg').innerHTML = `✓ Yes! ${m.en} · ${MY('ဟုတ်တယ်! ' + m.my)}`;
+    renderQuizCards();
+    if (Object.keys(QZ.placed).length === MOHINGA_TYPES.length) setTimeout(quizDone, 900);
+  } else {
+    el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); bad();
+    $('quiz-msg').innerHTML = `Not there, try another town · ${MY('အဲဒီမှာ မဟုတ်ဘူး၊ တခြားမြို့ကို စမ်းကြည့်ပါ')}`;
+  }
+}
+function quizDone(){
+  const first = !PROG.quizWon, perfect = QZ.tries === MOHINGA_TYPES.length;
+  if (first) { PROG.wallet += QUIZ_PRIZE; PROG.quizWon = true; }
+  saveProg(); track('quiz_done', { tries: QZ.tries, first: first ? 'yes' : 'no' });
+  [784, 988, 1175, 1568].forEach((q, k) => setTimeout(() => beep(q, .12, 'triangle'), k * 110));
+  $('quiz-result').innerHTML = `<div style="font-size:54px">🍜🏅</div>
+    <h2>${perfect ? 'Perfect! A real Mohinga expert!' : 'Well done, Mohinga explorer!'}</h2>
+    <p class="my" style="font-weight:700">${perfect ? 'အကုန်မှန်တယ်! မုန့်ဟင်းခါး ကျွမ်းကျင်သူ အစစ်ပဲ!' : 'တော်လိုက်တာ! မုန့်ဟင်းခါး ရှာဖွေသူလေး!'}</p>
+    <p>You placed all ${MOHINGA_TYPES.length} in ${QZ.tries} tries · ${MY(mmN(QZ.tries) + ' ကြိမ်နဲ့ ' + mmN(MOHINGA_TYPES.length) + ' မျိုးလုံး နေရာချပြီးပြီ')}</p>
+    ${first ? `<p style="font-size:19px">💰 +${fmtKs(QUIZ_PRIZE)} savings · ${MY('စုငွေ ' + mmN('10,000') + ' ကျပ် ရပြီ')}</p>` : ''}
+    <p class="sub">Did you know? There are many more kinds of Mohinga across Myanmar, about 15!<br>${MY('မြန်မာပြည်မှာ မုန့်ဟင်းခါး အမျိုးပေါင်း ၁၅ မျိုးလောက် ရှိတယ်နော်!')}</p>
+    <button class="btn" id="qz-again">↻ Play again · ${MY('ထပ်ကစားမယ်')}</button>
+    <button class="btn ghost" id="qz-map">← Map · ${MY('မြေပုံ')}</button>`;
+  $('quiz-over').className = 'mg-over on';
+  $('qz-again').addEventListener('click', startQuiz);
+  $('qz-map').addEventListener('click', () => first && PROG.got.length === TREASURES.length ? openReview(() => showMap(mapSel), true) : showMap(mapSel));
+}
+$('quiz-back').addEventListener('click', () => showMap(mapSel));
+
+/* =========================================================
    NIGHT MARKET · ညစျေးတန်း  (opens after Mini game 2 is won)
    The player is a customer: spend your savings at 16 stalls in 4 rows.
    ========================================================= */
@@ -4117,7 +4844,7 @@ function buildNightWorld(){
     y += NW.WALK;
   }
   NW.H = y;
-  html += `<div class="wme" id="wme" style="left:${NW.PAD + 60}px;top:${NW.SKY + NW.ROW + 10}px"><span class="wme-tag">${escapeHTML(player || 'Htay Htay')}</span>${customerSVG({ male: false, kid: false, hair: 'long', skin: '#F0C49C', shirt: '#F2B544', wrap: '#B8322A', thanaka: true }, 'happy')}</div>`;
+  html += `<div class="wme" id="wme" style="left:${NW.PAD + 60}px;top:${NW.SKY + NW.ROW + 10}px"><span class="wme-tag">${escapeHTML(player || 'Htay Htay')}</span>${playerSVG(myLook(), 'happy')}</div>`;
   $('night-world').style.width = NW.W + 'px'; $('night-world').style.height = NW.H + 'px';
   $('night-world').innerHTML = html;
   $('night-world').querySelectorAll('[data-stall]').forEach(b => b.addEventListener('click', () => walkToStall(b)));
