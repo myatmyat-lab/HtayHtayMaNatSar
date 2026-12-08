@@ -1074,6 +1074,14 @@ html,body{overflow-x:hidden}
   .ktops[data-n="2"] .top .en,.ktops[data-n="3"] .top .en,.ktops[data-n="4"] .top .en,.ktops[data-n="5"] .top .en,.ktops[data-n="6"] .top .en{font-size:12.5px}
   .ktops[data-n="2"] ~ *,.kitchen-row:has(.ktops[data-n="3"]) .kbowl{width:96px;height:96px}
 }
+
+@media (max-width: 600px){
+  /* seated customers: keep their faces above the table */
+  .tbl .sitter{top:auto;bottom:40px;width:44px;height:44px;z-index:0}
+  .tbl .table{z-index:1}
+  .tbl .dish{z-index:2;bottom:24px;width:24px;height:24px}
+  .shop.big .tbl .dish{width:22px;height:22px}
+}
 </style>
 <script>
 /* =========================================================
