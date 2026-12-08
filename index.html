@@ -1165,6 +1165,22 @@ html,body{overflow-x:hidden}
 .cslot .claim .my{display:inline-block;line-height:1.7;font-size:11px}
 #slots .cslot:first-child .claim{left:auto;align-self:flex-start}
 #slots .cslot:last-child .claim{right:auto;align-self:flex-end}
+
+/* order boxes and helper badges grow upwards; the customer always stays on the counter */
+.slots{grid-template-rows:minmax(0,1fr)}
+.cslot{height:100%;min-height:0}
+@media (max-width: 600px){
+  /* a bit more stall height, kitchen sits a little lower */
+  .shop{height:392px}
+  .shop.big{height:452px}
+  .shop.roomy{height:430px}
+  .shop.big.roomy{height:500px}
+  .slots,.shop.big .slots{height:170px}
+}
+@media (max-width: 600px) and (max-height: 760px){
+  .shop{height:360px}
+  .shop.big{height:422px}
+}
 </style>
 <script>
 /* =========================================================
@@ -3690,7 +3706,7 @@ function fitShop(){
   const n = tops.children.length, colsList = [3, 4, 5].filter(c => c === 3 || c <= n);
   const setK = (cols, ta) => { tops.style.gridTemplateColumns = `repeat(${cols},1fr)`; tops.classList.add('grown'); tops.style.setProperty('--ta', ta + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + ta * 0.6) + 'px'); };
   const kMin = ta => { let m = Infinity; for (const c of colsList) { setK(c, ta); m = Math.min(m, kit.offsetHeight); } return m; };
-  const kComfort = kMin(32), kSmall = kMin(24); resetK();
+  const kComfort = kMin(34), kSmall = kMin(vh >= 700 ? 31 : 24); resetK();
   const sr = shop.getBoundingClientRect(), gap = kit.getBoundingClientRect().top - sr.bottom;
   const room = vh - 6 - sr.top - gap;                     // height for stall + kitchen
   shop.classList.add('roomy');
