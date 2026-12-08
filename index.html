@@ -1159,6 +1159,12 @@ html,body{overflow-x:hidden}
   .shop.roomy .seats{top:150px}
   .shop.big.roomy .seats{top:150px;height:192px}
 }
+
+/* helper badge sits above the order box (in the flow), so it never covers or hides behind it */
+.cslot .claim{position:relative;top:auto;left:auto;transform:none;margin-bottom:4px;z-index:5;line-height:1.2;padding:2px 8px}
+.cslot .claim .my{display:inline-block;line-height:1.7;font-size:11px}
+#slots .cslot:first-child .claim{left:auto;align-self:flex-start}
+#slots .cslot:last-child .claim{right:auto;align-self:flex-end}
 </style>
 <script>
 /* =========================================================
