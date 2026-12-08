@@ -1132,6 +1132,22 @@ html,body{overflow-x:hidden}
   .shop.big.roomy .obub .art{width:32px;height:32px}
   .shop.big.roomy .obub .dishic{width:38px;height:38px}
   .shop.big.roomy .cslot .obub{max-width:118px}
+}
+@media (max-width: 600px){
+  /* bigger order boxes everywhere on phones */
+  .obub .art{width:34px;height:34px}
+  .obub .dishic{width:40px;height:40px}
+  .cslot .obub{max-width:156px;padding:3px 5px}
+  .shop.big .obub .art{width:34px;height:34px}
+  .shop.big .obub .dishic{width:38px;height:38px}
+  .shop.big .cslot .obub{max-width:94px;padding:3px 4px}
+  .shop.roomy .obub .art{width:40px;height:40px}
+  .shop.roomy .obub .dishic{width:46px;height:46px}
+  .shop.roomy .cslot .obub{max-width:180px}
+  .shop.big.roomy .obub .art{width:38px;height:38px}
+  .shop.big.roomy .obub .dishic{width:42px;height:42px}
+  .shop.big.roomy .cslot .obub{max-width:100px}
+  .cslot .obub{position:relative;z-index:3}
   .shop.roomy .cslot .cust{width:70px;height:70px}
   .shop.big.roomy .cslot .cust{width:62px;height:62px}
 }
@@ -3648,51 +3664,50 @@ function helperMaking(c){
 /* phones: shrink the stall picture just enough that customers and the kitchen fit on one screen */
 function shopZoom(){ const z = parseFloat(($('shop') || {}).style ? $('shop').style.zoom : '1'); return z > 0 ? z : 1; }
 function fitShop(){
-  const shop = $('shop'), kit = document.querySelector('#s-l2 .kitchen');
+  /* phones: the stall (sky, pagoda, orders) gets its room first, then the kitchen fills what is left.
+     The stall is only shrunk (a little) when even small toppings would not fit. */
+  const shop = $('shop'), kit = document.querySelector('#s-l2 .kitchen'), tops = $('sh-tops');
   if (!shop || !kit || !$('s-l2').classList.contains('active')) return;
-  shop.style.zoom = ''; shop.classList.remove('roomy');
-  if (window.innerWidth > 600) return;
-  { const vh0 = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
-    /* tall phones: give extra room to the stall first (bigger sky and orders) */
-    if (vh0 - kit.getBoundingClientRect().bottom > 140) shop.classList.add('roomy'); }
+  const resetK = () => { if (!tops) return; tops.style.removeProperty('--ta'); tops.style.removeProperty('grid-template-columns'); kit.style.removeProperty('--kb'); tops.classList.remove('grown'); };
+  const seats = shop.querySelector('.seats');
+  shop.style.zoom = ''; shop.style.height = ''; if (seats) seats.style.height = ''; shop.classList.remove('roomy'); resetK();
+  if (window.innerWidth > 600 || !tops || !tops.children.length) return;
   const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
-  const top = shop.getBoundingClientRect().top + window.scrollY;
-  const need = shop.offsetHeight + kit.offsetHeight + 22;
-  const z = Math.max(0.62, Math.min(1, (vh - top - kit.offsetHeight - 22) / shop.offsetHeight));
-  if (top + need > vh) shop.style.zoom = z.toFixed(3);
-  growKitchen(vh);
-}
-/* use any empty space under the kitchen to make the toppings and bowl bigger:
-   try 3, 4 and 5 columns and keep whichever gives the biggest pictures that still fit */
-function growKitchen(vh){
-  const kit = document.querySelector('#s-l2 .kitchen'), tops = $('sh-tops');
-  if (!kit || !tops) return;
-  const reset = () => { tops.style.removeProperty('--ta'); tops.style.removeProperty('grid-template-columns'); kit.style.removeProperty('--kb'); tops.classList.remove('grown'); };
-  reset();
-  if (window.innerWidth > 600 || !tops.children.length) return;
-  const limit = vh - 6, n = tops.children.length;
-  if (kit.getBoundingClientRect().bottom > limit - 20) return;
-  let best = null;
-  for (const cols of [3, 4, 5]) {
-    if (cols > n && cols !== 3) continue;
-    tops.style.gridTemplateColumns = `repeat(${cols},1fr)`; tops.classList.add('grown');
-    tops.style.setProperty('--ta', '24px');
+  const n = tops.children.length, colsList = [3, 4, 5].filter(c => c === 3 || c <= n);
+  const setK = (cols, ta) => { tops.style.gridTemplateColumns = `repeat(${cols},1fr)`; tops.classList.add('grown'); tops.style.setProperty('--ta', ta + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + ta * 0.6) + 'px'); };
+  const kMin = ta => { let m = Infinity; for (const c of colsList) { setK(c, ta); m = Math.min(m, kit.offsetHeight); } return m; };
+  const kComfort = kMin(32), kSmall = kMin(24); resetK();
+  const sr = shop.getBoundingClientRect(), gap = kit.getBoundingClientRect().top - sr.bottom;
+  const room = vh - 6 - sr.top - gap;                     // height for stall + kitchen
+  shop.classList.add('roomy');
+  if (shop.offsetHeight > room - kComfort) shop.classList.remove('roomy');
+  let H = shop.offsetHeight;
+  if (H > room - kSmall) {
+    /* first squeeze the empty floor between the tables and the queue (keeps sky and orders full size) */
+    const cut = Math.min(72, Math.ceil(H - (room - kSmall)));
+    shop.style.height = (H - cut) + 'px';
+    if (seats) seats.style.height = Math.max(70, seats.offsetHeight - Math.round(cut * 0.55)) + 'px';
+    H = shop.offsetHeight;
+    if (H > room - kSmall) shop.style.zoom = Math.max(0.7, (room - kSmall) / H).toFixed(3);
+  }
+  /* kitchen: biggest toppings that still fit, trying 3, 4 and 5 columns */
+  const limit = vh - 6; let best = null;
+  for (const cols of colsList) {
+    setK(cols, 20);
     const colW = tops.children[0].getBoundingClientRect().width;
-    let lo = 24, hi = Math.min(54, colW - 10), ok = 0;
-    while (lo <= hi) {                                    // biggest size that still fits
-      const mid = (lo + hi) >> 1;
-      tops.style.setProperty('--ta', mid + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + mid * 0.6) + 'px');
+    let lo = 20, hi = Math.min(54, colW - 10), ok = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1; setK(cols, mid);
       if (kit.getBoundingClientRect().bottom <= limit) { ok = mid; lo = mid + 1; } else hi = mid - 1;
     }
     if (ok && (!best || ok > best.size)) best = { cols, size: ok };
   }
-  reset();
-  const base = tops.children[0].querySelector('.art').getBoundingClientRect().height;
-  if (!best || best.size <= base + 2) return;
-  tops.style.gridTemplateColumns = `repeat(${best.cols},1fr)`; tops.classList.add('grown');
-  tops.style.setProperty('--ta', best.size + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + best.size * 0.6) + 'px');
+  if (!best) { let m = Infinity; for (const c of colsList) { setK(c, 20); if (kit.offsetHeight < m) { m = kit.offsetHeight; best = { cols: c, size: 20 }; } } }
+  setK(best.cols, best.size);
 }
+function growKitchen(){ fitShop(); }
 window.addEventListener('resize', () => setTimeout(fitShop, 60));
+if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(fitShop, 80));
 function flyDish(fromEl, toEl, art, done){
   const shop = $('shop'), sr = shop.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b0 = toEl.getBoundingClientRect();
   const z = shopZoom(), sc = r => ({ left: (r.left - sr.left) / z + sr.left, top: (r.top - sr.top) / z + sr.top, width: r.width / z, height: r.height / z });
