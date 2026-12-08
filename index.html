@@ -1114,6 +1114,27 @@ html,body{overflow-x:hidden}
   .ktops.grown .top .en{font-size:11.5px}
   .kitchen .kbowl{width:var(--kb,70px);height:var(--kb,70px)}
 }
+
+@media (max-width: 600px){
+  /* tall phones: a roomier stall with a bigger sky and bigger orders */
+  .shop.roomy .sky{height:116px}
+  .shop.roomy .awning{top:100px}
+  .shop.roomy .floor{top:118px}
+  .shop.roomy .seats{top:126px}
+  .shop.roomy{height:410px}
+  .shop.big.roomy{height:480px}
+  .shop.roomy .helper{top:118px}
+  .shop.roomy .queue-badge{top:206px}
+  .shop.big.roomy .queue-badge{top:278px}
+  .shop.roomy .obub .art{width:38px;height:38px}
+  .shop.roomy .obub .dishic{width:44px;height:44px}
+  .shop.roomy .cslot .obub{max-width:170px;padding:4px 6px}
+  .shop.big.roomy .obub .art{width:32px;height:32px}
+  .shop.big.roomy .obub .dishic{width:38px;height:38px}
+  .shop.big.roomy .cslot .obub{max-width:118px}
+  .shop.roomy .cslot .cust{width:70px;height:70px}
+  .shop.big.roomy .cslot .cust{width:62px;height:62px}
+}
 </style>
 <script>
 /* =========================================================
@@ -3629,8 +3650,11 @@ function shopZoom(){ const z = parseFloat(($('shop') || {}).style ? $('shop').st
 function fitShop(){
   const shop = $('shop'), kit = document.querySelector('#s-l2 .kitchen');
   if (!shop || !kit || !$('s-l2').classList.contains('active')) return;
-  shop.style.zoom = '';
+  shop.style.zoom = ''; shop.classList.remove('roomy');
   if (window.innerWidth > 600) return;
+  { const vh0 = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+    /* tall phones: give extra room to the stall first (bigger sky and orders) */
+    if (vh0 - kit.getBoundingClientRect().bottom > 140) shop.classList.add('roomy'); }
   const vh = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
   const top = shop.getBoundingClientRect().top + window.scrollY;
   const need = shop.offsetHeight + kit.offsetHeight + 22;
@@ -3654,7 +3678,7 @@ function growKitchen(vh){
     tops.style.gridTemplateColumns = `repeat(${cols},1fr)`; tops.classList.add('grown');
     tops.style.setProperty('--ta', '24px');
     const colW = tops.children[0].getBoundingClientRect().width;
-    let lo = 24, hi = Math.min(72, colW - 10), ok = 0;
+    let lo = 24, hi = Math.min(54, colW - 10), ok = 0;
     while (lo <= hi) {                                    // biggest size that still fits
       const mid = (lo + hi) >> 1;
       tops.style.setProperty('--ta', mid + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + mid * 0.6) + 'px');
