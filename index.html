@@ -1082,6 +1082,38 @@ html,body{overflow-x:hidden}
   .tbl .dish{z-index:2;bottom:24px;width:24px;height:24px}
   .shop.big .tbl .dish{width:22px;height:22px}
 }
+
+@media (max-width: 600px){
+  /* taller sky so the whole pagoda and landscape show */
+  .shop .sky{height:86px}
+  .awning{top:72px}
+  .floor{top:90px}
+  .seats{top:98px}
+  .shop{height:370px}
+  .shop.big{height:430px}
+  .helper{top:92px}
+  .queue-badge{top:178px}
+  .shop.big .queue-badge{top:250px}
+  /* bigger customer orders */
+  .obub .art{width:31px;height:31px}
+  .obub .dishic{width:36px;height:36px}
+  .cslot .obub{max-width:150px;padding:3px 5px}
+  .shop.big .obub .art{width:27px;height:27px}
+  .shop.big .obub .dishic{width:32px;height:32px}
+  .shop.big .cslot .obub{max-width:104px}
+}
+@media (max-width: 600px) and (max-height: 760px){
+  .shop{height:340px}
+  .shop.big{height:400px}
+  .shop.big .queue-badge{top:222px}
+}
+/* kitchen grows to fill the rest of the screen (set by fitShop) */
+@media (max-width: 600px){
+  .ktops.grown .top .art{width:var(--ta);height:var(--ta)}
+  .ktops.grown .top .mm{font-size:11px}
+  .ktops.grown .top .en{font-size:11.5px}
+  .kitchen .kbowl{width:var(--kb,70px);height:var(--kb,70px)}
+}
 </style>
 <script>
 /* =========================================================
@@ -3203,7 +3235,7 @@ const SHOP_ITEMS = [
     en: 'Self-service water bottle', my: 'ကိုယ်တိုင်သောက်ရ ရေဘူး',
     dEn: 'Customers can drink while they wait, so they wait 20% longer.', dMy: 'ဝယ်သူတွေ ရေသောက်ရင်း ပိုကြာကြာ စောင့်နိုင်မယ်။' },
   { id: 'genie', group: 'power', price: 8000, kind: 'use', art: () => GENIE_SVG,
-    en: 'Genie (1 use)', my: 'ဂျင်နီ (တစ်ကြိမ်)',
+    en: 'Genie (1 use)', my: 'ဂျင်းနီ (တစ်ကြိမ်)',
     dEn: 'In rush hour, tap the genie to serve up to 5 waiting customers at once.', dMy: 'လူစည်ချိန်မှာ နှိပ်လိုက်ရင် ဝယ်သူ ၅ ယောက်အထိ ချက်ချင်း ကျွေးပေးမယ်။' },
   { id: 'hearts', group: 'power', price: 10000, kind: 'use', art: () => HEARTS2_SVG,
     en: '+2 extra hearts (1 level)', my: 'နှလုံး ၂ ခု အပို (တစ်ကြိမ်)',
@@ -3604,6 +3636,37 @@ function fitShop(){
   const need = shop.offsetHeight + kit.offsetHeight + 22;
   const z = Math.max(0.62, Math.min(1, (vh - top - kit.offsetHeight - 22) / shop.offsetHeight));
   if (top + need > vh) shop.style.zoom = z.toFixed(3);
+  growKitchen(vh);
+}
+/* use any empty space under the kitchen to make the toppings and bowl bigger:
+   try 3, 4 and 5 columns and keep whichever gives the biggest pictures that still fit */
+function growKitchen(vh){
+  const kit = document.querySelector('#s-l2 .kitchen'), tops = $('sh-tops');
+  if (!kit || !tops) return;
+  const reset = () => { tops.style.removeProperty('--ta'); tops.style.removeProperty('grid-template-columns'); kit.style.removeProperty('--kb'); tops.classList.remove('grown'); };
+  reset();
+  if (window.innerWidth > 600 || !tops.children.length) return;
+  const limit = vh - 6, n = tops.children.length;
+  if (kit.getBoundingClientRect().bottom > limit - 20) return;
+  let best = null;
+  for (const cols of [3, 4, 5]) {
+    if (cols > n && cols !== 3) continue;
+    tops.style.gridTemplateColumns = `repeat(${cols},1fr)`; tops.classList.add('grown');
+    tops.style.setProperty('--ta', '24px');
+    const colW = tops.children[0].getBoundingClientRect().width;
+    let lo = 24, hi = Math.min(72, colW - 10), ok = 0;
+    while (lo <= hi) {                                    // biggest size that still fits
+      const mid = (lo + hi) >> 1;
+      tops.style.setProperty('--ta', mid + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + mid * 0.6) + 'px');
+      if (kit.getBoundingClientRect().bottom <= limit) { ok = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    if (ok && (!best || ok > best.size)) best = { cols, size: ok };
+  }
+  reset();
+  const base = tops.children[0].querySelector('.art').getBoundingClientRect().height;
+  if (!best || best.size <= base + 2) return;
+  tops.style.gridTemplateColumns = `repeat(${best.cols},1fr)`; tops.classList.add('grown');
+  tops.style.setProperty('--ta', best.size + 'px'); kit.style.setProperty('--kb', Math.min(112, 64 + best.size * 0.6) + 'px');
 }
 window.addEventListener('resize', () => setTimeout(fitShop, 60));
 function flyDish(fromEl, toEl, art, done){
@@ -3632,7 +3695,7 @@ $('sh-genie').addEventListener('click', () => {
   if (!waiting.length) { toast('No one is waiting yet · စောင့်နေသူ မရှိသေးဘူး'); return; }
   PROG.uses.genie--; saveProg();
   waiting.forEach(([c, i], k) => setTimeout(() => autoServe(i, '✦ Genie!'), k * 180));
-  toast('The genie helps! · ဂျင်နီ ကူညီပြီ!');
+  toast('The genie helps! · ဂျင်းနီ ကူညီပြီ!');
   [988, 1318, 1568, 2093].forEach((f, k) => setTimeout(() => beep(f, .12, 'triangle'), k * 90));
   renderShopHud();
 });
@@ -3919,7 +3982,7 @@ function storyCommunity(next){
   return { who: 'gma', evening: false,
     mm: 'မြေးလေးရေ၊ ဆိုင်မှာ \'အသိုင်းအဝိုင်း\' ဆိုတာ ဖွင့်ထားပြီနော်။\n' +
         (h ? `${h[1]} လည်း ကူပေးနေပြီပဲ! ` : '') +
-        'စုထားတဲ့ ပိုက်ဆံနဲ့ အကူ မခြူး၊ ကိုအောင်ကို ခေါ်လို့ရတယ်။ ကုလားထိုင်၊ စားပွဲ၊ ရေသန့်ဘူး၊ နှလုံးအပို၊ ဂျီနီလည်း ဝယ်လို့ရတယ်။\nဆိုင်မဖွင့်ခင် ဒီနေ့ ဘယ်အကူနဲ့ လုပ်မလဲ ရွေးလို့ရတယ်နော်။',
+        'စုထားတဲ့ ပိုက်ဆံနဲ့ အကူ မခြူး၊ ကိုအောင်ကို ခေါ်လို့ရတယ်။ ကုလားထိုင်၊ စားပွဲ၊ ရေသန့်ဘူး၊ နှလုံးသားအပို၊ ဂျင်းနီလည်း ဝယ်လို့ရတယ်။\nဆိုင်မဖွင့်ခင် ဒီနေ့ ဘယ်အကူနဲ့ လုပ်မလဲ ရွေးလို့ရတယ်နော်။',
     en: 'My dear, the stall now has a Community tab! ' + (h ? `${h[0]} is already helping you! ` : '') +
         'Use your savings to call helpers Ma Chue or Ko Aung, or buy chairs, a table, a water bottle, extra hearts or a genie. Before each level you can choose which helper works with you today.',
     btn: `<span class="my">ဟုတ်ကဲ့ အဖွား!</span> · Got it, Grandma! →`,
