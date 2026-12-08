@@ -1062,6 +1062,18 @@ html,body{overflow-x:hidden}
 .soc.fb{background:#1877F2}
 .soc-ic{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
 .ph-hint{font-size:14px;min-height:0;margin:2px 0 8px}
+
+@media (max-width: 600px){
+  .ktops[data-n="2"],.ktops[data-n="3"]{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ktops[data-n="4"]{grid-template-columns:repeat(4,1fr);gap:6px}
+  .ktops[data-n="5"],.ktops[data-n="6"]{grid-template-columns:repeat(3,1fr);gap:6px}
+  .ktops[data-n="2"] .top .art,.ktops[data-n="3"] .top .art{width:50px;height:50px}
+  .ktops[data-n="4"] .top .art,.ktops[data-n="5"] .top .art,.ktops[data-n="6"] .top .art{width:40px;height:40px}
+  .ktops[data-n="2"] .top,.ktops[data-n="3"] .top,.ktops[data-n="4"] .top,.ktops[data-n="5"] .top,.ktops[data-n="6"] .top{padding:4px 2px}
+  .ktops[data-n="2"] .top .mm,.ktops[data-n="3"] .top .mm,.ktops[data-n="4"] .top .mm,.ktops[data-n="5"] .top .mm,.ktops[data-n="6"] .top .mm{font-size:12px}
+  .ktops[data-n="2"] .top .en,.ktops[data-n="3"] .top .en,.ktops[data-n="4"] .top .en,.ktops[data-n="5"] .top .en,.ktops[data-n="6"] .top .en{font-size:12.5px}
+  .ktops[data-n="2"] ~ *,.kitchen-row:has(.ktops[data-n="3"]) .kbowl{width:96px;height:96px}
+}
 </style>
 <script>
 /* =========================================================
@@ -3434,6 +3446,7 @@ function renderKitchen(){
   $('sh-tops').innerHTML = G.tops.map(id => TOPPINGS.find(t => t.id === id)).map(t =>
     `<button class="top ${G.bowl.has(t.id) ? 'on' : ''} ${allowed && !allowed.includes(t.id) ? 'dim' : ''}" data-id="${t.id}">${art(t.id)}<span class="mm">${t.my}</span><span class="en">${t.en}</span></button>`).join('');
   const chosen = TOPPINGS.filter(t => G.bowl.has(t.id));
+  $('sh-tops').dataset.n = $('sh-tops').children.length;
   $('bowl-tops').innerHTML = chosen.map((t, k) => `<span class="topping" style="left:${KSPOTS[k][0]}%;top:${KSPOTS[k][1]}%">${DOODLES[t.id]}</span>`).join('');
   // tick the toppings already in the bowl inside every order bubble
   G.slots.forEach((c, i) => { if (c && !c.leaving) document.querySelectorAll(`#slot${i} .obub .art`).forEach(el => el.classList.toggle('ok', G.bowl.has(el.dataset.id))); });
@@ -4426,10 +4439,23 @@ const svgToImg = (svg, w, h) => new Promise(res => {
   const img = new Image(); img.onload = () => res(img); img.onerror = () => res(null);
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 });
+/* iPhone Safari mis-measures Burmese text on a canvas, so we measure it with a hidden page element
+   and centre every line ourselves */
+let _measure = null;
+function textW(text, font){
+  if (!_measure) { _measure = document.createElement('span'); _measure.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:pre;visibility:hidden'; document.body.appendChild(_measure); }
+  _measure.style.font = font; _measure.textContent = text;
+  return _measure.getBoundingClientRect().width;
+}
+function centerText(ctx, text, cx, y, maxW){
+  let w = textW(text, ctx.font);
+  if (maxW && w > maxW) { const m = ctx.font.match(/(\d+(?:\.\d+)?)px/); if (m) { const px = Math.floor(parseFloat(m[1]) * maxW / w); ctx.font = ctx.font.replace(m[0], px + 'px'); w = textW(text, ctx.font); } }
+  ctx.textAlign = 'left'; ctx.fillText(text, cx - w / 2, y);
+}
 function wrapText(ctx, text, x, y, maxW, lh){
   const words = text.split(' '); let line = '', yy = y;
-  for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = t; }
-  if (line) ctx.fillText(line, x, yy); return yy;
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (textW(t, ctx.font) > maxW && line) { centerText(ctx, line, x, yy); line = w; yy += lh; } else line = t; }
+  if (line) centerText(ctx, line, x, yy); return yy;
 }
 async function takeBreakfastPhoto(){
   const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -4444,9 +4470,9 @@ async function takeBreakfastPhoto(){
   for (let i = 0; i < 16; i++) { c.fillStyle = i % 2 ? '#FFF3DC' : '#B8322A'; c.beginPath(); c.moveTo(48 + i * 61.5, 48); c.lineTo(48 + (i + 1) * 61.5, 48); c.lineTo(48 + (i + 1) * 61.5, 100); c.quadraticCurveTo(48 + i * 61.5 + 30.75, 130, 48 + i * 61.5, 100); c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
   /* title */
   c.textAlign = 'center'; c.fillStyle = INK;
-  c.font = '58px "Patrick Hand", sans-serif'; c.fillText(`${name}'s fav go-to`, W / 2, 196);
-  c.font = '92px "Patrick Hand", sans-serif'; c.fillStyle = '#B8322A'; c.fillText(d.en, W / 2, 288);
-  c.font = '700 40px "Noto Sans Myanmar", sans-serif'; c.fillStyle = INK; c.fillText(`${name} အကြိုက်ဆုံး ${d.my}`, W / 2, 352);
+  c.font = '58px "Patrick Hand", sans-serif'; centerText(c, `${name}'s fav go-to`, W / 2, 196, W - 200);
+  c.font = '92px "Patrick Hand", sans-serif'; c.fillStyle = '#B8322A'; centerText(c, d.en, W / 2, 288, W - 200);
+  c.font = '700 40px "Noto Sans Myanmar", sans-serif'; c.fillStyle = INK; centerText(c, `${name} အကြိုက်ဆုံး ${d.my}`, W / 2, 352, W - 200);
   /* you, the table and your bowl */
   const me = await svgToImg(playerSVG(myLook(), 'happy'), 420, 546);
   if (me) c.drawImage(me, W / 2 - 210, 382, 420, 546);
@@ -4466,9 +4492,9 @@ async function takeBreakfastPhoto(){
   y = wrapText(c, t.length ? t.map(x => x.my).join(' · ') : 'ဘာမှ မထည့်ဘူး', W / 2, y + 46, W - 200, 42);
   /* hashtag */
   c.font = '54px "Patrick Hand", sans-serif'; c.fillStyle = '#B8322A';
-  c.fillText('#HtayHtayBreakfast', W / 2, 1250);
+  centerText(c, '#HtayHtayBreakfast', W / 2, 1250, W - 200);
   c.font = '700 32px "Noto Sans Myanmar", sans-serif'; c.fillStyle = INK;
-  c.fillText('#ဌေးဌေးမနက်စာ' + (location.protocol.startsWith('http') ? '  ·  ' + location.host : ''), W / 2, 1292);
+  centerText(c, '#ဌေးဌေးမနက်စာ' + (location.protocol.startsWith('http') ? '  ·  ' + location.host : ''), W / 2, 1292, W - 200);
   return new Promise(res => cv.toBlob(b => res({ blob: b, url: cv.toDataURL('image/png') }), 'image/png'));
 }
 async function snapPhoto(){
@@ -4499,7 +4525,7 @@ async function sharePhoto(){
 }
 $('ph-snap').addEventListener('click', snapPhoto);
 /* ---- share to Instagram / Facebook ---- */
-const SHARE_CAPTION = () => `My fav go-to ${DISHES[PH.dish].en}! 🍜 Come play ဌေးဌေးမနက်စာ${location.protocol.startsWith('http') ? ' ' + location.origin : ''} #HtayHtayBreakfast #ဌေးဌေးမနက်စာ`;
+const SHARE_CAPTION = () => `My fav go-to ${DISHES[PH.dish].en}${PH.tops.size ? ' with ' + [...PH.tops].map(id => TOPPINGS.find(t => t.id === id).en.toLowerCase()).join(', ') : ''}! 🍜 What's yours? Come play ဌေးဌေးမနက်စာ${location.protocol.startsWith('http') ? ' ' + location.origin : ''} #HtayHtayBreakfast #ဌေးဌေးမနက်စာ`;
 const canShareFile = () => { try { return !!(PH.blob && navigator.canShare && navigator.canShare({ files: [new File([PH.blob], 'x.png', { type: 'image/png' })] })); } catch (e) { return false; } };
 async function shareTo(app){
   if (!PH.blob) return;
@@ -4518,10 +4544,9 @@ async function shareTo(app){
   setTimeout(() => window.open(app === 'fb' ? (location.protocol.startsWith('http') ? 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(location.origin) : 'https://www.facebook.com/') : 'https://www.instagram.com/', '_blank'), 400);
 }
 function shareHint(app, phone){
-  const name = app === 'fb' ? 'Facebook' : 'Instagram';
   $('ph-hint').innerHTML = phone
-    ? `Choose <b>${name}</b> in the share menu. The caption with #HtayHtayBreakfast is copied, just paste it!<br>${MY(name + ' ကို ရွေးပါ။ #HtayHtayBreakfast စာသားကို ကူးထားပြီ၊ Paste လုပ်ရုံပဲ!')}`
-    : `Your photo is saved. Upload it on ${name} and paste the copied caption with #HtayHtayBreakfast!<br>${MY('ဓာတ်ပုံ သိမ်းပြီးပြီ။ ' + name + ' မှာ တင်ပြီး ကူးထားတဲ့ စာသားကို Paste လုပ်ပါ!')}`;
+    ? `Share it to your social media and tell everyone about your fav dish and toppings! The caption with #HtayHtayBreakfast is copied, just paste it.<br>${MY('ကိုယ့် social media မှာ မျှဝေပြီး အကြိုက်ဆုံး ဟင်းပွဲနဲ့ ထည့်စရာအကြောင်း ပြောပြလိုက်ပါ! #HtayHtayBreakfast စာသားကို ကူးထားပြီ၊ Paste လုပ်ရုံပဲ။')}`
+    : `Your photo is saved. Post it on your social media and tell everyone about your fav dish and toppings, with the copied caption #HtayHtayBreakfast!<br>${MY('ဓာတ်ပုံ သိမ်းပြီးပြီ။ ကိုယ့် social media မှာ တင်ပြီး အကြိုက်ဆုံး ဟင်းပွဲအကြောင်း ပြောပြလိုက်ပါ!')}`;
 }
 $('ph-ig').addEventListener('click', () => shareTo('ig'));
 $('ph-fb').addEventListener('click', () => shareTo('fb'));
