@@ -1184,6 +1184,18 @@ html,body{overflow-x:hidden}
   .shop{height:360px}
   .shop.big{height:422px}
 }
+
+/* big orders (4+ pictures): smaller icons, three in a row, so the box stays compact */
+.cslot .obub.many .art{width:27px;height:27px}
+.cslot .obub.many .dishic{width:30px;height:30px}
+@media (max-width: 600px){
+  .shop .cslot .obub.many{max-width:104px;padding:3px 3px}
+  .shop .cslot .obub.many .art{width:28px;height:28px}
+  .shop .cslot .obub.many .dishic{width:31px;height:31px;margin-right:1px;padding-right:1px}
+  .shop.roomy .cslot .obub.many .art{width:30px;height:30px}
+  .shop.big.roomy .cslot .obub.many{max-width:106px}
+  .shop.big.roomy .cslot .obub.many .art{width:29px;height:29px}
+}
 </style>
 <script>
 /* =========================================================
@@ -1712,34 +1724,13 @@ const DOODLES = {
     <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#C9503A" stroke-width="2.5"/>
     <path d="M20 60 Q24 34 50 32 Q78 34 80 60 Q72 78 50 78 Q28 78 20 60Z" fill="#F6E2A6"/>
     ${dots([[32,50],[42,42],[58,44],[66,54],[38,64],[54,68],[46,56],[28,60],[70,62],[60,58]], '#FFF9E6', 2)}`),
-  /* Mandalay noodle salads: thick round (နန်းကြီး), medium (နန်းလတ်), flat (နန်းပြား) */
-  nangyi: S(`
-    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
-    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
-    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/>
-    <circle cx="66" cy="40" r="5" fill="#C9503A" stroke-width="1.6"/><circle cx="34" cy="68" r="4" fill="#7BC47F" stroke-width="1.4"/>`),
-  nangyibowl: S(`
-    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
-    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
-    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/>`),
-  nanlat: S(`
-    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
-    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
-    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="6"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="6"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="6"/>
-    <circle cx="66" cy="40" r="5" fill="#C9503A" stroke-width="1.6"/><circle cx="34" cy="68" r="4" fill="#7BC47F" stroke-width="1.4"/>`),
-  nanlatbowl: S(`
-    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
-    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
-    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="6"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="6"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="6"/>`),
-  nanbyar: S(`
-    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
-    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
-    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#C98B3C" stroke-width="1.2"/>
-    <circle cx="66" cy="40" r="5" fill="#C9503A" stroke-width="1.6"/><circle cx="34" cy="68" r="4" fill="#7BC47F" stroke-width="1.4"/>`),
-  nanbyarbowl: S(`
-    <ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/>
-    <path d="M24 58 Q28 36 50 36 Q74 36 76 58 Q70 74 50 74 Q30 74 24 58Z" fill="#E9B35A" stroke="none"/>
-    <path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="${INK}" stroke-width="12"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#F7DE8E" stroke-width="9"/><path d="M26 54 q8 -8 16 0 t16 0 t16 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="${INK}" stroke-width="12"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#F7DE8E" stroke-width="9"/><path d="M28 64 q8 -8 16 0 t16 0 t14 0" stroke="#C98B3C" stroke-width="1.2"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="${INK}" stroke-width="12"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#F7DE8E" stroke-width="9"/><path d="M32 45 q8 -8 16 0 t16 0 t10 0" stroke="#C98B3C" stroke-width="1.2"/>`),
+  /* Mandalay noodle salads: thick round (နန်းကြီး), thin (နန်းလတ်), flat ribbons (နန်းပြား) — each on its own coloured plate */
+  nangyi: S(`<ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/><path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#E9A13A" stroke="none"/><path d="M28 52 Q40 40 52 52 T76 52" stroke="${INK}" stroke-width="14"/><path d="M28 52 Q40 40 52 52 T76 52" stroke="#FFF1CC" stroke-width="11"/><path d="M26 66 Q40 54 54 66 T74 64" stroke="${INK}" stroke-width="14"/><path d="M26 66 Q40 54 54 66 T74 64" stroke="#FFF1CC" stroke-width="11"/><path d="M34 48 q4 -3 8 0 M32 62 q4 -3 8 0" stroke="#fff" stroke-width="2"/><circle cx="68" cy="40" r="4.5" fill="#C9503A" stroke-width="1.6"/><path d="M30 72 q4 -6 8 -2" stroke="#4E9450" stroke-width="3"/>`),
+  nangyibowl: S(`<ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#3E7D3E" stroke-width="2.5"/><path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#E9A13A" stroke="none"/><path d="M28 52 Q40 40 52 52 T76 52" stroke="${INK}" stroke-width="14"/><path d="M28 52 Q40 40 52 52 T76 52" stroke="#FFF1CC" stroke-width="11"/><path d="M26 66 Q40 54 54 66 T74 64" stroke="${INK}" stroke-width="14"/><path d="M26 66 Q40 54 54 66 T74 64" stroke="#FFF1CC" stroke-width="11"/><path d="M34 48 q4 -3 8 0 M32 62 q4 -3 8 0" stroke="#fff" stroke-width="2"/>`),
+  nanlat: S(`<ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#2F6FB0" stroke-width="2.5"/><path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#EFC46A" stroke="none"/><path d="M28 46 q5 -6 10 0 t10 0 t10 0 t10 0 t8 0" stroke="${INK}" stroke-width="7"/><path d="M28 46 q5 -6 10 0 t10 0 t10 0 t10 0 t8 0" stroke="#F7DE8E" stroke-width="4"/><path d="M26 54 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="${INK}" stroke-width="7"/><path d="M26 54 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="#F7DE8E" stroke-width="4"/><path d="M26 62 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="${INK}" stroke-width="7"/><path d="M26 62 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="#F7DE8E" stroke-width="4"/><path d="M30 70 q5 -6 10 0 t10 0 t10 0 t10 0" stroke="${INK}" stroke-width="7"/><path d="M30 70 q5 -6 10 0 t10 0 t10 0 t10 0" stroke="#F7DE8E" stroke-width="4"/><circle cx="68" cy="40" r="4.5" fill="#C9503A" stroke-width="1.6"/><path d="M30 72 q4 -6 8 -2" stroke="#4E9450" stroke-width="3"/>`),
+  nanlatbowl: S(`<ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#2F6FB0" stroke-width="2.5"/><path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#EFC46A" stroke="none"/><path d="M28 46 q5 -6 10 0 t10 0 t10 0 t10 0 t8 0" stroke="${INK}" stroke-width="7"/><path d="M28 46 q5 -6 10 0 t10 0 t10 0 t10 0 t8 0" stroke="#F7DE8E" stroke-width="4"/><path d="M26 54 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="${INK}" stroke-width="7"/><path d="M26 54 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="#F7DE8E" stroke-width="4"/><path d="M26 62 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="${INK}" stroke-width="7"/><path d="M26 62 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0" stroke="#F7DE8E" stroke-width="4"/><path d="M30 70 q5 -6 10 0 t10 0 t10 0 t10 0" stroke="${INK}" stroke-width="7"/><path d="M30 70 q5 -6 10 0 t10 0 t10 0 t10 0" stroke="#F7DE8E" stroke-width="4"/>`),
+  nanbyar: S(`<ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#B8322A" stroke-width="2.5"/><path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#C98B4E" stroke="none"/><path d="M24 44 Q38 36 50 44 T76 42 L76 50 Q62 54 50 52 T24 52Z" fill="#FFF4D6" stroke-width="2.2"/><path d="M26 48 Q38 42 50 48 T74 46" stroke="#E8C98A" stroke-width="1.4"/><path d="M24 58 Q38 50 50 58 T78 56 L78 64 Q62 68 50 66 T24 66Z" fill="#FFF4D6" stroke-width="2.2"/><path d="M26 62 Q38 56 50 62 T76 60" stroke="#E8C98A" stroke-width="1.4"/><circle cx="68" cy="40" r="4.5" fill="#C9503A" stroke-width="1.6"/><path d="M30 72 q4 -6 8 -2" stroke="#4E9450" stroke-width="3"/>`),
+  nanbyarbowl: S(`<ellipse cx="50" cy="60" rx="46" ry="32" fill="#fff"/><ellipse cx="50" cy="60" rx="36" ry="23" stroke="#B8322A" stroke-width="2.5"/><path d="M22 60 Q26 36 50 34 Q76 36 78 60 Q70 76 50 76 Q30 76 22 60Z" fill="#C98B4E" stroke="none"/><path d="M24 44 Q38 36 50 44 T76 42 L76 50 Q62 54 50 52 T24 52Z" fill="#FFF4D6" stroke-width="2.2"/><path d="M26 48 Q38 42 50 48 T74 46" stroke="#E8C98A" stroke-width="1.4"/><path d="M24 58 Q38 50 50 58 T78 56 L78 64 Q62 68 50 66 T24 66Z" fill="#FFF4D6" stroke-width="2.2"/><path d="M26 62 Q38 56 50 62 T76 60" stroke="#E8C98A" stroke-width="1.4"/>`),
   /* Taungoo mohinga: orange fish soup with rice noodles */
   tgmohinga: S(`
     <circle cx="50" cy="50" r="45" fill="#fff"/><circle cx="50" cy="50" r="40" stroke="#B8322A" stroke-width="4"/>
@@ -2110,6 +2101,66 @@ const DOODLES = {
     <circle cx="38" cy="42" r="2.4" fill="#FFF4D0" stroke-width="1.2"/><circle cx="60" cy="49" r="2.4" fill="#FFF4D0" stroke-width="1.2"/>
     ${leaf(70,40,-40,.4)}
     <path d="M42 22 q4 -6 0 -12 M58 22 q4 -6 0 -12" stroke="#C9BBA2" stroke-width="2"/>`),
+  /* ---- Mini game 3: Mandalay bean fritters (မန္တလေးပဲကြော်) ---- */
+  mdypegyaw: S(`
+    <ellipse cx="50" cy="80" rx="44" ry="10" fill="#fff"/><ellipse cx="50" cy="80" rx="36" ry="6" fill="none" stroke="#5E8FD0" stroke-width="2"/>
+    ${[[30,60,15],[66,62,15],[48,44,15]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*0.8}" fill="#B5542E"/><ellipse cx="${x}" cy="${y-1}" rx="${r-5}" ry="${(r-5)*0.8}" fill="#CF7A43" stroke-width="1.6"/>${dots([[x-5,y-3],[x+4,y+2],[x+5,y-5],[x-3,y+4]], '#7A2E18', 1.5)}`).join('')}`),
+  /* ပဲနီကို ရေစိမ်ပြီး ပြုတ်: red kidney beans boiling in a pot */
+  mgsoak: S(`
+    <path d="M4 46 h10 M86 46 h10" stroke-width="5"/>
+    <path d="M12 42 Q12 92 50 92 Q88 92 88 42Z" fill="#9AA3AA"/>
+    <ellipse cx="50" cy="42" rx="38" ry="11" fill="#9CCBF0"/>
+    ${[[34,42,-20],[46,38,10],[58,44,-10],[66,38,25],[40,46,30],[54,40,-30]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="3.6" transform="rotate(${r} ${x} ${y})" fill="#8E1F2A" stroke-width="1.5"/>`).join('')}
+    <path d="M30 24 q-4 -6 0 -12 M50 20 q-4 -6 0 -12 M70 24 q-4 -6 0 -12" stroke="#B9B0A6" stroke-width="2.5"/>`),
+  /* ဂျင်းရည်နဲ့ ပဲကို ရောထောင်း: mortar and pestle, ginger and its juice */
+  mgpound: S(`
+    <path d="M14 52 Q16 92 50 92 Q84 92 86 52Z" fill="#8C8C8C"/>
+    <ellipse cx="50" cy="52" rx="36" ry="10" fill="#9E3B2E"/>
+    <path d="M34 50 q8 4 16 0 q8 -4 16 2" stroke="#7A2A20" stroke-width="2"/>
+    <path d="M60 50 L84 10" stroke="${INK}" stroke-width="14"/><path d="M60 50 L84 10" stroke="#C9A27A" stroke-width="10"/>
+    <path d="M8 26 q6 -8 14 -4 q8 -6 12 2 q4 8 -6 10 q-12 4 -20 -8z" fill="#E9C47A"/>
+    <path d="M14 26 l4 4 M26 24 l2 6" stroke="#B98A3A" stroke-width="1.6"/>${drop(30,36)}`),
+  /* ဆော်ဒါနဲ့ ဆန်မှုန့် ရောထည့်: rice flour and a pinch of soda into the bean paste */
+  mgmix: S(`
+    <path d="M10 54 Q12 92 50 92 Q88 92 90 54Z" fill="#fff"/>
+    <path d="M16 72 Q50 84 84 72" stroke="#5E8FD0" stroke-width="3"/>
+    <ellipse cx="50" cy="54" rx="40" ry="11" fill="#B5542E"/>
+    <path d="M36 52 Q50 36 64 52Z" fill="#F7F3EA" stroke-width="2"/>
+    ${dots([[30,52],[70,54],[44,58],[58,58]], '#F7F3EA', 1.8)}
+    <rect x="66" y="10" width="24" height="28" rx="3" fill="#8EC9F0"/><path d="M70 20 h16 M70 26 h12" stroke="#fff" stroke-width="2.5"/>
+    <path d="M70 40 q-4 6 -8 8 M76 40 q-2 6 -4 10" stroke="#C9BBA2" stroke-width="2"/>`),
+  /* ---- Mini game 4: tea leaf salad (လက်ဖက်သုပ်) ---- */
+  lahpet: S(`
+    <ellipse cx="50" cy="62" rx="46" ry="28" fill="#fff"/><ellipse cx="50" cy="62" rx="36" ry="20" fill="none" stroke="#B8322A" stroke-width="2.5"/>
+    <path d="M30 60 Q32 44 50 44 Q68 44 70 60 Q64 72 50 72 Q36 72 30 60Z" fill="#5E6B2E"/>
+    <path d="M38 54 q6 -4 10 2 M52 52 q6 -4 10 2 M42 64 q6 -4 10 2" stroke="#8A9A4A" stroke-width="2"/>
+    ${dots([[24,58],[28,68],[76,60],[72,70],[34,76],[66,76]], '#F2C94C', 2.4)}${dots([[22,64],[78,66],[60,78],[40,78]], '#A0612B', 2.4)}
+    <circle cx="66" cy="44" r="6" fill="#E5533D" stroke-width="1.6"/><path d="M26 48 q6 -6 12 -2 M30 52 q4 -4 8 -2" stroke="#BFE3A6" stroke-width="2.5"/>`),
+  /* လက်ဖက် ထည့်: pickled tea leaves from a lacquer box */
+  mglahpet: S(`
+    <path d="M10 50 Q12 90 50 90 Q88 90 90 50Z" fill="#B8322A"/>
+    <path d="M16 66 Q50 78 84 66" stroke="#F2C94C" stroke-width="2.5"/>
+    <ellipse cx="50" cy="50" rx="40" ry="11" fill="#2F2A28"/>
+    <path d="M26 50 Q36 36 50 40 Q64 36 74 50Z" fill="#5E6B2E"/>
+    <path d="M34 46 q6 -4 10 1 M52 44 q6 -4 10 1" stroke="#8A9A4A" stroke-width="2"/>
+    <path d="M70 30 L92 6" stroke-width="5"/><ellipse cx="66" cy="34" rx="9" ry="6" fill="#D9DEE3" transform="rotate(-40 66 34)"/>`),
+  /* ဆီ၊ ဆား၊ ငံပြာရည် ထည့်: oil, salt and fish sauce */
+  mgoil: S(`
+    <path d="M14 30 h16 v-10 h-16z" fill="#2F7D3A"/><path d="M10 34 Q10 30 18 30 h8 Q34 30 34 34 V88 H10Z" fill="#F2C94C"/><path d="M12 56 h20" stroke="#E0A92E" stroke-width="2"/>
+    <path d="M66 26 h12 v-8 h-12z" fill="#B8322A"/><path d="M62 32 Q62 26 70 26 h4 Q82 26 82 32 V88 H62Z" fill="#8A4A22"/><rect x="65" y="50" width="14" height="16" rx="2" fill="#fff" stroke-width="1.6"/>
+    <path d="M38 72 Q40 90 49 90 Q58 90 60 72Z" fill="#fff"/><path d="M38 72 Q49 60 60 72Z" fill="#F7F3EA" stroke-width="2"/>`),
+  /* နှစ်ပြန်ကြော် ထည့်: crispy fried beans, peanuts and garlic */
+  mgbeans: S(`
+    <path d="M10 50 Q12 90 50 90 Q88 90 90 50Z" fill="#fff"/>
+    <path d="M16 68 Q50 80 84 68" stroke="#5E8FD0" stroke-width="3"/>
+    <path d="M14 50 Q30 32 50 34 Q72 32 86 50Z" fill="#F2D27A" stroke-width="2"/>
+    ${dots([[30,44],[44,40],[58,42],[70,46],[38,48],[52,47],[64,48]], '#E9B949', 3)}${dots([[34,40],[50,38],[62,44],[46,46]], '#A0612B', 3)}${dots([[40,44],[56,40],[68,42]], '#FFF7E6', 2.2)}`),
+  /* ခရမ်းချဉ်၊ ဂေါ်ဖီ ထည့်: tomato slices and shredded cabbage */
+  mgveg: S(`
+    <rect x="6" y="44" width="88" height="44" rx="10" fill="#D7A86E"/>
+    <path d="M14 58 q8 -10 18 -2 q6 -10 16 -2 q8 -8 14 2 q-14 10 -48 2z" fill="#CFEAB4"/><path d="M18 58 q10 -4 18 0 M36 58 q8 -4 16 0" stroke="#8DBA5E" stroke-width="1.6"/>
+    ${[[64,60],[80,70],[62,76]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#E5533D"/><circle cx="${x}" cy="${y}" r="5.5" fill="#F28B7E" stroke-width="1.4"/>`).join('')}
+    <path d="M24 30 q4 -14 22 -14 q18 0 22 14 q-22 10 -44 0z" fill="#B9DA8C"/><path d="M30 26 q16 -8 32 0" stroke="#8DBA5E" stroke-width="2"/>`),
   /* an empty plate */
   plate: S(`<ellipse cx="50" cy="56" rx="46" ry="26" fill="#fff"/><ellipse cx="50" cy="56" rx="34" ry="17" fill="none" stroke="#5E8FD0" stroke-width="2.5"/>`),
   /* ---- Level 1 steps ---- */
@@ -3506,7 +3557,7 @@ function showMap(sel){
   $('map-count').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
   $('btn-comm').style.display = PROG.community ? '' : 'none';
   $('btn-mini').style.display = mgAny() ? '' : 'none';
-  $('mini-new').style.display = mgAny() && !(PROG.mini && PROG.mini.seen && PROG.mini.seen.gourd) ? '' : 'none';
+  $('mini-new').style.display = MINIS.some((m, k) => mgOpen(k) && !(PROG.mini && PROG.mini.seen && PROG.mini.seen[m.key])) ? '' : 'none';
   $('btn-quiz').style.display = quizOpen() ? '' : 'none';
   const placesOpen = tripsOpen() || nightOpen();
   $('btn-trips').style.display = placesOpen ? '' : 'none';
@@ -3734,7 +3785,8 @@ function renderSlot(i, entering){
   if (!c) { el.className = 'cslot empty'; el.innerHTML = ''; return; }
   el.className = 'cslot' + (entering ? ' in' : '') + (c.claimed && !c.leaving ? ' claimed' : '');
   const claim = c.claimed && !c.leaving ? `<span class="claim">${c.claimed === 2 ? 'Ko Aung' : 'Ma Chue'} is making this<br><span class="my">${c.claimed === 2 ? 'ကိုအောင်' : 'မခြူး'} လုပ်ပေးနေတယ်</span></span>` : '';
-  const icons = c.leaving ? '' : claim + `<div class="obub">${G.cfg.dishes.length > 1 ? `<span class="art dishic">${DOODLES[DISHES[c.dish].art]}</span>` : ''}${TOPPINGS.filter(t => c.order.has(t.id)).map(t => `<span class="art ${G.bowl.has(t.id) ? 'ok' : ''}" data-id="${t.id}">${DOODLES[t.id]}</span>`).join('')}</div>`;
+  const nIcons = c.order.size + (G.cfg.dishes.length > 1 ? 1 : 0);
+  const icons = c.leaving ? '' : claim + `<div class="obub${nIcons >= 4 ? ' many' : ''}">${G.cfg.dishes.length > 1 ? `<span class="art dishic">${DOODLES[DISHES[c.dish].art]}</span>` : ''}${TOPPINGS.filter(t => c.order.has(t.id)).map(t => `<span class="art ${G.bowl.has(t.id) ? 'ok' : ''}" data-id="${t.id}">${DOODLES[t.id]}</span>`).join('')}</div>`;
   el.innerHTML = `${icons}<button class="cust" data-s="${i}" aria-label="Customer">${customerSVG(c.look, c.mood)}</button>${c.leaving ? '<div style="height:10px"></div>' : '<div class="pbar"><div></div></div>'}`;
 }
 function renderTable(i){
@@ -4319,12 +4371,34 @@ const FRITTERS = {
   banana: { en: 'Fried banana', my: 'ငှက်ပျောကြော်', art: 'bananafried', steps: [
     { art: 'mgbbatter', en: 'Dip each banana in batter', my: 'ငှက်ပျောသီးကို တစ်ခုချင်း မုန့်နှစ်ထဲ ထည့်' },
     { art: 'mgfry',     en: 'Fry in oil',                my: 'ဆီနဲ့ ကြော်', fry: true } ] },
+  mdypegyaw: { en: 'Mandalay bean fritters', my: 'မန္တလေးပဲကြော်', art: 'mdypegyaw', steps: [
+    { art: 'mgsoak',  en: 'Soak & boil red kidney beans', my: 'ပဲနီကို ရေစိမ်ပြီး ပြုတ်' },
+    { art: 'mgpound', en: 'Pound beans with ginger juice', my: 'ဂျင်းရည်နဲ့ ပဲကို ရောထောင်း' },
+    { art: 'mgmix',   en: 'Mix in soda & rice flour',     my: 'ဆော်ဒါနဲ့ ဆန်မှုန့် ရောထည့်' },
+    { art: 'mgfry',   en: 'Fry in oil',                   my: 'ဆီနဲ့ ကြော်', fry: true } ] },
+  lahpet: { en: 'Tea leaf salad', my: 'လက်ဖက်သုပ်', art: 'lahpet', salad: true, steps: [
+    { art: 'mglahpet', en: 'Add pickled tea leaves',      my: 'လက်ဖက် ထည့်' },
+    { art: 'mgoil',    en: 'Add oil, salt & fish sauce',  my: 'ဆီ၊ ဆား၊ ငံပြာရည် ထည့်' },
+    { art: 'mgbeans',  en: 'Add crispy fried beans',      my: 'နှစ်ပြန်ကြော် ထည့်' },
+    { art: 'mgveg',    en: 'Add tomato & cabbage, mix',   my: 'ခရမ်းချဉ်၊ ဂေါ်ဖီ ထည့်ပြီး သုပ်' } ] },
 };
+/* what goes with the order: sour sauce for fritters, a cup of plain tea (ရေနွေးကြမ်း) for tea leaf salad */
+const MG_SIDES = {
+  sauce: { art: 'sauce',  en: 'Sour sauce', my: 'အချဉ်ရည်',   say: ' အချဉ်ရည်',
+           need: 'Add sour sauce! · အချဉ်ရည် ထည့်ပေးပါ', no: 'No sauce for this one! · ဒီတစ်ယောက်က အချဉ်ရည် မထည့်ဘူး' },
+  tea:   { art: 'teacup', en: 'Plain tea',  my: 'ရေနွေးကြမ်း', say: ' ရေနွေးကြမ်းနဲ့',
+           need: 'Give them plain tea! · ရေနွေးကြမ်း ပေးပါ', no: 'No tea for this one! · ဒီတစ်ယောက်က ရေနွေးကြမ်း မယူဘူး' },
+};
+/* kinds: [side, takeaway] combinations customers can order */
 const MINIS = [
-  { key: 'gourd',  num: 1, items: ['gourd'],           prep: ['gourd'],  icon: 'buthee' },
-  { key: 'banana', num: 2, items: ['gourd', 'banana'], prep: ['banana'], icon: 'bananafried' },   // gourd is already fried
+  { key: 'gourd',  num: 1, items: ['gourd'],           prep: ['gourd'],  icon: 'buthee',      side: 'sauce', kinds: [[1, 0], [0, 1], [1, 1]] },
+  { key: 'banana', num: 2, items: ['gourd', 'banana'], prep: ['banana'], icon: 'bananafried', side: 'sauce', kinds: [[1, 0], [0, 1], [1, 1]] },   // gourd is already fried
+  { key: 'mdypegyaw', num: 3, items: ['gourd', 'banana', 'mdypegyaw'], prep: ['mdypegyaw'], icon: 'mdypegyaw', side: 'sauce', kinds: [[1, 0], [1, 1]] },  // always with sauce
+  { key: 'lahpet', num: 4, items: ['lahpet'], prep: ['lahpet'], icon: 'lahpet', side: 'tea', kinds: [[0, 1], [0, 0], [1, 0]] },  // takeaway · eat here · eat here with plain tea
 ];
-const mgOpen = k => k === 0 ? PROG.got.includes('lotus') || PROG.unlocked >= 2 : !!(PROG.mini && PROG.mini.won && PROG.mini.won.gourd);
+const mgOpen = k => k === 0 ? PROG.got.includes('lotus') || PROG.unlocked >= 2 : !!(PROG.mini && PROG.mini.won && PROG.mini.won[MINIS[k - 1].key]);
+const mgLc = t => t.replace(/^(Gourd|Fried|Tea)/, w => w.toLowerCase());
+const mgSide = () => MG_SIDES[(MG && MG.m.side) || 'sauce'];
 const mgAny = () => mgOpen(0);
 let MG = null;
 const MGT = { tick: null };
@@ -4335,7 +4409,8 @@ function showMiniPick(){
   $('mgp-wallet').innerHTML = `💰 ${fmtKs(PROG.wallet)}`;
   $('mgp-list').innerHTML = MINIS.map((m, k) => {
     const f = FRITTERS[m.key], open = mgOpen(k), won = PROG.mini.won[m.key];
-    const lock = k === 0 ? 'Win Level 1 to unlock · အဆင့် ၁ အောင်ရင် ဖွင့်မယ်' : 'Win Gourd fritters first · ဘူးသီးကြော် အရင်အောင်ပါ';
+    const pf = k ? FRITTERS[MINIS[k - 1].key] : null;
+    const lock = k === 0 ? 'Win Level 1 to unlock · အဆင့် ၁ အောင်ရင် ဖွင့်မယ်' : `Win ${pf.en} first · ${pf.my} အရင်အောင်ပါ`;
     const [le, lm] = lock.split(' · ');
     return `<div class="card">
       <div class="mg-card ${open ? '' : 'locked'}">
@@ -4345,7 +4420,9 @@ function showMiniPick(){
           <div class="my" style="font-weight:700">မီနီဂိမ်း ${mmN(m.num)} · ${f.my}</div>
           <div class="mg-steps">${f.steps.map((s, i) => `<span>${i + 1}. ${s.en}<br>${MY(s.my)}</span>`).join('')}<span>${f.steps.length + 1}. Done! · ${MY('ရပြီ')}</span></div>
           ${k === 1 ? `<div class="sub" style="font-size:14px">Gourd fritters are already made. Customers buy gourd fritters or fried banana · ${MY('ဘူးသီးကြော်က ကြော်ပြီးသား။ ဝယ်သူတွေက ဘူးသီးကြော် (သို့) ငှက်ပျောကြော် ဝယ်မယ်')}</div>` : ''}
-          <div class="sub" style="font-size:14px">Then sell with sour sauce · ${MY('ပြီးရင် အချဉ်ရည်နဲ့ ရောင်းပါ')}</div>
+          ${k === 2 ? `<div class="sub" style="font-size:14px">Gourd fritters and fried banana are already made. Customers buy any of the three, always with sour sauce: eat here or takeaway · ${MY('ဘူးသီးကြော်၊ ငှက်ပျောကြော် ကြော်ပြီးသား။ ဝယ်သူတွေက သုံးမျိုးထဲက တစ်မျိုး အချဉ်ရည်နဲ့ ဝယ်မယ် (ဒီမှာစား သို့ ပါဆယ်)')}</div>` : ''}
+          ${m.side === 'tea' ? `<div class="sub" style="font-size:14px">Then sell: takeaway, eat here, or eat here with plain tea · ${MY('ပြီးရင် ရောင်းပါ: ပါဆယ်၊ ဒီမှာစား၊ (သို့) ရေနွေးကြမ်းနဲ့ ဒီမှာစား')}</div>`
+                           : `<div class="sub" style="font-size:14px">Then sell with sour sauce · ${MY('ပြီးရင် အချဉ်ရည်နဲ့ ရောင်းပါ')}</div>`}
         </div>
       </div>
       ${open ? `<button class="btn" data-mg="${k}">▶ Play · ${MY('ကစားမယ်')} (+${fmtKs(MG_PRIZE)})</button>` : `<p class="sub center" style="margin:6px 0 0">🔒 ${le}<br>${MY(lm)}</p>`}
@@ -4362,7 +4439,7 @@ function startMini(k){
   MG = { k, m, phase: 'prep', left: MG_TIME, served: 0, uid: 0, slots: [null, null, null], nextSpawn: 0.6, plate: null, sauce: false, over: false,
          tut: !PROG.mini.tutDone, st: Object.fromEntries(m.prep.map(id => [id, { step: 0, frying: 0 }])) };
   $('mg-over').className = 'mg-over';
-  $('mg-sauce').querySelector('.art').innerHTML = DOODLES.sauce;
+  { const sd = MG_SIDES[m.side]; $('mg-sauce').innerHTML = `<span class="art">${DOODLES[sd.art]}</span><span>${sd.en}</span><span class="my">${sd.my}</span>`; }
   $('mg-bag').querySelector('.art').innerHTML = DOODLES.parcel;
   for (let i = 0; i < 3; i++) mgRenderSlot(i);
   mgBuildPrep();
@@ -4378,9 +4455,9 @@ function mgHowTo(){
     <h2>How to play</h2>
     <p class="my" style="font-size:17px;font-weight:700">ကစားနည်း</p>
     <div class="mg-how">
-      <div><b>1</b><span class="art">${DOODLES[f.steps[0].art]}</span><span>Make the fritters once: tap the glowing steps in order<br>${MY('တောက်နေတဲ့ အဆင့်တွေကို အစဉ်လိုက်နှိပ်ပြီး တစ်ခါကြော်ပါ')}</span></div>
-      <div><b>2</b><span class="art">${DOODLES[f.art]}</span><span>Tap the fritters to put them on a plate<br>${MY('ကြော်ပြီးသားကို နှိပ်ပြီး ပန်းကန်ပေါ်တင်ပါ')}</span></div>
-      <div><b>3</b><span class="art">${DOODLES.sauce}</span><span>Add sour sauce only if they ask for it<br>${MY('အချဉ်ရည် မှာမှ ထည့်ပါ')}</span></div>
+      <div><b>1</b><span class="art">${DOODLES[f.steps[0].art]}</span><span>Make the ${mgLc(f.en)} once: tap the glowing steps in order<br>${MY('တောက်နေတဲ့ အဆင့်တွေကို အစဉ်လိုက်နှိပ်ပြီး တစ်ခါ' + (f.salad ? 'သုပ်ပါ' : 'ကြော်ပါ'))}</span></div>
+      <div><b>2</b><span class="art">${DOODLES[f.art]}</span><span>Tap the ${mgLc(f.en)} to put it on a plate<br>${MY(f.my + 'ကို နှိပ်ပြီး ပန်းကန်ပေါ်တင်ပါ')}</span></div>
+      <div><b>3</b><span class="art">${DOODLES[mgSide().art]}</span><span>Add ${mgSide().en.toLowerCase()} only if they ask for it<br>${MY(mgSide().my + ' မှာမှ ထည့်ပါ')}</span></div>
       <div><b>+</b><span class="art">${DOODLES.parcel}</span><span>Takeaway (ပါဆယ်)? Put it in a bag<br>${MY('ပါဆယ်ဆိုရင် အိတ်ထဲ ထည့်ပါ')}</span></div>
       <div><b>4</b><span class="art">${customerSVG(newCustomer(), 'happy')}</span><span>Tap the customer to serve<br>${MY('ဝယ်သူကို နှိပ်ပြီး ရောင်းပါ')}</span></div>
     </div>
@@ -4413,16 +4490,17 @@ function mgRender(){
   $('mg-time').innerHTML = `⏱ ${Math.max(0, Math.ceil(MG.left))}`;
   $('mg-time').style.color = MG.left <= 10 ? 'var(--red)' : '';
   $('mg-count').innerHTML = `${MG.served}/${MG_GOAL} ${MY('ယောက်')}`;
-  $('mg-plate').innerHTML = `<span class="art">${DOODLES.plate}</span>${MG.plate ? `<span class="art on">${DOODLES[FRITTERS[MG.plate].art]}</span>` : ''}${MG.sauce ? `<span class="art sc">${DOODLES.sauce}</span>` : ''}${MG.parcel ? `<span class="art bg">${DOODLES.parcel}</span>` : ''}`;
+  $('mg-plate').innerHTML = `<span class="art">${DOODLES.plate}</span>${MG.plate ? `<span class="art on">${DOODLES[FRITTERS[MG.plate].art]}</span>` : ''}${MG.sauce ? `<span class="art sc">${DOODLES[mgSide().art]}</span>` : ''}${MG.parcel ? `<span class="art bg">${DOODLES.parcel}</span>` : ''}`;
   const tc = MG.tut && MG.slots.find(c => c && !c.leaving);
   $('mg-sauce').classList.toggle('need', !!tc && !!MG.plate && tc.sauce && !MG.sauce);
   $('mg-bag').classList.toggle('need', !!tc && !!MG.plate && tc.parcel && !MG.parcel);
   $('mg-sauce').classList.toggle('on', !!MG.sauce); $('mg-bag').classList.toggle('on', !!MG.parcel);
   const prep = MG.phase === 'prep';
   $('mg-counter').style.opacity = prep ? .45 : 1;
-  const hint = prep ? ['Make the fritters: tap the glowing steps (no timer yet)', 'တောက်နေတဲ့ အဆင့်တွေကို နှိပ်ပြီး ကြော်ပါ (အချိန် မစသေးဘူး)']
-             : !MG.plate ? ['Tap the fritters the customer wants', 'ဝယ်သူ လိုချင်တာကို နှိပ်ပါ']
-             : ['Sour sauce? Takeaway? Check the order, then tap the customer', 'အချဉ်ရည်လား၊ ပါဆယ်လား စစ်ပြီး ဝယ်သူကို နှိပ်ပါ'];
+  const pf = FRITTERS[MG.m.prep[0]];
+  const hint = prep ? [`Make the ${mgLc(pf.en)}: tap the glowing steps (no timer yet)`, 'တောက်နေတဲ့ အဆင့်တွေကို နှိပ်ပြီး ' + (pf.salad ? 'သုပ်ပါ' : 'ကြော်ပါ') + ' (အချိန် မစသေးဘူး)']
+             : !MG.plate ? ['Tap what the customer wants', 'ဝယ်သူ လိုချင်တာကို နှိပ်ပါ']
+             : [`${mgSide().en}? Takeaway? Check the order, then tap the customer`, `${mgSide().my}လား၊ ပါဆယ်လား စစ်ပြီး ဝယ်သူကို နှိပ်ပါ`];
   $('mg-hint').innerHTML = `${hint[0]} · ${MY(hint[1])}`;
   if (prep) Object.entries(MG.st).forEach(([id, s]) => {
     const box = document.querySelector(`.mg-station[data-st="${id}"]`); if (!box) return;
@@ -4490,8 +4568,8 @@ function mgSpawn(i){
   const item = MG.m.items.length > 1 ? pick(MG.m.items) : MG.m.items[0];
   const patience = lerp(13, 8.5, MG.served / MG_GOAL);
   /* three kinds of order: with sour sauce (eat here) · takeaway · sour sauce + takeaway */
-  const kind = MG.tut ? 2 : Math.floor(Math.random() * 3);
-  MG.slots[i] = { id: ++MG.uid, look: newCustomer(), item, sauce: kind !== 1, parcel: kind !== 0, patience, left: patience, mood: '' };
+  const kd = MG.tut ? MG.m.kinds[MG.m.kinds.length - 1] : pick(MG.m.kinds);
+  MG.slots[i] = { id: ++MG.uid, look: newCustomer(), item, sauce: !!kd[0], parcel: !!kd[1], patience, left: patience, mood: '' };
   mgRenderSlot(i, true); beep(740, .07);
   if (MG.tut) setTimeout(mgHand, 450);
 }
@@ -4499,8 +4577,8 @@ function mgRenderSlot(i, entering){
   const el = $('mgs' + i), c = MG.slots[i];
   if (!c) { el.className = 'mg-slot empty'; el.innerHTML = ''; return; }
   el.className = 'mg-slot' + (entering ? ' in' : '');
-  const say = `${FRITTERS[c.item].my}${c.sauce ? ' အချဉ်ရည်' : ''}${c.parcel ? ' ပါဆယ်' : ''}`;
-  el.innerHTML = `${c.leaving ? '' : `<div class="obub"><span class="art">${DOODLES[FRITTERS[c.item].art]}</span>${c.sauce ? `<span class="art">${DOODLES.sauce}</span>` : ''}${c.parcel ? `<span class="art">${DOODLES.parcel}</span>` : ''}</div><div class="osay my">${say}</div>`}
+  const say = `${FRITTERS[c.item].my}${c.sauce ? mgSide().say : ''}${c.parcel ? ' ပါဆယ်' : (MG.m.side === 'tea' && !c.sauce ? ' ဒီမှာစား' : '')}`;
+  el.innerHTML = `${c.leaving ? '' : `<div class="obub"><span class="art">${DOODLES[FRITTERS[c.item].art]}</span>${c.sauce ? `<span class="art">${DOODLES[mgSide().art]}</span>` : ''}${c.parcel ? `<span class="art">${DOODLES.parcel}</span>` : ''}</div><div class="osay my">${say}</div>`}
     <button class="cust" data-s="${i}" aria-label="Customer">${customerSVG(c.look, c.mood)}</button>${c.leaving ? '<div style="height:8px"></div>' : '<div class="pbar"><div></div></div>'}`;
   el.querySelector('.cust').addEventListener('click', () => mgServe(i));
 }
@@ -4508,10 +4586,10 @@ function mgServe(i){
   if (!MG || MG.over || MG.phase !== 'sell') return;
   const c = MG.slots[i]; if (!c || c.leaving) return;
   const el = $('mgs' + i);
-  if (!MG.plate) { toast2('Pick the fritters first · ကြော်ထားတာ အရင်ယူပါ'); bad(); return; }
+  if (!MG.plate) { toast2('Pick the food first · ' + (FRITTERS[MG.m.prep[0]].salad ? 'လက်ဖက်သုပ် အရင်ယူပါ' : 'ကြော်ထားတာ အရင်ယူပါ')); bad(); return; }
   if (MG.plate !== c.item) { toast2(`Wrong one! They want ${FRITTERS[c.item].en} · မှားနေတယ်! ${FRITTERS[c.item].my} လိုချင်တာ`); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
-  if (c.sauce && !MG.sauce) { toast2('Add sour sauce! · အချဉ်ရည် ထည့်ပေးပါ'); bad(); return; }
-  if (!c.sauce && MG.sauce) { toast2('No sauce for this one! · ဒီတစ်ယောက်က အချဉ်ရည် မထည့်ဘူး'); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
+  if (c.sauce && !MG.sauce) { toast2(mgSide().need); bad(); return; }
+  if (!c.sauce && MG.sauce) { toast2(mgSide().no); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
   if (c.parcel && !MG.parcel) { toast2('It\'s a takeaway! Put it in a bag · ပါဆယ်ပါ! အိတ်ထဲ ထည့်ပေးပါ'); bad(); return; }
   if (!c.parcel && MG.parcel) { toast2('They\'re eating here, no bag! · ဒီမှာစားမှာ၊ ပါဆယ် မဟုတ်ဘူး'); bad(); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); return; }
   MG.plate = null; MG.sauce = false; MG.parcel = false; MG.served++;
@@ -4577,7 +4655,8 @@ function mgEnd(win){
     PROG.wallet += MG_PRIZE;
     const first = !PROG.mini.won[MG.m.key]; PROG.mini.won[MG.m.key] = true;
     if (first && MG.k === 1) extra = `<p style="font-size:16px">🎡 New: a new place to visit, the Night Market! Find it in Places to visit.<br>${MY('အသစ်: သွားလည်စရာနေရာ ညစျေးတန်း ဖွင့်ပြီ!')}</p>`;
-    if (first && MG.k === 0) extra = `<p style="font-size:16px">🍌 New: Mini game 2 · Fried banana!<br>${MY('အသစ်: မီနီဂိမ်း ၂ · ငှက်ပျောကြော် ဖွင့်ပြီ!')}</p>`;
+    const nx = MINIS[MG.k + 1];
+    if (first && nx) extra += `<p style="font-size:16px">✨ New: Mini game ${nx.num} · ${FRITTERS[nx.key].en}!<br>${MY('အသစ်: မီနီဂိမ်း ' + mmN(nx.num) + ' · ' + FRITTERS[nx.key].my + ' ဖွင့်ပြီ!')}</p>`;
     saveProg();
     [784, 988, 1175, 1568].forEach((q, k) => setTimeout(() => beep(q, .12, 'triangle'), k * 110));
   } else bad();
