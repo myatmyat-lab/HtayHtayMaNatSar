@@ -1196,6 +1196,16 @@ html,body{overflow-x:hidden}
   .shop.big.roomy .cslot .obub.many{max-width:106px}
   .shop.big.roomy .cslot .obub.many .art{width:29px;height:29px}
 }
+
+/* save safety: in-app browser warning, saved-game card, save link */
+.iab{background:#FFF3C4;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;margin:10px auto;max-width:560px;font-size:14.5px;line-height:1.45;box-shadow:3px 4px 0 var(--ink)}
+.iab.ok{background:#E3F4D8}
+.iab b{display:block;font-size:15.5px;margin-bottom:2px}
+.iab .row,.save-card .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.iab .mini-btn,.save-card .mini-btn{font-size:14px}
+.save-card .stat{font-size:15px;margin:4px 0}
+.save-card small{display:block;color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+.copybox{width:100%;font-size:12px;margin-top:6px;padding:6px;border:2px solid var(--ink);border-radius:8px}
 </style>
 <script>
 /* =========================================================
@@ -1232,6 +1242,8 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
   <!-- START -->
   <section id="s-start" class="screen active">
     <div class="bunting" data-bunting></div>
+    <div class="iab" id="iab-banner" style="display:none"></div>
+    <div class="iab ok" id="import-card" style="display:none"></div>
     <div class="card center">
       <div class="hero" data-art="mohinga"></div>
       <h1 class="my" style="font-size:28px">ဌေးဌေးမနက်စာ</h1>
@@ -1241,6 +1253,7 @@ function track(name, params){ try { if (GA_ID) gtag('event', name, params || {})
       <p class="sub"><span class="my">မုန့်ဖတ်လုပ်၊ မနက်စာဆိုင်လေးဖွင့်ပြီး မြန်မာပြည်အနှံ့ ခရီးထွက်ရင်း ရတနာတွေ စုဆောင်းကြမယ်!</span></p>
     </div>
 
+    <div class="card center save-card" id="save-card" style="display:none"></div>
     <div class="card">
       <h2>How to play · <span class="my">ကစားနည်း</span></h2>
       <ol class="how">
@@ -3543,6 +3556,7 @@ function renderTreasures(ids){
       ${art(t.key)}${got ? '' : `<span class="lock">${LOCK_SVG}</span>`}<span class="my">${t.my}</span><small>${t.en}</small></div>`;
   }).join('');
   $('best-line').innerHTML = `${PROG.got.length}/${TREASURES.length} treasures collected · ${MY('ရတနာ ' + mmN(PROG.got.length) + '/' + mmN(TREASURES.length) + ' ရပြီ')}`;
+  if (typeof renderSaveCard === 'function') renderSaveCard();
 }
 
 /* ---- map screen ---- */
@@ -5974,9 +5988,99 @@ $('end-replay').addEventListener('click', e => { const b = e.target.closest('[da
    ========================================================= */
 $('btn-start').addEventListener('click', () => { if (!player) askName('map'); else showMap(); });
 $('btn-open').addEventListener('click', () => { if (prepIdx + 1 < PREP_Q.length) startPrep(prepIdx + 1); else startL2(); });
+
+/* =========================================================
+   SAVE SAFETY
+   Progress lives in this browser (localStorage). In-app browsers
+   (Facebook, Messenger, Instagram, TikTok…) often forget it, so:
+   · warn players who open the game inside those apps
+   · show "your progress is saved" with a Continue button
+   · a "save link" that carries progress to another browser / phone
+   · save again whenever the page is hidden or closed
+   ========================================================= */
+const UA = navigator.userAgent || '';
+const IAB_NAME = /FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(UA) ? (/Messenger|FBAN\/Messenger|MESSENGER/i.test(UA) ? 'Messenger' : 'Facebook')
+               : /Instagram/i.test(UA) ? 'Instagram' : /BytedanceWebview|musical_ly|TikTok|trill/i.test(UA) ? 'TikTok'
+               : /Line\//i.test(UA) ? 'LINE' : /MicroMessenger/i.test(UA) ? 'WeChat' : /Viber/i.test(UA) ? 'Viber' : /Telegram/i.test(UA) ? 'Telegram' : '';
+const STORE_OK = (() => { try { localStorage.setItem('mh-test', '1'); localStorage.removeItem('mh-test'); return true; } catch (e) { return false; } })();
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+const hasProgress = () => PROG.unlocked > 1 || PROG.got.length > 0 || PROG.wallet > 0;
+const b64e = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = t => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+function saveLink(){ return location.origin + location.pathname + '#save=' + b64e(JSON.stringify({ v: 1, n: player, p: PROG, b: loadBest() })); }
+const GAME_LINK = location.origin + location.pathname;
+function copyText(text, btn, box){
+  const done = () => { if (btn) { const o = btn.innerHTML; btn.innerHTML = `✓ Copied · ${MY('ကူးပြီးပြီ')}`; setTimeout(() => { btn.innerHTML = o; }, 1800); } };
+  const manual = () => { if (!box) return; box.style.display = ''; box.value = text; box.focus(); box.select(); };
+  try { navigator.clipboard.writeText(text).then(done, manual); } catch (e) { manual(); }
+}
+function renderSaveCard(){
+  const card = $('save-card');
+  if (!hasProgress()) { card.style.display = 'none'; $('btn-start').innerHTML = `${MY('စတင်ကစားမယ်')} · Play`; return; }
+  const lv = Math.min(PROG.unlocked, LEVELS.length);
+  card.style.display = '';
+  card.innerHTML = `
+    <b>💾 ${STORE_OK ? 'Your game is saved on this device' : 'Saving is blocked in this browser'}</b><br>
+    ${MY(STORE_OK ? 'ကစားထားတာတွေ ဒီဖုန်း/ကွန်ပျူတာမှာ သိမ်းထားပြီ' : 'ဒီ browser မှာ သိမ်းလို့မရဘူး')}
+    <div class="stat">${player ? `<strong>${player.replace(/</g, '&lt;')}</strong> · ` : ''}Level ${lv} · ${PROG.got.length}/${TREASURES.length} treasures · 💰 ${fmtKs(PROG.wallet || 0)}</div>
+    <button class="btn" id="save-continue" style="margin-top:8px">▶ Continue · ${MY('ဆက်ကစားမယ်')}</button>
+    <div class="row"><button class="mini-btn" id="save-copy">🔗 Copy my save link · ${MY('သိမ်းထားတဲ့ link ကူးမယ်')}</button></div>
+    <input class="copybox" id="save-box" readonly style="display:none">
+    <small>Playing on another phone or browser? Open this link there to continue from here. Keep it private, it's your save.<br>${MY('တခြားဖုန်း/browser မှာ ဆက်ဆော့ချင်ရင် ဒီ link ကို ဖွင့်လိုက်ရုံပဲ။')}</small>`;
+  $('btn-start').innerHTML = `▶ ${MY('ဆက်ကစားမယ်')} · Continue (Lv ${lv})`;
+  $('save-continue').addEventListener('click', () => $('btn-start').click());
+  $('save-copy').addEventListener('click', e => { saveProg(); copyText(saveLink(), e.currentTarget, $('save-box')); track('save_link_copied'); });
+}
+function renderIabBanner(){
+  const el = $('iab-banner');
+  if (!IAB_NAME && STORE_OK) { el.style.display = 'none'; return; }
+  el.style.display = '';
+  el.innerHTML = IAB_NAME ? `
+    <b>⚠️ You're playing inside the ${IAB_NAME} app</b>
+    Your progress may be lost when you close it. For auto-save, open the game in <b style="display:inline">Safari or Chrome</b>: tap <b style="display:inline">⋯</b> or <b style="display:inline">↗</b> → "Open in browser".<br>
+    ${MY(IAB_NAME + ' app ထဲမှာ ဆော့ရင် ပိတ်လိုက်တာနဲ့ သိမ်းထားတာ ပျောက်နိုင်တယ်။ Safari (သို့) Chrome မှာ ဖွင့်ဆော့ပါ: ⋯ ကိုနှိပ်ပြီး "Open in browser" ရွေးပါ။')}
+    <div class="row"><button class="mini-btn" id="iab-copy">🔗 Copy game link · ${MY('ဂိမ်း link ကူးမယ်')}</button>${hasProgress() ? `<button class="mini-btn" id="iab-copysave">💾 Copy my save link · ${MY('သိမ်းထားတာ ကူးမယ်')}</button>` : ''}</div>
+    <input class="copybox" id="iab-box" readonly style="display:none">`
+  : `<b>⚠️ This browser is not saving your game</b>
+    Private browsing may be on. Turn it off or use another browser so your progress is kept.<br>${MY('Private mode ဖွင့်ထားရင် သိမ်းလို့မရဘူး။ ပိတ်ပြီး ဆော့ပါ။')}`;
+  const c1 = document.getElementById('iab-copy'), c2 = document.getElementById('iab-copysave');
+  if (c1) c1.addEventListener('click', e => copyText(GAME_LINK, e.currentTarget, $('iab-box')));
+  if (c2) c2.addEventListener('click', e => { saveProg(); copyText(saveLink(), e.currentTarget, $('iab-box')); track('save_link_copied'); });
+}
+/* opened from a save link: offer to load it */
+function checkSaveLink(){
+  const m = location.hash.match(/^#save=([A-Za-z0-9_-]+)/); if (!m) return;
+  let data = null; try { data = JSON.parse(b64d(m[1])); } catch (e) {}
+  const clearHash = () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } };
+  const card = $('import-card');
+  if (!data || !data.p) { clearHash(); return; }
+  const lv = Math.min(data.p.unlocked || 1, LEVELS.length), tr = (data.p.got || []).length;
+  card.style.display = '';
+  card.innerHTML = `<b>💾 Load your saved game?</b>
+    ${data.n ? `<b style="display:inline">${String(data.n).replace(/</g, '&lt;')}</b> · ` : ''}Level ${lv} · ${tr}/${TREASURES.length} treasures · 💰 ${fmtKs(data.p.wallet || 0)}<br>
+    ${hasProgress() ? 'This replaces the progress in this browser.<br>' : ''}${MY('သိမ်းထားတဲ့ ဂိမ်းကို ဒီမှာ ဆက်ဆော့မလား?')}
+    <div class="row"><button class="mini-btn" id="imp-yes">✓ Load · ${MY('ဆက်ဆော့မယ်')}</button><button class="mini-btn" id="imp-no">✕ No · ${MY('မလုပ်တော့ဘူး')}</button></div>`;
+  $('imp-no').addEventListener('click', () => { card.style.display = 'none'; clearHash(); });
+  $('imp-yes').addEventListener('click', () => {
+    PROG = Object.assign({ unlocked: 1, got: [], stars: {}, best: {}, wallet: 0, owned: {}, uses: {} }, data.p);
+    if (data.n) { player = String(data.n).slice(0, 40); try { localStorage.setItem('mohinga-name', player); } catch (e) {} }
+    if (data.b) saveBest(data.b);
+    saveProg(); track('save_link_loaded'); clearHash();
+    card.innerHTML = `<b>✓ Loaded! · ${MY('ပြန်ရပြီ!')}</b>`;
+    applyName(); renderTreasures(); renderIabBanner();
+    setTimeout(() => { card.style.display = 'none'; }, 2500);
+  });
+}
+/* save again whenever the page is hidden or closed (switching apps, locking the phone) */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveProg(); });
+window.addEventListener('pagehide', () => saveProg());
+if (IAB_NAME) track('in_app_browser', { app: IAB_NAME });
+if (!STORE_OK) track('storage_blocked');
 decorate();
 renderTreasures();
 applyName();
+renderIabBanner();
+checkSaveLink();
 
 </script>
 </body>
